@@ -1,0 +1,97 @@
+{
+  "cnc": {
+    "port": "auto",
+    "baud": 115200,
+    "coordinate_system": "work",
+    "command_timeout_s": 3.0,
+    "idle_timeout_s": 30.0
+  },
+  "camera": {
+    "index": 0,
+    "width": 1280,
+    "height": 720,
+    "pixel_to_machine_mm": [[0.02, 0.0], [0.0, -0.02]],
+    "camera_offset_mm": [0.0, 0.0],
+    "settle_frames": 5
+  },
+  "fiducial": {
+    "min_area_px": 500,
+    "max_area_px": 100000,
+    "aspect_ratio": 2.0,
+    "aspect_tolerance": 0.25,
+    "threshold_invert": false
+  },
+  "calibration": {
+    "outlier_threshold_mm": 0.5,
+    "minimum_points": 3,
+    "max_refit_iterations": 3,
+    "camera_z_mm": 5.0,
+    "capture_retries": 3
+  },
+  "motion": {
+    "safe_z_mm": 5.0,
+    "contact_z_mm": 0.0,
+    "xy_feed_mm_min": 800.0,
+    "z_feed_mm_min": 200.0,
+    "contact_dwell_s": 0.25
+  },
+  "flash": {
+    "mode": "disabled",
+    "command": [],
+    "timeout_s": 60.0
+  },
+  "sheets": {
+    "A": {
+      "transform_file": "sheet_a_transform.json",
+      "fiducial_to_pin_mm": [null, null],
+      "boards": [
+        {"id": "A01", "nominal_fiducial_mm": [null, null]},
+        {"id": "A02", "nominal_fiducial_mm": [null, null]},
+        {"id": "A03", "nominal_fiducial_mm": [null, null]},
+        {"id": "A04", "nominal_fiducial_mm": [null, null]},
+        {"id": "A05", "nominal_fiducial_mm": [null, null]},
+        {"id": "A06", "nominal_fiducial_mm": [null, null]},
+        {"id": "A07", "nominal_fiducial_mm": [null, null]},
+        {"id": "A08", "nominal_fiducial_mm": [null, null]},
+        {"id": "A09", "nominal_fiducial_mm": [null, null]},
+        {"id": "A10", "nominal_fiducial_mm": [null, null]},
+        {"id": "A11", "nominal_fiducial_mm": [null, null]},
+        {"id": "A12", "nominal_fiducial_mm": [null, null]},
+        {"id": "A13", "nominal_fiducial_mm": [null, null]},
+        {"id": "A14", "nominal_fiducial_mm": [null, null]},
+        {"id": "A15", "nominal_fiducial_mm": [null, null]},
+        {"id": "A16", "nominal_fiducial_mm": [null, null]},
+        {"id": "A17", "nominal_fiducial_mm": [null, null]},
+        {"id": "A18", "nominal_fiducial_mm": [null, null]},
+        {"id": "A19", "nominal_fiducial_mm": [null, null]},
+        {"id": "A20", "nominal_fiducial_mm": [null, null]}
+      ]
+    },
+    "B": {
+      "transform_file": "sheet_b_transform.json",
+      "fiducial_to_pin_mm": [null, null],
+      "boards": [
+        {"id": "B01", "nominal_fiducial_mm": [null, null]},
+        {"id": "B02", "nominal_fiducial_mm": [null, null]},
+        {"id": "B03", "nominal_fiducial_mm": [null, null]},
+        {"id": "B04", "nominal_fiducial_mm": [null, null]},
+        {"id": "B05", "nominal_fiducial_mm": [null, null]},
+        {"id": "B06", "nominal_fiducial_mm": [null, null]},
+        {"id": "B07", "nominal_fiducial_mm": [null, null]},
+        {"id": "B08", "nominal_fiducial_mm": [null, null]},
+        {"id": "B09", "nominal_fiducial_mm": [null, null]},
+        {"id": "B10", "nominal_fiducial_mm": [null, null]},
+        {"id": "B11", "nominal_fiducial_mm": [null, null]},
+        {"id": "B12", "nominal_fiducial_mm": [null, null]},
+        {"id": "B13", "nominal_fiducial_mm": [null, null]},
+        {"id": "B14", "nominal_fiducial_mm": [null, null]},
+        {"id": "B15", "nominal_fiducial_mm": [null, null]},
+        {"id": "B16", "nominal_fiducial_mm": [null, null]},
+        {"id": "B17", "nominal_fiducial_mm": [null, null]},
+        {"id": "B18", "nominal_fiducial_mm": [null, null]},
+        {"id": "B19", "nominal_fiducial_mm": [null, null]},
+        {"id": "B20", "nominal_fiducial_mm": [null, null]}
+      ]
+    }
+  }
+}

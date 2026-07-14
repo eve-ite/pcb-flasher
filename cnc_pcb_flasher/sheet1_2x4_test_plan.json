@@ -1,0 +1,90 @@
+{
+  "test_only": true,
+  "actual_flashing_enabled": false,
+  "start_definition": "Current XY, manually aligned over the upper-left PCB pogo pad.",
+  "right_step_machine_xy_mm": [
+    68.29,
+    0.0
+  ],
+  "down_step_machine_xy_mm": [
+    0.0,
+    -19.4425
+  ],
+  "x_safe_work_z_mm": -16.0,
+  "y_safe_work_z_mm": -19.999999999999996,
+  "flash_work_z_mm": -23.5,
+  "visit_order": [
+    {
+      "number": 1,
+      "column": 0,
+      "row": 0,
+      "offset_xy_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "number": 2,
+      "column": 0,
+      "row": 1,
+      "offset_xy_mm": [
+        0.0,
+        -19.4425
+      ]
+    },
+    {
+      "number": 3,
+      "column": 0,
+      "row": 2,
+      "offset_xy_mm": [
+        0.0,
+        -38.885
+      ]
+    },
+    {
+      "number": 4,
+      "column": 0,
+      "row": 3,
+      "offset_xy_mm": [
+        0.0,
+        -58.3275
+      ]
+    },
+    {
+      "number": 5,
+      "column": 1,
+      "row": 3,
+      "offset_xy_mm": [
+        68.29,
+        -58.3275
+      ]
+    },
+    {
+      "number": 6,
+      "column": 1,
+      "row": 2,
+      "offset_xy_mm": [
+        68.29,
+        -38.885
+      ]
+    },
+    {
+      "number": 7,
+      "column": 1,
+      "row": 1,
+      "offset_xy_mm": [
+        68.29,
+        -19.4425
+      ]
+    },
+    {
+      "number": 8,
+      "column": 1,
+      "row": 0,
+      "offset_xy_mm": [
+        68.29,
+        0.0
+      ]
+    }
+  ]
+}

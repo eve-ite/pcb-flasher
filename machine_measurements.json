@@ -1,0 +1,40 @@
+{
+  "measured_at": "2026-07-10",
+  "z_axis": {
+    "direction_to_limit": "positive/upward",
+    "bottom_start_mpos_mm": 0.0,
+    "fast_contact_mpos_mm": 34.251,
+    "slow_contact_1_mpos_mm": 33.544,
+    "slow_contact_2_mpos_mm": 33.55,
+    "recorded_bottom_to_top_limit_mm": 33.55,
+    "slow_repeat_difference_mm": 0.006,
+    "repeat_run": {
+      "fast_contact_mpos_mm": 34.251,
+      "slow_contact_1_mpos_mm": 33.59,
+      "slow_contact_2_mpos_mm": 33.583,
+      "slow_repeat_difference_mm": 0.007,
+      "difference_from_first_final_mm": 0.033
+    },
+    "average_final_slow_contact_mm": 33.5665,
+    "eight_cycle_repeat_test": {
+      "reset_down_after_1mm_pull_off_mm": 32.5,
+      "reason_for_safe_reset": "A 34-35 mm downward move would exceed the previously measured 33.55-33.583 mm physical travel. A 32.50 mm move plus the existing 1 mm pull-off creates a 33.50 mm trigger-to-reset spacing.",
+      "final_contact_travel_mm": [
+        33.473,
+        33.511,
+        33.493,
+        33.516,
+        33.493,
+        33.49,
+        33.49,
+        33.516
+      ],
+      "mean_mm": 33.49775,
+      "minimum_mm": 33.473,
+      "maximum_mm": 33.516,
+      "range_mm": 0.043,
+      "population_standard_deviation_mm": 0.01423
+    },
+    "note": "Fast contacts include software polling and deceleration overshoot. The two final slow-contact runs measured 33.550 mm and 33.583 mm. Work Z=0 was set at each final trigger point."
+  }
+}

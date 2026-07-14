@@ -1,0 +1,23 @@
+{
+  "coordinate_reference": "Work Z; the upward limit-switch trigger is Z=0 and positions below it are negative.",
+  "levels": {
+    "safe": {
+      "work_z_mm": -16.0,
+      "mpos_z_mm": 6.116,
+      "recorded_after_z_homing": true,
+      "recorded_at": "2026-07-11T17:25:16-0700"
+    },
+    "flash": {
+      "work_z_mm": -23.5,
+      "mpos_z_mm": -1.384,
+      "recorded_after_z_homing": true,
+      "recorded_at": "2026-07-11T17:26:04-0700"
+    },
+    "y_travel_safe": {
+      "work_z_mm": -19.999999999999996,
+      "mpos_z_mm": -3.999,
+      "recorded_after_z_homing": true,
+      "recorded_at": "2026-07-11T17:30:30-0700"
+    }
+  }
+}

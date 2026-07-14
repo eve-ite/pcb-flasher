@@ -1,0 +1,452 @@
+{
+  "sheet_number": 2,
+  "controller_session_id": "2c631411409c4f0a93d77fdfc055de96",
+  "coordinate_reference_type": "sheet2_transition_start",
+  "marker_id": 2,
+  "aruco_origin_mpos_xy_mm": [
+    -108.139,
+    -78.456
+  ],
+  "current_sequence_number": 20,
+  "total_slots": 20,
+  "top_rows_camera_centered": false,
+  "camera_unreachable_top_rows": 3,
+  "fitted_right_vector_mm": [
+    68.381,
+    0.006000000000000227
+  ],
+  "fitted_up_vector_mm": [
+    0.0022000000000000834,
+    19.482
+  ],
+  "sensor_to_pogo_xy_mm": [
+    -54.0,
+    -43.6
+  ],
+  "last_actual_mpos_mm": [
+    43.96,
+    -77.84,
+    -13.521
+  ],
+  "current_machine_mpos_mm": [
+    43.96,
+    -77.84,
+    -13.521
+  ],
+  "last_completed_sequence_number": 20,
+  "last_completed_slot": {
+    "column": 2,
+    "row_from_bottom": 1
+  },
+  "last_completed_pogo_mpos_mm": [
+    43.96,
+    -77.84,
+    -13.521
+  ],
+  "next_sequence_number": null,
+  "next_target": null,
+  "checkpoint_reason": "next_flash",
+  "saved_at": "2026-07-14T15:08:04-0700",
+  "slots": [
+    {
+      "sequence_number": 1,
+      "column": 1,
+      "row_from_bottom": 1,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        29.578999999999994,
+        -34.246
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.421000000000006,
+        -77.846
+      ],
+      "actual_visit_mpos_mm": [
+        -24.420999999999992,
+        -77.846,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 2,
+      "column": 1,
+      "row_from_bottom": 2,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        29.578999999999994,
+        -14.803000000000004
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.421000000000006,
+        -58.403000000000006
+      ],
+      "actual_visit_mpos_mm": [
+        -24.420999999999992,
+        -58.403000000000006,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 3,
+      "column": 1,
+      "row_from_bottom": 3,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        29.584999999999994,
+        4.777999999999992
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.415000000000006,
+        -38.82200000000001
+      ],
+      "actual_visit_mpos_mm": [
+        -24.414999999999992,
+        -38.822,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 4,
+      "column": 1,
+      "row_from_bottom": 4,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        29.584999999999994,
+        24.194000000000003
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.415000000000006,
+        -19.406
+      ],
+      "actual_visit_mpos_mm": [
+        -24.414999999999992,
+        -19.406000000000006,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 5,
+      "column": 1,
+      "row_from_bottom": 5,
+      "camera_center_reachable": true,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        29.587799999999994,
+        43.681999999999995
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.412200000000006,
+        0.08199999999999363
+      ],
+      "actual_visit_mpos_mm": [
+        -24.412999999999997,
+        0.09799999999999898,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 6,
+      "column": 1,
+      "row_from_bottom": 6,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        29.590999999999994,
+        63.18499999999999
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.409000000000006,
+        19.584999999999987
+      ],
+      "actual_visit_mpos_mm": [
+        -24.408999999999992,
+        19.584999999999994,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 7,
+      "column": 1,
+      "row_from_bottom": 7,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        29.525999999999996,
+        82.664
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.474000000000004,
+        39.064
+      ],
+      "actual_visit_mpos_mm": [
+        -24.47399999999999,
+        39.06399999999999,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 8,
+      "column": 1,
+      "row_from_bottom": 8,
+      "camera_center_reachable": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        29.594399999999993,
+        102.12799999999999
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.405600000000007,
+        58.527999999999984
+      ],
+      "actual_visit_mpos_mm": [
+        -24.408,
+        58.55399999999999,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 9,
+      "column": 1,
+      "row_from_bottom": 9,
+      "camera_center_reachable": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        29.596599999999995,
+        121.60999999999999
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.403400000000005,
+        78.00999999999999
+      ],
+      "actual_visit_mpos_mm": [
+        -24.403999999999996,
+        78.04,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 10,
+      "column": 1,
+      "row_from_bottom": 10,
+      "camera_center_reachable": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        29.598799999999994,
+        141.09199999999998
+      ],
+      "pogo_mpos_xy_mm": [
+        -24.401200000000006,
+        97.49199999999999
+      ],
+      "actual_visit_mpos_mm": [
+        -24.403999999999996,
+        97.527,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 11,
+      "column": 2,
+      "row_from_bottom": 10,
+      "camera_center_reachable": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        97.9798,
+        141.09799999999998
+      ],
+      "pogo_mpos_xy_mm": [
+        43.9798,
+        97.49799999999999
+      ],
+      "actual_visit_mpos_mm": [
+        43.887000000000015,
+        97.52499999999999,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 12,
+      "column": 2,
+      "row_from_bottom": 9,
+      "camera_center_reachable": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        97.9776,
+        121.61599999999999
+      ],
+      "pogo_mpos_xy_mm": [
+        43.977599999999995,
+        78.01599999999999
+      ],
+      "actual_visit_mpos_mm": [
+        43.885000000000005,
+        78.04,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 13,
+      "column": 2,
+      "row_from_bottom": 8,
+      "camera_center_reachable": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        97.9754,
+        102.13399999999999
+      ],
+      "pogo_mpos_xy_mm": [
+        43.97539999999999,
+        58.533999999999985
+      ],
+      "actual_visit_mpos_mm": [
+        43.884,
+        58.55399999999999,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 14,
+      "column": 2,
+      "row_from_bottom": 7,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        97.98100000000001,
+        82.579
+      ],
+      "pogo_mpos_xy_mm": [
+        43.98100000000001,
+        38.97899999999999
+      ],
+      "actual_visit_mpos_mm": [
+        43.98100000000001,
+        38.979,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 15,
+      "column": 2,
+      "row_from_bottom": 6,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        97.961,
+        63.08399999999999
+      ],
+      "pogo_mpos_xy_mm": [
+        43.961,
+        19.483999999999988
+      ],
+      "actual_visit_mpos_mm": [
+        43.961,
+        19.483999999999995,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 16,
+      "column": 2,
+      "row_from_bottom": 5,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        97.99900000000001,
+        43.599999999999994
+      ],
+      "pogo_mpos_xy_mm": [
+        43.99900000000001,
+        -7.105427357601002e-15
+      ],
+      "actual_visit_mpos_mm": [
+        43.99900000000001,
+        0.0,
+        -1.991
+      ]
+    },
+    {
+      "sequence_number": 17,
+      "column": 2,
+      "row_from_bottom": 4,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        97.969,
+        24.291
+      ],
+      "pogo_mpos_xy_mm": [
+        43.968999999999994,
+        -19.309
+      ],
+      "actual_visit_mpos_mm": [
+        43.969,
+        -19.309,
+        -13.521
+      ]
+    },
+    {
+      "sequence_number": 18,
+      "column": 2,
+      "row_from_bottom": 3,
+      "camera_center_reachable": true,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        97.9644,
+        4.723999999999997
+      ],
+      "pogo_mpos_xy_mm": [
+        43.9644,
+        -38.876000000000005
+      ],
+      "actual_visit_mpos_mm": [
+        43.968,
+        -38.961,
+        -13.521
+      ]
+    },
+    {
+      "sequence_number": 19,
+      "column": 2,
+      "row_from_bottom": 2,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        97.955,
+        -14.683
+      ],
+      "pogo_mpos_xy_mm": [
+        43.955,
+        -58.283
+      ],
+      "actual_visit_mpos_mm": [
+        43.955,
+        -58.283,
+        -13.521
+      ]
+    },
+    {
+      "sequence_number": 20,
+      "column": 2,
+      "row_from_bottom": 1,
+      "camera_center_reachable": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        97.96,
+        -34.24
+      ],
+      "pogo_mpos_xy_mm": [
+        43.959999999999994,
+        -77.84
+      ],
+      "actual_visit_mpos_mm": [
+        43.96,
+        -77.84,
+        -13.521
+      ]
+    }
+  ]
+}

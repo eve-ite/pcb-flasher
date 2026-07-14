@@ -1,0 +1,16 @@
+{
+  "session_only": true,
+  "start_mpos_xy_mm": [
+    0.0,
+    0.0
+  ],
+  "qr1_center_mpos_xy_mm": [
+    9.712,
+    -9.841
+  ],
+  "start_to_center_displacement_mm": [
+    9.712,
+    -9.841
+  ],
+  "centering_error_mm": 0.021023048762547725
+}

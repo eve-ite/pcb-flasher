@@ -1,0 +1,204 @@
+{
+  "session_only": true,
+  "coordinate_reference": "GRBL MPos in the current uninterrupted connection",
+  "upper_survey_mpos_xy_mm": [
+    0.0,
+    0.0
+  ],
+  "lower_survey_mpos_xy_mm": [
+    0.0,
+    -97.213
+  ],
+  "right_vector_mm": [
+    68.2836354209889,
+    0.9323270313948222
+  ],
+  "down_vector_mm": [
+    -0.15277800751581647,
+    -19.4418997304898
+  ],
+  "lower_validation_error_mm": 1.5844284474181085,
+  "unreachable_camera_center_rows": [],
+  "targets": [
+    {
+      "column": 1,
+      "row": 1,
+      "machine_reference_xy_mm": [
+        -68.42218156778348,
+        -0.7492923609309136
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 2,
+      "machine_reference_xy_mm": [
+        -68.5749595752993,
+        -20.191192091420714
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 3,
+      "machine_reference_xy_mm": [
+        -68.72773758281511,
+        -39.63309182191052
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 4,
+      "machine_reference_xy_mm": [
+        -68.88051559033093,
+        -59.07499155240032
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 5,
+      "machine_reference_xy_mm": [
+        -69.03329359784675,
+        -78.51689128289011
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 6,
+      "machine_reference_xy_mm": [
+        -69.18607160536257,
+        -97.95879101337992
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 7,
+      "machine_reference_xy_mm": [
+        -69.33884961287838,
+        -117.40069074386972
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 8,
+      "machine_reference_xy_mm": [
+        -69.4916276203942,
+        -136.84259047435953
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 9,
+      "machine_reference_xy_mm": [
+        -69.64440562791002,
+        -156.28449020484933
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 1,
+      "row": 10,
+      "machine_reference_xy_mm": [
+        -69.79718363542582,
+        -175.72638993533914
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 1,
+      "machine_reference_xy_mm": [
+        -0.13997582309234224,
+        0.0010999556447098546
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 2,
+      "machine_reference_xy_mm": [
+        -0.29132415431040243,
+        -19.258865060025894
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 3,
+      "machine_reference_xy_mm": [
+        -0.44410216182621887,
+        -38.70076479051569
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 4,
+      "machine_reference_xy_mm": [
+        -0.5968801693420354,
+        -58.14266452100549
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 5,
+      "machine_reference_xy_mm": [
+        -0.7496581768578519,
+        -77.5845642514953
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 6,
+      "machine_reference_xy_mm": [
+        -0.9024361843736683,
+        -97.0264639819851
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 7,
+      "machine_reference_xy_mm": [
+        -1.0552141918894846,
+        -116.4683637124749
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 8,
+      "machine_reference_xy_mm": [
+        -1.2079921994053011,
+        -135.9102634429647
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 9,
+      "machine_reference_xy_mm": [
+        -1.3607702069211176,
+        -155.3521631734545
+      ],
+      "camera_reference_reachable": true
+    },
+    {
+      "column": 2,
+      "row": 10,
+      "machine_reference_xy_mm": [
+        -1.513548214436934,
+        -174.7940629039443
+      ],
+      "camera_reference_reachable": true
+    }
+  ]
+}

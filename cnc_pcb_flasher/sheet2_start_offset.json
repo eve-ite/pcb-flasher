@@ -1,0 +1,40 @@
+{
+  "coordinate_space": "live GRBL MPos captured at both transition endpoints",
+  "same_orientation_as_sheet1": true,
+  "transition_start_mpos_mm": [
+    0.0,
+    0.0,
+    13.009
+  ],
+  "sheet1_checkpoint_last_pogo_mpos_mm": [
+    0.113,
+    -97.608,
+    1.975
+  ],
+  "sheet1_checkpoint_aruco_origin_mpos_xy_mm": [
+    90.504,
+    63.525
+  ],
+  "source_checkpoint_saved_at": "2026-07-14T14:08:19-0700",
+  "recording_started_at": "2026-07-14T14:41:26-0700",
+  "status": "recorded",
+  "transition_end_mpos_mm": [
+    125.0,
+    30.0,
+    13.009
+  ],
+  "sheet2_start_sensor_estimate_mpos_mm": [
+    125.0,
+    30.0,
+    13.009
+  ],
+  "sheet1_last_pogo_to_sheet2_sensor_xy_mm": [
+    125.0,
+    30.0
+  ],
+  "sequence_frame_origin_mpos_xy_mm": [
+    0.0,
+    0.0
+  ],
+  "recorded_at": "2026-07-14T14:42:42-0700"
+}

@@ -1,0 +1,53 @@
+{
+  "sheet": 1,
+  "active_measurement_batch": "manual 68.29 X / 77.77 over 4 Y intervals",
+  "session_only_qr_origin_mpos_xy_mm": null,
+  "measurement_note": "User-supplied axis-aligned measurements; Y span divided by four intervals.",
+  "x_grid_trials": [
+    {
+      "axis": "x",
+      "interval_count": 1,
+      "measurement_source": "manual",
+      "raw_span_vector_machine_xy_mm": [68.29, 0.0],
+      "raw_span_magnitude_mm": 68.29,
+      "step_vector_machine_xy_mm": [68.29, 0.0],
+      "magnitude_mm": 68.29,
+      "reversed_to_canonical_direction": false,
+      "canonical_direction": "machine-right"
+    }
+  ],
+  "y_grid_trials": [
+    {
+      "axis": "y",
+      "interval_count": 4,
+      "measurement_source": "manual",
+      "raw_span_vector_machine_xy_mm": [0.0, -77.77],
+      "raw_span_magnitude_mm": 77.77,
+      "step_vector_machine_xy_mm": [0.0, -19.4425],
+      "magnitude_mm": 19.4425,
+      "reversed_to_canonical_direction": false,
+      "canonical_direction": "machine-down"
+    }
+  ],
+  "x_grid_step": {
+    "trial_count": 1,
+    "average_step_vector_machine_xy_mm": [68.29, 0.0],
+    "average_magnitude_mm": 68.29,
+    "component_population_stddev_mm": [0.0, 0.0],
+    "magnitude_population_stddev_mm": 0.0,
+    "selected_step_vector_machine_xy_mm": [68.29, 0.0],
+    "selected_magnitude_mm": 68.29,
+    "selection_reason": "User-supplied manual measurement."
+  },
+  "y_grid_step": {
+    "trial_count": 1,
+    "average_step_vector_machine_xy_mm": [0.0, -19.4425],
+    "average_magnitude_mm": 19.4425,
+    "component_population_stddev_mm": [0.0, 0.0],
+    "magnitude_population_stddev_mm": 0.0,
+    "selected_step_vector_machine_xy_mm": [0.0, -19.4425],
+    "selected_magnitude_mm": 19.4425,
+    "selection_reason": "User-supplied 77.77 mm span divided by four intervals."
+  },
+  "grid_formula": "machine_xy = test_start + column*x_grid_step.selected_step_vector_machine_xy_mm + row*y_grid_step.selected_step_vector_machine_xy_mm"
+}

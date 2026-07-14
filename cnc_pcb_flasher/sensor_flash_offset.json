@@ -1,0 +1,18 @@
+{
+  "coordinate_space": "GRBL MPos",
+  "sensor_position_mpos_mm": [
+    0.251,
+    -124.633,
+    -14.965
+  ],
+  "flash_position_mpos_mm": [
+    -53.749,
+    -168.233,
+    -14.965
+  ],
+  "sensor_to_flash_xy_mm": [
+    -54.0,
+    -43.6
+  ],
+  "status": "at_flash_xy"
+}

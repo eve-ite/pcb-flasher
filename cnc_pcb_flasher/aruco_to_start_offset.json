@@ -1,0 +1,16 @@
+{
+  "coordinate_space": "ArUco-centered session XY",
+  "aruco_origin_mpos_xy_mm": [
+    156.104,
+    80.379
+  ],
+  "start_mpos_xy_mm": [
+    41.104,
+    -57.87
+  ],
+  "aruco_to_start_xy_mm": [
+    -115.00000000000001,
+    -138.249
+  ],
+  "status": "recorded"
+}
