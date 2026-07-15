@@ -31,8 +31,8 @@
   "motion": {
     "safe_z_mm": 5.0,
     "contact_z_mm": 0.0,
-    "xy_feed_mm_min": 800.0,
-    "z_feed_mm_min": 200.0,
+    "xy_feed_mm_min": 1000.0,
+    "z_feed_mm_min": 400.0,
     "contact_dwell_s": 0.25
   },
   "flash": {

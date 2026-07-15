@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import queue
+import signal
 import subprocess
 import sys
 import threading
@@ -123,6 +124,12 @@ class PcbFlasherApp(tk.Tk):
     # This is the previously measured collision-safe XY travel level. It also
     # places the camera closer to the sheet for more precise sensor centering.
     VISION_Z_MM = -16.0
+    Z_RETRACT_FEED_MM_MIN = 400.0
+    Z_INITIAL_RELEASE_MM = 1.5
+    CV_CORRECTION_FEED_MM_MIN = 600.0
+    AUTOMATIC_FLASH_DWELL_S = 1.0
+    AUTOMATIC_FLASH_EXTRA_DEPTH_MM = 0.2
+    AUTOMATIC_CV_SEQUENCE_NUMBERS = frozenset({1, 2, 3, 4, 7, 14, 17, 20})
     ARUCO_MARKER_ID = 2
     SHEET_COLUMNS = 2
     SHEET_ROWS = 10
@@ -149,8 +156,33 @@ class PcbFlasherApp(tk.Tk):
         )
 
     @classmethod
+    def _global_pcb_number(cls, sheet_number: int, route_index: int) -> int:
+        """Return the stable 1-40 identifier used by automatic flashing.
+
+        Sheet 1 owns PCB 1-20 and Sheet 2 owns PCB 21-40. Within either
+        sheet, numbering follows the commissioned flash route.
+        """
+        if sheet_number not in {1, 2}:
+            raise ValueError(f"Unsupported sheet number: {sheet_number}")
+        slots_per_sheet = cls.SHEET_COLUMNS * cls.SHEET_ROWS
+        if not 0 <= route_index < slots_per_sheet:
+            raise ValueError(f"Invalid route index: {route_index}")
+        return (sheet_number - 1) * slots_per_sheet + route_index + 1
+
+    @classmethod
     def _slot_camera_reachable(cls, row: int) -> bool:
         return row < cls.SHEET_ROWS - cls.CAMERA_UNREACHABLE_TOP_ROWS
+
+    @classmethod
+    def _automatic_slot_uses_cv(cls, route_index: int, row: int) -> bool:
+        return (
+            route_index + 1 in cls.AUTOMATIC_CV_SEQUENCE_NUMBERS
+            and cls._slot_camera_reachable(row)
+        )
+
+    @classmethod
+    def _automatic_flash_z(cls, recorded_flash_z: float) -> float:
+        return recorded_flash_z - cls.AUTOMATIC_FLASH_EXTRA_DEPTH_MM
 
     def __init__(self, config_path: Path, auto_connect: bool = True) -> None:
         super().__init__()
@@ -211,6 +243,21 @@ class PcbFlasherApp(tk.Tk):
         if self.sheet2_start_record.get("status") == "recording":
             self.sheet2_start_record["status"] = "interrupted"
         self.saved_flash_sequence = self._load_saved_flash_sequence()
+        saved_run_sheets = (
+            self.saved_flash_sequence.get("automatic_run_sheet_numbers", [])
+            if isinstance(self.saved_flash_sequence, dict)
+            else []
+        )
+        self.automatic_run_sheet_numbers: tuple[int, ...] = tuple(
+            int(sheet) for sheet in saved_run_sheets if sheet in {1, 2}
+        ) or (
+            (int(self.saved_flash_sequence.get("sheet_number", 1)),)
+            if isinstance(self.saved_flash_sequence, dict)
+            else ()
+        )
+        self.program_paused = False
+        self.checkpoint_lock = threading.RLock()
+        self.close_started = False
         self.flash_sequence_sheet = (
             int(self.saved_flash_sequence.get("sheet_number", 1))
             if isinstance(self.saved_flash_sequence, dict)
@@ -230,12 +277,16 @@ class PcbFlasherApp(tk.Tk):
         self.camera_status_var = tk.StringVar(value="Camera disconnected")
         self.operation_var = tk.StringVar(value="Ready")
         self.config_status_var = tk.StringVar()
+        self.calibration_status_var = tk.StringVar(
+            value=f"Calibration needed — place ArUco ID {self.ARUCO_MARKER_ID} in view and press Calibrate"
+        )
         self.xy_status_var = tk.StringVar(
             value="ArUco origin not recorded" if self.xy_motion_calibration else "Camera motion matrix unavailable"
         )
         self.jog_step_var = tk.DoubleVar(value=5.0)
         self.jog_feed_var = tk.IntVar(value=1000)
         self.keyboard_focus_var = tk.StringVar(value="Keys Disabled")
+        self.machine_xyz_var = tk.StringVar(value="Machine XYZ: waiting for GRBL status")
         self.live_xy_var = tk.StringVar(value="ArUco Local XY: origin not set")
         self.z_reference_var = tk.StringVar(
             value="XY NOT INITIALIZED — ArUco initialization will home Z automatically"
@@ -470,6 +521,18 @@ class PcbFlasherApp(tk.Tk):
                 return None
         return payload
 
+    @staticmethod
+    def _saved_run_has_remaining(saved: dict[str, Any]) -> bool:
+        current_number = saved.get("current_sequence_number")
+        if isinstance(current_number, int) and current_number < 20:
+            return True
+        current_sheet = int(saved.get("sheet_number", 1))
+        requested = saved.get("automatic_run_sheet_numbers", [])
+        if not isinstance(requested, list):
+            return False
+        valid = [int(sheet) for sheet in requested if sheet in {1, 2}]
+        return current_sheet in valid and valid.index(current_sheet) < len(valid) - 1
+
     def _update_button_states(self) -> None:
         def enabled(name: str, value: bool) -> None:
             button = self.action_buttons.get(name)
@@ -500,15 +563,6 @@ class PcbFlasherApp(tk.Tk):
         enabled("record_safe_z", idle and cnc_connected and self.z_homed_session)
         enabled("record_y_safe_z", idle and cnc_connected and self.z_homed_session)
         enabled("record_flash_z", idle and cnc_connected and self.z_homed_session)
-        enabled(
-            "center_nearest_sensor",
-            idle
-            and cnc_connected
-            and camera_connected
-            and self.z_homed_session
-            and self.xy_session_active
-            and self.xy_motion_calibration is not None,
-        )
         automatic_run_ready = (
             idle
             and cnc_connected
@@ -559,8 +613,19 @@ class PcbFlasherApp(tk.Tk):
         enabled("reset_key_signals", cnc_connected and not self.busy)
         enabled("reload", idle)
         # These remain available during a task as safety/recovery controls.
-        enabled("hold", cnc_connected and self.busy)
-        enabled("resume", cnc_connected and self.busy)
+        enabled("hold", cnc_connected and self.busy and not self.program_paused)
+        saved_resume_available = (
+            idle
+            and isinstance(self.saved_flash_sequence, dict)
+            and self._saved_run_has_remaining(self.saved_flash_sequence)
+        )
+        enabled(
+            "resume",
+            cnc_connected and ((self.busy and self.program_paused) or saved_resume_available),
+        )
+        resume_button = self.action_buttons.get("resume")
+        if resume_button is not None:
+            resume_button.configure(text="Resume" if self.busy else "Resume Saved Run")
         enabled("cancel", cnc_connected)
         self._refresh_keyboard_focus_status()
 
@@ -847,22 +912,24 @@ class PcbFlasherApp(tk.Tk):
         position_status = ttk.Frame(self.calibration_tab)
         position_status.grid(row=2, column=0, sticky="ew", pady=(10, 6))
         position_status.columnconfigure(0, weight=1)
-        ttk.Label(position_status, textvariable=self.xy_status_var, wraplength=650).grid(
+        ttk.Label(
+            position_status,
+            textvariable=self.calibration_status_var,
+            font=("TkDefaultFont", 14, "bold"),
+            wraplength=650,
+        ).grid(
             row=0, column=0, sticky="w"
         )
-        ttk.Label(position_status, textvariable=self.live_xy_var, font=("TkDefaultFont", 14, "bold")).grid(
-            row=1, column=0, sticky="w", pady=(4, 0)
-        )
-        ttk.Label(position_status, textvariable=self.z_reference_var, foreground="#ff7a70").grid(
-            row=2, column=0, sticky="w", pady=(4, 0)
-        )
+        ttk.Label(
+            position_status,
+            textvariable=self.machine_xyz_var,
+            font=("TkFixedFont", 12),
+        ).grid(row=1, column=0, sticky="w", pady=(5, 0))
         summaries = ttk.Frame(self.calibration_tab)
         summaries.grid(row=3, column=0, sticky="ew", pady=(4, 8))
-        summaries.columnconfigure(1, weight=1)
-        ttk.Label(summaries, text="ArUco session origin").grid(row=0, column=0, sticky="w", padx=(0, 8))
-        ttk.Label(summaries, textvariable=self.transform_vars["A"]).grid(row=0, column=1, sticky="w")
+        summaries.columnconfigure(0, weight=1)
         program_controls = ttk.Frame(summaries)
-        program_controls.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(12, 0))
+        program_controls.grid(row=0, column=0, sticky="ew", pady=(8, 0))
         self.action_buttons["run_sheet1"] = ttk.Button(
             program_controls,
             text="Run Sheet 1",
@@ -899,22 +966,13 @@ class PcbFlasherApp(tk.Tk):
         ttk.Label(
             program_controls,
             text=(
-                "Calibrate from ArUco ID 2 before running. Each detected sensor is centered, moved to its pogo "
-                f"position, held at Flash Z for 2 seconds, then retracted to Vision Z. The top "
-                f"{self.CAMERA_UNREACHABLE_TOP_ROWS} rows use extrapolated XY."
+                "Calibrate from ArUco ID 2 before running. Each target moves to its pogo position, "
+                f"holds at Flash Z for {self.AUTOMATIC_FLASH_DWELL_S:.0f} second, then retracts to Vision Z. "
+                "CV centers positions 1–4, 7, 14, 17, and 20; intervening positions use the fitted lattice. "
+                f"The top {self.CAMERA_UNREACHABLE_TOP_ROWS} rows use extrapolated XY."
             ),
             wraplength=650,
         ).grid(row=3, column=0, columnspan=2, sticky="w", pady=(8, 0))
-        offset_controls = ttk.Frame(summaries)
-        offset_controls.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(10, 0))
-        self.action_buttons["center_nearest_sensor"] = ttk.Button(
-            offset_controls,
-            text="Center Nearest Sensor",
-            command=self._center_nearest_sensor_precisely,
-        )
-        self.action_buttons["center_nearest_sensor"].pack(side=tk.LEFT, padx=(0, 12))
-        ttk.Label(offset_controls, textvariable=self.sensor_flash_var).pack(side=tk.LEFT)
-
         columns = ("marker", "corner", "origin", "angle", "size", "status")
         self.residual_tree = ttk.Treeview(self.calibration_tab, columns=columns, show="headings", height=14)
         headings = {
@@ -1567,7 +1625,8 @@ class PcbFlasherApp(tk.Tk):
             messagebox.showerror("Flash Z missing", "A commissioned Flash Z level is required.")
             return
         try:
-            flash_z = float(flash_record["work_z_mm"])
+            recorded_flash_z = float(flash_record["work_z_mm"])
+            flash_z = self._automatic_flash_z(recorded_flash_z)
             starts = {sheet: self._sheet_start_offset_from_aruco(sheet) for sheet in sheet_numbers}
             _start, flash_offset, _right, _up = self._flash_sequence_geometry()
         except Exception as exc:
@@ -1576,19 +1635,24 @@ class PcbFlasherApp(tk.Tk):
         total = len(sheet_numbers) * len(self.flash_sequence_route)
         label = " and ".join(f"Sheet {sheet}" for sheet in sheet_numbers)
         start_lines = "\n".join(
-            f"Sheet {sheet} bottom-left sensor: ArUco ΔX {starts[sheet][0]:+.3f}, "
+            f"Sheet {sheet} (PCBs {self._global_pcb_number(sheet, 0)}-"
+            f"{self._global_pcb_number(sheet, len(self.flash_sequence_route) - 1)}) "
+            f"bottom-left sensor: ArUco ΔX {starts[sheet][0]:+.3f}, "
             f"ΔY {starts[sheet][1]:+.3f} mm"
             for sheet in sheet_numbers
         )
         if not messagebox.askyesno(
             f"Run {label}",
             f"Run {total} simulated flash positions from the current calibrated coordinates?\n\n"
-            f"{start_lines}\n\nAt every pogo position: descend to Flash Z {flash_z:+.3f} mm, "
-            f"hold for 2 seconds, and retract to Vision Z {self.VISION_Z_MM:+.3f} mm.\n\n"
+            f"{start_lines}\n\nAt every pogo position: descend to Flash Z {flash_z:+.3f} mm "
+            f"({self.AUTOMATIC_FLASH_EXTRA_DEPTH_MM:.1f} mm deeper than the recorded reference), "
+            f"hold for {self.AUTOMATIC_FLASH_DWELL_S:.0f} second, and retract to Vision Z "
+            f"{self.VISION_Z_MM:+.3f} mm.\n\n"
             "No programmer command is sent yet. Keep the full XY path clear and the emergency stop accessible.",
             icon=messagebox.WARNING,
         ):
             return
+        self.automatic_run_sheet_numbers = sheet_numbers
         self._invalidate_flash_sequence("starting automatic run", update_status=False)
         self.pcb_target_centered = False
 
@@ -1628,46 +1692,74 @@ class PcbFlasherApp(tk.Tk):
         start_offset: tuple[float, float],
         flash_offset: tuple[float, float],
         flash_z: float,
+        *,
+        resume_from_index: int | None = None,
     ) -> list[dict[str, object]]:
-        """Run one 2×10 sheet with CV correction and a simulated 2-second flash."""
+        """Run one 2×10 sheet, optionally continuing after a saved slot."""
         _start, _flash, nominal_right, nominal_up = self._flash_sequence_geometry()
-        current = self._query_idle_mpos()
-        start_target = np.asarray(aruco_origin) + np.asarray(start_offset)
-        delta = start_target - np.asarray(current[:2])
-        if float(np.linalg.norm(delta)) > 240.0:
-            raise RuntimeError(
-                f"Sheet {sheet_number} start move is too large ({float(np.linalg.norm(delta)):.1f} mm)."
+        continuing = resume_from_index is not None
+        first_centering: dict[str, object] | None = None
+        first_sensor: tuple[float, float, float] | None = None
+        if continuing:
+            if not 0 <= resume_from_index <= len(self.flash_sequence_route):
+                raise RuntimeError(f"Invalid automatic resume index {resume_from_index}.")
+            if self.flash_sequence_sheet != sheet_number:
+                raise RuntimeError("Saved sequence sheet does not match the requested resume sheet.")
+            observations = dict(self.flash_sequence_observations)
+            actual_positions = dict(self.flash_sequence_actual_positions)
+            self._ensure_vision_z()
+            first_index = resume_from_index
+            self._queue_log(
+                f"SHEET {sheet_number}: continuing automatically at PCB "
+                f"{self._global_pcb_number(sheet_number, first_index)}/40 "
+                f"(position {first_index + 1}/20)"
+                if first_index < len(self.flash_sequence_route)
+                else f"SHEET {sheet_number}: all 20 saved positions are already complete"
             )
-        self._queue_log(
-            f"SHEET {sheet_number}: moving X{delta[0]:+.3f} Y{delta[1]:+.3f} "
-            "to bottom-left sensor estimate"
-        )
-        self.cnc.move_relative_xy(
-            float(delta[0]), float(delta[1]), self.config.motion.xy_feed_mm_min
-        )
-        first_centering = self._center_pcb_target_operation(
-            maximum_total_mm=30.0,
-            positive_y_limit_mm=30.0,
-            allow_isolated_anywhere=True,
-            high_precision=True,
-        )
-        first_sensor = self._query_idle_mpos()
-        observations: dict[tuple[int, int], tuple[float, float]] = {
-            (0, 0): (first_sensor[0], first_sensor[1])
-        }
-        actual_positions: dict[tuple[int, int], tuple[float, float, float]] = {}
-        self.flash_sequence_sheet = sheet_number
-        self.flash_sequence_aruco_origin = aruco_origin
-        self.flash_sequence_observations = observations
-        self.flash_sequence_actual_positions = actual_positions
-        self.flash_sequence_index = 0
+        else:
+            current = self._query_idle_mpos()
+            start_target = np.asarray(aruco_origin) + np.asarray(start_offset)
+            delta = start_target - np.asarray(current[:2])
+            if float(np.linalg.norm(delta)) > 240.0:
+                raise RuntimeError(
+                    f"Sheet {sheet_number} start move is too large ({float(np.linalg.norm(delta)):.1f} mm)."
+                )
+            self._queue_log(
+                f"SHEET {sheet_number}: moving X{delta[0]:+.3f} Y{delta[1]:+.3f} "
+                "to bottom-left sensor estimate"
+            )
+            self.cnc.move_relative_xy(
+                float(delta[0]), float(delta[1]), self.config.motion.xy_feed_mm_min
+            )
+            first_centering = self._center_pcb_target_operation(
+                maximum_total_mm=30.0,
+                positive_y_limit_mm=30.0,
+                allow_isolated_anywhere=True,
+                high_precision=True,
+            )
+            first_sensor = self._query_idle_mpos()
+            observations = {(0, 0): (first_sensor[0], first_sensor[1])}
+            actual_positions = {}
+            self.flash_sequence_sheet = sheet_number
+            self.flash_sequence_aruco_origin = aruco_origin
+            self.flash_sequence_observations = observations
+            self.flash_sequence_actual_positions = actual_positions
+            # No automatic slot is considered complete until its contact and
+            # dwell have both finished and the checkpoint below is written.
+            self.flash_sequence_index = None
+            first_index = 0
         completed: list[dict[str, object]] = []
 
-        for index, (column, row) in enumerate(self.flash_sequence_route):
+        for index in range(first_index, len(self.flash_sequence_route)):
+            column, row = self.flash_sequence_route[index]
+            global_pcb_number = self._global_pcb_number(sheet_number, index)
             camera_reachable = self._slot_camera_reachable(row)
+            use_cv = self._automatic_slot_uses_cv(index, row)
             centered = False
             fallback_reason: str | None = None
             if index == 0:
+                if first_sensor is None or first_centering is None:
+                    raise RuntimeError("Fresh Sheet 1 sensor registration is unavailable.")
                 sensor_xy = (first_sensor[0], first_sensor[1])
                 self.cnc.move_relative_xy(
                     flash_offset[0], flash_offset[1], self.config.motion.xy_feed_mm_min
@@ -1681,17 +1773,39 @@ class PcbFlasherApp(tk.Tk):
                 predicted_sensor = fit_origin + column * fit_right + row * fit_up
                 predicted_pogo = predicted_sensor + np.asarray(flash_offset)
                 live = self._query_idle_mpos()
-                target = predicted_sensor if camera_reachable else predicted_pogo
+                target = predicted_sensor if use_cv else predicted_pogo
                 move = target - np.asarray(live[:2])
                 if float(np.linalg.norm(move)) > 150.0:
                     raise RuntimeError(
                         f"Sheet {sheet_number} transition {index + 1}/20 exceeds 150 mm."
                     )
-                self.cnc.move_relative_xy(
-                    float(move[0]), float(move[1]), self.config.motion.xy_feed_mm_min
-                )
+                try:
+                    if continuing and index == first_index:
+                        # Resume recovery always establishes Vision Z first;
+                        # there is no contact-height retract to overlap on this
+                        # first restored transition.
+                        self.cnc.move_relative_xy(
+                            float(move[0]),
+                            float(move[1]),
+                            self.config.motion.xy_feed_mm_min,
+                        )
+                    else:
+                        self._move_from_flash_contact_to_xy(
+                            float(move[0]), float(move[1]), flash_z
+                        )
+                except Exception:
+                    # A cancel/error can arrive before the queued overlap has
+                    # released the probes. Always attempt a vertical recovery.
+                    if self.cnc.connected:
+                        try:
+                            self.cnc.clear_cancel()
+                            self.cnc.resume()
+                            self.cnc.move_z(self.VISION_Z_MM, self.Z_RETRACT_FEED_MM_MIN)
+                        except Exception as retract_error:
+                            self._queue_log(f"AUTOMATIC SAFE RETRACT FAILED: {retract_error}")
+                    raise
                 centering: dict[str, object] | None = None
-                if camera_reachable:
+                if use_cv:
                     try:
                         centering = self._center_pcb_target_operation(
                             maximum_total_mm=8.0,
@@ -1720,32 +1834,57 @@ class PcbFlasherApp(tk.Tk):
                         )
                         centered = True
                 else:
-                    fallback_reason = "camera-unreachable top row"
+                    fallback_reason = (
+                        "camera-unreachable top row"
+                        if not camera_reachable
+                        else "scheduled lattice-only position"
+                    )
                     sensor_xy = (float(predicted_sensor[0]), float(predicted_sensor[1]))
 
             pogo_at_vision = self._query_idle_mpos()
+            self._queue_log(
+                f"PCB {global_pcb_number}/40 (Sheet {sheet_number}, position {index + 1}/20): "
+                "descending to Flash Z"
+            )
             self.ui_queue.put(
-                ("automatic_run_progress", (sheet_number, index + 1, 20, "descending to Flash Z"))
+                (
+                    "automatic_run_progress",
+                    (sheet_number, index + 1, 20, global_pcb_number, "descending to Flash Z"),
+                )
             )
             contact_active = False
             try:
-                self.cnc.move_z(flash_z, self.config.motion.z_feed_mm_min)
+                self.cnc.move_z(flash_z, self.Z_RETRACT_FEED_MM_MIN)
                 contact_active = True
                 contact_mpos = self._query_idle_mpos()
                 self.ui_queue.put(
-                    ("automatic_run_progress", (sheet_number, index + 1, 20, "simulated flash — 2 seconds"))
+                    (
+                        "automatic_run_progress",
+                        (
+                            sheet_number,
+                            index + 1,
+                            20,
+                            global_pcb_number,
+                            f"simulated flash — {self.AUTOMATIC_FLASH_DWELL_S:.0f} second",
+                        ),
+                    )
                 )
-                self.cnc.dwell(2.0)
-                self.cnc.move_z(self.VISION_Z_MM, self.config.motion.z_feed_mm_min)
-                contact_active = False
+                self.cnc.dwell(self.AUTOMATIC_FLASH_DWELL_S)
+                if index == len(self.flash_sequence_route) - 1:
+                    self.cnc.move_z(self.VISION_Z_MM, self.Z_RETRACT_FEED_MM_MIN)
+                    contact_active = False
             except Exception:
                 if contact_active and self.cnc.connected:
                     try:
                         self.cnc.clear_cancel()
                         self.cnc.resume()
-                        self.cnc.move_z(self.VISION_Z_MM, self.config.motion.z_feed_mm_min)
+                        self.cnc.move_z(self.VISION_Z_MM, self.Z_RETRACT_FEED_MM_MIN)
                     except Exception as retract_error:
                         self._queue_log(f"AUTOMATIC SAFE RETRACT FAILED: {retract_error}")
+                self._queue_log(
+                    f"PCB {global_pcb_number}/40 FAILED or was interrupted "
+                    f"(Sheet {sheet_number}, position {index + 1}/20); it was not checkpointed complete"
+                )
                 raise
 
             actual_positions[(column, row)] = contact_mpos
@@ -1754,15 +1893,17 @@ class PcbFlasherApp(tk.Tk):
             self.flash_sequence_index = index
             vision_mpos = self._query_idle_mpos()
             self._save_flash_sequence_map(vision_mpos, checkpoint_reason="automatic_run")
-            source = (
-                "CV centered"
-                if centered
-                else f"grid fallback ({fallback_reason or 'sensor unavailable'})"
-            )
+            if centered:
+                source = "CV centered"
+            elif fallback_reason == "scheduled lattice-only position":
+                source = "scheduled lattice prediction"
+            else:
+                source = f"grid fallback ({fallback_reason or 'sensor unavailable'})"
             completed.append(
                 {
                     "sheet": sheet_number,
                     "sequence_number": index + 1,
+                    "global_pcb_number": global_pcb_number,
                     "column": column + 1,
                     "row_from_bottom": row + 1,
                     "sensor_xy": sensor_xy,
@@ -1771,10 +1912,79 @@ class PcbFlasherApp(tk.Tk):
                     "source": source,
                 }
             )
+            self._queue_log(
+                f"PCB {global_pcb_number}/40 COMPLETE (Sheet {sheet_number}, "
+                f"position {index + 1}/20) — {source}"
+            )
             self.ui_queue.put(
-                ("automatic_run_progress", (sheet_number, index + 1, 20, f"complete — {source}"))
+                (
+                    "automatic_run_progress",
+                    (sheet_number, index + 1, 20, global_pcb_number, f"complete — {source}"),
+                )
             )
         return completed
+
+    def _move_from_flash_contact_to_xy(
+        self,
+        x_mm: float,
+        y_mm: float,
+        flash_z: float,
+    ) -> None:
+        """Release vertically, then overlap the rest of retract with XY.
+
+        The initial 1.5 mm is Z-only so the pogo tips cannot scrape the sheet.
+        XY then begins while Z finishes rising to the vision plane. The last
+        path block completes the remaining XY at the commissioned traverse
+        feed. All blocks are preloaded into GRBL's planner.
+        """
+        total_lift = self.VISION_Z_MM - flash_z
+        if total_lift <= 0:
+            raise RuntimeError(
+                f"Vision Z {self.VISION_Z_MM:+.3f} must be above Flash Z {flash_z:+.3f}."
+            )
+        distance = float(np.hypot(x_mm, y_mm))
+        z_feed = self.Z_RETRACT_FEED_MM_MIN
+        xy_feed = self.config.motion.xy_feed_mm_min
+        initial_lift = min(self.Z_INITIAL_RELEASE_MM, total_lift)
+        remaining_lift = total_lift - initial_lift
+        # Queue the Z-only lead and diagonal segment together. GRBL reaches the
+        # first block's exact XYZ endpoint before executing the next block, but
+        # can carry nonzero junction speed through it, so XY begins only after
+        # the full vertical clearance without an intermediate Idle stop.
+        waypoints: list[tuple[float, float, float, float]] = [
+            (0.0, 0.0, initial_lift, z_feed)
+        ]
+
+        if distance > 1e-6 and remaining_lift > 1e-6:
+            # Move as far in XY as the remaining Z retract takes at the two
+            # requested axis rates. This normally finishes Z during the first
+            # ~15 mm of the inter-PCB traverse.
+            z_time_min = remaining_lift / z_feed
+            overlap_distance = min(distance, xy_feed * z_time_min)
+            fraction = overlap_distance / distance
+            overlap_x = x_mm * fraction
+            overlap_y = y_mm * fraction
+            segment_time_min = max(overlap_distance / xy_feed, z_time_min)
+            coordinated_feed = float(
+                np.hypot(overlap_distance, remaining_lift) / segment_time_min
+            )
+            waypoints.append(
+                (overlap_x, overlap_y, remaining_lift, coordinated_feed)
+            )
+            remaining_x = x_mm - overlap_x
+            remaining_y = y_mm - overlap_y
+            if float(np.hypot(remaining_x, remaining_y)) > 1e-6:
+                waypoints.append((remaining_x, remaining_y, 0.0, xy_feed))
+        elif remaining_lift > 1e-6:
+            waypoints.append((0.0, 0.0, remaining_lift, z_feed))
+        elif distance > 1e-6:
+            waypoints.append((x_mm, y_mm, 0.0, xy_feed))
+
+        self._queue_log(
+            f"OVERLAPPED RETRACT: queued Z-only lead {initial_lift:+.3f}, then traverse "
+            f"X{x_mm:+.3f} Y{y_mm:+.3f} while completing Z to {self.VISION_Z_MM:+.3f}"
+        )
+        self.cnc.move_queued_relative_path(waypoints)
 
     def _flash_sequence_geometry(
         self,
@@ -1807,6 +2017,14 @@ class PcbFlasherApp(tk.Tk):
         mpos: tuple[float, float, float],
         reason: str,
     ) -> None:
+        with self.checkpoint_lock:
+            self._save_last_machine_position_unlocked(mpos, reason)
+
+    def _save_last_machine_position_unlocked(
+        self,
+        mpos: tuple[float, float, float],
+        reason: str,
+    ) -> None:
         sequence = self.saved_flash_sequence if isinstance(self.saved_flash_sequence, dict) else {}
         active_number = (
             self.flash_sequence_index + 1
@@ -1832,21 +2050,50 @@ class PcbFlasherApp(tk.Tk):
         path.write_text(json.dumps(payload, indent=2) + "\n")
 
     def _checkpoint_live_machine_position(self, reason: str) -> tuple[float, float, float]:
-        status = self.cnc.query_status()
-        mpos = status.get("MPos")
-        if not isinstance(mpos, tuple) or len(mpos) < 3:
-            raise RuntimeError("GRBL did not report a complete MPos for checkpointing")
-        position = (float(mpos[0]), float(mpos[1]), float(mpos[2]))
-        self._save_last_machine_position(position, reason)
-        if self.flash_sequence_index is not None:
-            self._save_flash_sequence_map(position, checkpoint_reason=reason)
-        self._queue_log(
-            f"POSITION CHECKPOINT ({reason}): X{position[0]:+.3f} "
-            f"Y{position[1]:+.3f} Z{position[2]:+.3f}"
-        )
-        return position
+        with self.checkpoint_lock:
+            status = self.cnc.query_status()
+            mpos = status.get("MPos")
+            if not isinstance(mpos, tuple) or len(mpos) < 3:
+                raise RuntimeError("GRBL did not report a complete MPos for checkpointing")
+            position = (float(mpos[0]), float(mpos[1]), float(mpos[2]))
+            saved_session = (
+                self.saved_flash_sequence.get("controller_session_id")
+                if isinstance(self.saved_flash_sequence, dict)
+                else None
+            )
+            sequence_frame_is_active = (
+                self.flash_sequence_index is not None
+                or saved_session is None
+                or saved_session == self.controller_session_id
+            )
+            if reason in {"app_close", "reload"} and not sequence_frame_is_active:
+                # A serial reconnect may have reset numeric MPos before the
+                # saved sequence was resumed/rebased. Associating that new
+                # zero-based frame with the old sequence origin would destroy
+                # the valid recovery anchor.
+                self._queue_log(
+                    f"POSITION CHECKPOINT ({reason}) skipped: saved sequence frame is not active; "
+                    f"live reset-frame MPos X{position[0]:+.3f} Y{position[1]:+.3f} Z{position[2]:+.3f}"
+                )
+                return position
+            self._save_last_machine_position(position, reason)
+            if self.flash_sequence_index is not None:
+                self._save_flash_sequence_map(position, checkpoint_reason=reason)
+            self._queue_log(
+                f"POSITION CHECKPOINT ({reason}): X{position[0]:+.3f} "
+                f"Y{position[1]:+.3f} Z{position[2]:+.3f}"
+            )
+            return position
 
     def _save_flash_sequence_map(
+        self,
+        current_mpos: tuple[float, ...] | None = None,
+        checkpoint_reason: str = "sequence_progress",
+    ) -> None:
+        with self.checkpoint_lock:
+            self._save_flash_sequence_map_unlocked(current_mpos, checkpoint_reason)
+
+    def _save_flash_sequence_map_unlocked(
         self,
         current_mpos: tuple[float, ...] | None = None,
         checkpoint_reason: str = "sequence_progress",
@@ -1886,9 +2133,13 @@ class PcbFlasherApp(tk.Tk):
             records.append(
                 {
                     "sequence_number": route_index + 1,
+                    "global_pcb_number": self._global_pcb_number(
+                        self.flash_sequence_sheet, route_index
+                    ),
                     "column": column + 1,
                     "row_from_bottom": row + 1,
                     "camera_center_reachable": self._slot_camera_reachable(row),
+                    "scheduled_cv_centering": self._automatic_slot_uses_cv(route_index, row),
                     "sensor_center_source": "cv_centered" if observed is not None else "lattice_prediction",
                     "sensor_mpos_xy_mm": [float(sensor[0]), float(sensor[1])],
                     "pogo_mpos_xy_mm": [float(pogo[0]), float(pogo[1])],
@@ -1915,14 +2166,17 @@ class PcbFlasherApp(tk.Tk):
             next_sequence_number = self.flash_sequence_index + 2
             next_target = {
                 "sequence_number": next_sequence_number,
+                "global_pcb_number": next_record["global_pcb_number"],
                 "column": next_record["column"],
                 "row_from_bottom": next_record["row_from_bottom"],
                 "camera_center_reachable": next_record["camera_center_reachable"],
+                "scheduled_cv_centering": next_record["scheduled_cv_centering"],
                 "sensor_mpos_xy_mm": next_record["sensor_mpos_xy_mm"],
                 "pogo_mpos_xy_mm": next_record["pogo_mpos_xy_mm"],
             }
         payload = {
             "sheet_number": self.flash_sequence_sheet,
+            "automatic_run_sheet_numbers": list(self.automatic_run_sheet_numbers),
             "controller_session_id": self.controller_session_id,
             "coordinate_reference_type": (
                 "aruco_id_2" if self.flash_sequence_sheet == 1 else "sheet2_transition_start"
@@ -1930,6 +2184,7 @@ class PcbFlasherApp(tk.Tk):
             "marker_id": self.ARUCO_MARKER_ID,
             "aruco_origin_mpos_xy_mm": list(self.flash_sequence_aruco_origin),
             "current_sequence_number": self.flash_sequence_index + 1,
+            "current_global_pcb_number": current_record["global_pcb_number"],
             "total_slots": len(self.flash_sequence_route),
             "top_rows_camera_centered": False,
             "camera_unreachable_top_rows": self.CAMERA_UNREACHABLE_TOP_ROWS,
@@ -1941,12 +2196,16 @@ class PcbFlasherApp(tk.Tk):
             "last_actual_mpos_mm": last_completed_pogo,
             "current_machine_mpos_mm": None if actual_mpos is None else list(actual_mpos),
             "last_completed_sequence_number": self.flash_sequence_index + 1,
+            "last_completed_global_pcb_number": current_record["global_pcb_number"],
             "last_completed_slot": {
                 "column": current_record["column"],
                 "row_from_bottom": current_record["row_from_bottom"],
             },
             "last_completed_pogo_mpos_mm": last_completed_pogo,
             "next_sequence_number": next_sequence_number,
+            "next_global_pcb_number": (
+                None if next_target is None else next_target["global_pcb_number"]
+            ),
             "next_target": next_target,
             "checkpoint_reason": checkpoint_reason,
             "saved_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -1996,7 +2255,80 @@ class PcbFlasherApp(tk.Tk):
         self.flash_sequence_actual_positions = actual_positions
         self.flash_sequence_index = int(saved["current_sequence_number"]) - 1
         self.flash_sequence_sheet = int(saved.get("sheet_number", 1))
+        saved_sheets = saved.get("automatic_run_sheet_numbers", [])
+        self.automatic_run_sheet_numbers = tuple(
+            int(sheet) for sheet in saved_sheets if sheet in {1, 2}
+        ) or (self.flash_sequence_sheet,)
         self.saved_flash_sequence = saved
+
+    def _continue_saved_automatic_run(self, saved: dict[str, Any]) -> None:
+        """Continue after the last completed checkpoint without repeating it."""
+        if self.flash_sequence_index is None or self.flash_sequence_aruco_origin is None:
+            self._show_error(RuntimeError("Saved automatic sequence state was not restored."))
+            return
+        flash_record = self.z_level_records.get("flash")
+        if flash_record is None:
+            self._show_error(RuntimeError("A commissioned Flash Z level is required to resume."))
+            return
+        current_sheet = self.flash_sequence_sheet
+        requested = self.automatic_run_sheet_numbers or (current_sheet,)
+        if current_sheet in requested:
+            remaining_sheets = requested[requested.index(current_sheet) :]
+        else:
+            remaining_sheets = (current_sheet,)
+        try:
+            flash_z = self._automatic_flash_z(float(flash_record["work_z_mm"]))
+            _start, flash_offset, _right, _up = self._flash_sequence_geometry()
+            starts = {
+                sheet: self._sheet_start_offset_from_aruco(sheet)
+                for sheet in remaining_sheets
+            }
+        except Exception as exc:
+            self._show_error(exc)
+            return
+        resume_index = self.flash_sequence_index + 1
+        aruco_origin = self.flash_sequence_aruco_origin
+        total_remaining = max(0, len(self.flash_sequence_route) - resume_index)
+        total_remaining += max(0, len(remaining_sheets) - 1) * len(self.flash_sequence_route)
+        self.program_paused = False
+
+        def operation() -> list[dict[str, object]]:
+            self.cnc.clear_cancel()
+            self._ensure_vision_z()
+            completed: list[dict[str, object]] = []
+            for position, sheet in enumerate(remaining_sheets):
+                completed.extend(
+                    self._run_one_automatic_sheet(
+                        sheet,
+                        aruco_origin,
+                        starts[sheet],
+                        flash_offset,
+                        flash_z,
+                        resume_from_index=(resume_index if position == 0 else None),
+                    )
+                )
+            return completed
+
+        def done(completed: list[dict[str, object]]) -> None:
+            self.pcb_target_centered = False
+            self.pcb_vision_var.set(
+                f"Resumed automatic run complete: {len(completed)}/{total_remaining} remaining positions"
+            )
+            self.operation_var.set("Saved automatic run complete")
+            self._queue_log(
+                f"AUTOMATIC RESUME COMPLETE: {len(completed)}/{total_remaining} remaining positions"
+            )
+            self._update_button_states()
+
+        if total_remaining == 0:
+            self.operation_var.set("Saved sequence is already complete")
+            self._update_button_states()
+            return
+        self._run_task(
+            f"Continuing saved automatic run — {total_remaining} positions remaining",
+            operation,
+            done,
+        )
 
     def _resume_same_controller_session(
         self,
@@ -2054,8 +2386,8 @@ class PcbFlasherApp(tk.Tk):
                 f"{current_number}/20 without returning to the previous pogo"
             )
             self._update_button_states()
-            if isinstance(next_number, int):
-                self.after_idle(self._next_flash)
+            if self._saved_run_has_remaining(saved):
+                self.after_idle(lambda: self._continue_saved_automatic_run(saved))
 
         self._run_task("Homing Z before same-session sequence continuation", operation, done)
 
@@ -2064,15 +2396,26 @@ class PcbFlasherApp(tk.Tk):
         saved: dict[str, Any],
         old_origin: tuple[float, float],
         anchor_mpos: tuple[float, float],
+        *,
+        exact_close_checkpoint: bool = True,
     ) -> None:
         """Rebase a sequence when reconnect reset MPos but the gantry never moved."""
         current_number = int(saved["current_sequence_number"])
         next_number = saved.get("next_sequence_number")
         if not messagebox.askyesno(
             "Recover clean restart position",
-            "The app saved the gantry pose immediately before the serial connection closed. Reopening GRBL "
-            "reset its numeric MPos, but the gantry appears to be at that same physical pose.\n\n"
-            "Confirm that the machine was not pushed or moved while the app was closed. The machine will home Z, "
+            (
+                "The app saved the gantry pose immediately before the serial connection closed. "
+                if exact_close_checkpoint
+                else "Only the last completed-position checkpoint is available from the previous app version. "
+            )
+            + "Reopening GRBL reset its numeric MPos.\n\n"
+            + (
+                "Confirm that the machine was not pushed or moved while the app was closed. "
+                if exact_close_checkpoint
+                else "Continue only if the gantry was stationary at that last completed position when the app stopped, and has not been moved since. "
+            )
+            + "The machine will home Z, "
             + (
                 f"rebase the saved sheet coordinates here, and continue directly to flash {int(next_number)}/20."
                 if isinstance(next_number, int)
@@ -2125,8 +2468,8 @@ class PcbFlasherApp(tk.Tk):
                 f"X{homed_mpos[0]:+.3f} Y{homed_mpos[1]:+.3f}"
             )
             self._update_button_states()
-            if isinstance(next_number, int):
-                self.after_idle(self._next_flash)
+            if self._saved_run_has_remaining(saved):
+                self.after_idle(lambda: self._continue_saved_automatic_run(saved))
 
         self._run_task("Homing Z and recovering clean-restart coordinates", operation, done)
 
@@ -2193,6 +2536,7 @@ class PcbFlasherApp(tk.Tk):
         except (OSError, ValueError, TypeError):
             last_position_payload = {}
         clean_restart_anchor: tuple[float, float] | None = None
+        exact_close_checkpoint = False
         if isinstance(last_position_payload, dict):
             last_origin = last_position_payload.get("aruco_origin_mpos_xy_mm")
             last_current = last_position_payload.get("current_machine_mpos_mm")
@@ -2213,6 +2557,16 @@ class PcbFlasherApp(tk.Tk):
                 saved_current = last_current
                 if last_position_payload.get("checkpoint_reason") in {"app_close", "reload"}:
                     clean_restart_anchor = (float(last_current[0]), float(last_current[1]))
+                    exact_close_checkpoint = True
+        if (
+            clean_restart_anchor is None
+            and isinstance(saved_current, list)
+            and len(saved_current) >= 2
+        ):
+            # Backward-compatible recovery for checkpoints written by builds
+            # that did not trap scripted app termination. This path requires a
+            # stronger operator confirmation in the recovery dialog.
+            clean_restart_anchor = (float(saved_current[0]), float(saved_current[1]))
         direct_continuity = False
         continuity_error_mm: float | None = None
         try:
@@ -2234,7 +2588,12 @@ class PcbFlasherApp(tk.Tk):
         use_aruco_reference = not direct_continuity
         saved_sheet = int(saved.get("sheet_number", 1))
         if use_aruco_reference and clean_restart_anchor is not None:
-            self._resume_from_clean_restart_anchor(saved, old_origin, clean_restart_anchor)
+            self._resume_from_clean_restart_anchor(
+                saved,
+                old_origin,
+                clean_restart_anchor,
+                exact_close_checkpoint=exact_close_checkpoint,
+            )
             return
         if use_aruco_reference and saved_sheet == 2:
             mismatch_text = (
@@ -2430,7 +2789,7 @@ class PcbFlasherApp(tk.Tk):
             )
             self.pcb_vision_var.set(
                 f"Sheet {self.flash_sequence_sheet} resumed at flash {current_number}/20. "
-                "Press Next Flash to continue."
+                "Continuing automatically from the next unfinished position."
             )
             self._save_flash_sequence_map(mpos, checkpoint_reason="resume")
             self._queue_log(
@@ -2439,6 +2798,8 @@ class PcbFlasherApp(tk.Tk):
                 f"return error {float(result['return_error_mm']):.3f} mm"
             )
             self._update_button_states()
+            if self._saved_run_has_remaining(saved):
+                self.after_idle(lambda: self._continue_saved_automatic_run(saved))
 
         self._run_task(f"Resuming saved flash sequence at {current_number}/20", operation, done)
 
@@ -2883,18 +3244,46 @@ class PcbFlasherApp(tk.Tk):
     def _hold(self) -> None:
         try:
             self.cnc.feed_hold()
-            self.operation_var.set("Feed hold sent")
+            self.program_paused = True
+            self.operation_var.set("Pausing — saving current machine position")
+            self._update_button_states()
+
+            def checkpoint_pause() -> None:
+                try:
+                    deadline = time.monotonic() + 4.0
+                    last_state = "unknown"
+                    while time.monotonic() < deadline:
+                        status = self.cnc.query_status()
+                        last_state = str(status.get("state", "unknown"))
+                        if last_state == "Idle" or last_state.startswith("Hold"):
+                            self._checkpoint_live_machine_position("pause")
+                            self.ui_queue.put(("pause_checkpoint", last_state))
+                            return
+                        time.sleep(0.03)
+                    raise RuntimeError(
+                        f"GRBL did not enter Hold for pause checkpoint; state={last_state}"
+                    )
+                except Exception as exc:
+                    self.ui_queue.put(("pause_checkpoint_error", exc))
+
+            threading.Thread(target=checkpoint_pause, daemon=True).start()
         except Exception as exc:
             self._show_error(exc)
 
     def _resume(self) -> None:
+        if not self.busy:
+            self._resume_saved_flash_sequence()
+            return
         try:
             self.cnc.resume()
-            self.operation_var.set("Resume sent")
+            self.program_paused = False
+            self.operation_var.set("Automatic run resumed")
+            self._update_button_states()
         except Exception as exc:
             self._show_error(exc)
 
     def _cancel(self) -> None:
+        self.program_paused = False
         cancelling_keyboard_jog = self.keyboard_jogging
         self.held_jog_key = None
         for timer_id in self.jog_release_after_ids.values():
@@ -2925,6 +3314,9 @@ class PcbFlasherApp(tk.Tk):
 
     def _invalidate_xy_calibration(self) -> None:
         self.xy_session_active = False
+        self.calibration_status_var.set(
+            f"Calibration needed — place ArUco ID {self.ARUCO_MARKER_ID} in view and press Calibrate"
+        )
         self.z_homed_session = False
         self.z_work_offset_mpos_mm = None
         self.z_reference_var.set(
@@ -3408,19 +3800,21 @@ class PcbFlasherApp(tk.Tk):
                 try:
                     observation = self._observe_stable_pcb_target(
                         expected,
-                        frame_count=20 if high_precision else (36 if isolated_mode else 18),
+                        frame_count=12 if high_precision else (36 if isolated_mode else 18),
                         allow_isolated_near_expected=allow_isolated_near_reference,
                         fallback_pitch_px=(float(fallback_pitch[0]), float(fallback_pitch[1])),
-                        # AVFoundation exposes no manual exposure control for
-                        # this UVC camera. Sheet-edge and column moves change
-                        # the bright-area ratio sharply, so wait about two
-                        # seconds and retry once without moving if necessary.
+                        # Automatic runs need a short exposure-settle window.
+                        # Six discarded frames plus twelve measured frames is
+                        # normally below one second while retaining a robust
+                        # eight-frame lock requirement.
                         settle_frame_count=(
-                            60 if isolated_mode and iteration == 1 else None
+                            (6 if high_precision else 60)
+                            if isolated_mode and iteration == 1
+                            else None
                         ),
                         expected_sheet_column=expected_sheet_column,
                         allow_isolated_anywhere=allow_isolated_anywhere,
-                        minimum_locked_frames=(14 if high_precision else 6) if isolated_mode else None,
+                        minimum_locked_frames=(8 if high_precision else 6) if isolated_mode else None,
                     )
                     break
                 except RuntimeError as exc:
@@ -3478,8 +3872,8 @@ class PcbFlasherApp(tk.Tk):
             final_center, final_error, final_locks = center, error, locks
             if converged:
                 precision_confirmations += 1
-                # The accepted position is verified by this one independent
-                # 20-frame median. Repeating a second long verification added
+                # The accepted position is verified by this independent
+                # 12-frame median. Repeating a second long verification added
                 # latency without improving the machine-space correction.
                 break
             precision_confirmations = 0
@@ -3511,7 +3905,9 @@ class PcbFlasherApp(tk.Tk):
                 )
             self.cnc.clear_cancel()
             self.cnc.move_relative_xy(
-                float(correction[0]), float(correction[1]), min(300.0, self.config.motion.xy_feed_mm_min)
+                float(correction[0]),
+                float(correction[1]),
+                min(self.CV_CORRECTION_FEED_MM_MIN, self.config.motion.xy_feed_mm_min),
             )
             total += correction
             predicted_pixel_shift = np.linalg.solve(base_matrix * scale, correction)
@@ -4249,6 +4645,9 @@ class PcbFlasherApp(tk.Tk):
             self.transform_vars["A"].set(
                 f"local (0,0) at MPos ({center_xy[0]:.3f}, {center_xy[1]:.3f}) | error {tray.centering_error_mm:.3f} mm"
             )
+            self.calibration_status_var.set(
+                f"Calibrated — ArUco ID {self.ARUCO_MARKER_ID} origin set; Z homed; run controls enabled"
+            )
             for item in self.residual_tree.get_children():
                 self.residual_tree.delete(item)
             self.residual_tree.insert(
@@ -4714,18 +5113,28 @@ class PcbFlasherApp(tk.Tk):
     def _position_monitor_loop(self) -> None:
         while not self.closing_event.is_set():
             origin = self.qr1_head_center_xy
-            if origin is not None and self.cnc.connected:
+            if self.cnc.connected:
                 try:
                     status = self.cnc.query_status()
                     position = status.get("MPos")
-                    if isinstance(position, tuple):
+                    if isinstance(position, tuple) and len(position) >= 3:
+                        local_xy = (
+                            None
+                            if origin is None
+                            else (
+                                float(position[0]) - origin[0],
+                                float(position[1]) - origin[1],
+                            )
+                        )
                         self.ui_queue.put(
                             (
-                                "xy_position",
+                                "machine_position",
                                 (
-                                    float(position[0]) - origin[0],
-                                    float(position[1]) - origin[1],
+                                    float(position[0]),
+                                    float(position[1]),
+                                    float(position[2]),
                                     str(status["state"]),
+                                    local_xy,
                                 ),
                             )
                         )
@@ -4766,25 +5175,37 @@ class PcbFlasherApp(tk.Tk):
                 self._append_log(str(payload))
             elif kind == "task_error":
                 self.busy = False
+                self.program_paused = False
                 self.operation_var.set("Operation failed")
                 self._show_error(payload)
             elif kind == "task_done":
                 label, result, callback = payload
                 self.busy = False
+                self.program_paused = False
                 self.operation_var.set(f"{label} complete")
                 if callback:
                     callback(result)
+            elif kind == "pause_checkpoint":
+                self.operation_var.set(f"Paused and checkpointed — GRBL {payload}")
+                self._append_log(f"PAUSE CHECKPOINT SAVED: GRBL {payload}")
+            elif kind == "pause_checkpoint_error":
+                self._append_log(f"PAUSE CHECKPOINT FAILED: {payload}")
+                self.operation_var.set("Paused, but checkpoint save failed")
             elif kind == "calibration_progress":
                 sheet, board, status = payload
                 self.operation_var.set(f"Sheet {sheet}: {board} - {status}")
             elif kind == "move_progress":
                 move: FlashMove = payload
                 self.operation_var.set(f"{move.sheet}/{move.board_id}: {move.kind.value}")
-            elif kind == "xy_position":
-                x_mm, y_mm, state = payload
-                self.live_xy_var.set(
-                    f"ArUco Local XY: X {x_mm:+.3f} mm   Y {y_mm:+.3f} mm   [{state}]"
+            elif kind == "machine_position":
+                x_mm, y_mm, z_mm, state, local_xy = payload
+                self.machine_xyz_var.set(
+                    f"Machine XYZ: X {x_mm:+.3f}   Y {y_mm:+.3f}   Z {z_mm:+.3f} mm   [{state}]"
                 )
+                if isinstance(local_xy, tuple):
+                    self.live_xy_var.set(
+                        f"ArUco Local XY: X {local_xy[0]:+.3f} mm   Y {local_xy[1]:+.3f} mm   [{state}]"
+                    )
             elif kind == "keyboard_jog_error":
                 generation, error = payload
                 if generation == self.keyboard_jog_generation:
@@ -4812,13 +5233,17 @@ class PcbFlasherApp(tk.Tk):
                     f"PCB vision series {number}/{total} — column {column}, row {row}"
                 )
             elif kind == "automatic_run_progress":
-                sheet, number, total, phase = payload
+                sheet, number, total, global_pcb_number, phase = payload
                 self.operation_var.set(
-                    f"Sheet {sheet} — position {number}/{total}: {phase}"
+                    f"PCB {global_pcb_number}/40 — Sheet {sheet}, position {number}/{total}: {phase}"
                 )
                 self.pcb_vision_var.set(
-                    f"Automatic run: Sheet {sheet}, position {number}/{total} — {phase}"
+                    f"Automatic run: PCB {global_pcb_number}/40 — "
+                    f"Sheet {sheet}, position {number}/{total} — {phase}"
                 )
+        if not self.cnc.connected and not self.cnc_status_var.get().startswith("CNC disconnected"):
+            self.cnc_status_var.set("CNC disconnected — press Connect CNC")
+            self._invalidate_xy_calibration()
         self._update_button_states()
         self.after(75, self._drain_ui_queue)
 
@@ -4871,6 +5296,13 @@ class PcbFlasherApp(tk.Tk):
         self.camera = CameraDevice(self.config.camera)
         self.xy_motion_calibration = load_motion_calibration(self.config_path.parent / "xy_calibration.json")
         self.saved_flash_sequence = self._load_saved_flash_sequence()
+        if isinstance(self.saved_flash_sequence, dict):
+            saved_sheets = self.saved_flash_sequence.get("automatic_run_sheet_numbers", [])
+            self.automatic_run_sheet_numbers = tuple(
+                int(sheet) for sheet in saved_sheets if sheet in {1, 2}
+            ) or (int(self.saved_flash_sequence.get("sheet_number", 1)),)
+        else:
+            self.automatic_run_sheet_numbers = ()
         self.transforms.clear()
         self.generated_moves.clear()
         self._invalidate_xy_calibration()
@@ -4884,18 +5316,32 @@ class PcbFlasherApp(tk.Tk):
         messagebox.showerror("PCB Flasher", str(error))
 
     def _on_close(self) -> None:
+        if self.close_started:
+            return
+        self.close_started = True
         motion_active = self.busy or self.keyboard_jogging
         self.closing_event.set()
         with self.keyboard_jog_condition:
             self.keyboard_jog_condition.notify_all()
         try:
-            if self.cnc.connected and not self.busy and not self.keyboard_jogging:
+            if self.cnc.connected:
                 try:
+                    if motion_active:
+                        # Freeze the planner first so the persisted XYZ is a
+                        # real stationary restart anchor, even when the app is
+                        # closed during an automatic transition.
+                        self.cnc.feed_hold()
+                        deadline = time.monotonic() + 1.5
+                        while time.monotonic() < deadline:
+                            state = str(self.cnc.query_status().get("state", ""))
+                            if state == "Idle" or state.startswith("Hold"):
+                                break
+                            time.sleep(0.03)
                     self._checkpoint_live_machine_position("app_close")
                 except Exception:
                     pass
-            if self.cnc.connected and motion_active:
-                self.cnc.cancel_motion()
+                if motion_active:
+                    self.cnc.cancel_motion()
             self.cnc.disconnect(reset_controller=motion_active)
             self.camera.disconnect()
         finally:
@@ -4921,6 +5367,10 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         messagebox.showerror("PCB Flasher startup failed", str(exc))
         return 1
+    # Make scripted development restarts follow the same checkpointing path as
+    # closing the window from its title bar.
+    for shutdown_signal in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(shutdown_signal, lambda _signum, _frame: app.after(0, app._on_close))
     app.mainloop()
     return 0
 

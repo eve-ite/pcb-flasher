@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from config import load_config
-from grbl import GrblController
+from grbl import GrblController, GrblError
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -13,13 +13,14 @@ class RecordingGrbl(GrblController):
         config = load_config(PROJECT_ROOT / "config.json")
         super().__init__(config.cnc)
         self.commands: list[str] = []
+        self.idle_waits = 0
         self.cancel_event.clear()
 
     def send_line(self, command: str) -> None:
         self.commands.append(command)
 
     def wait_for_idle(self) -> None:
-        pass
+        self.idle_waits += 1
 
     def _write_realtime(self, payload: bytes, description: str, *, log_write: bool = True) -> None:
         self.commands.append(payload.decode("latin-1"))
@@ -47,6 +48,11 @@ class FakeSerial:
 
     def close(self) -> None:
         self.is_open = False
+
+
+class BrokenWriteSerial(FakeSerial):
+    def write(self, payload: bytes) -> None:
+        raise OSError(6, "Device not configured")
 
 
 class GrblCommandTests(unittest.TestCase):
@@ -91,6 +97,27 @@ class GrblCommandTests(unittest.TestCase):
             ["$J=G91 G21 X100.0000 Y-100.0000 F1200.0"],
         )
 
+    def test_relative_path_queues_all_segments_before_one_idle_wait(self) -> None:
+        controller = RecordingGrbl()
+
+        controller.move_queued_relative_path(
+            [
+                (0.0, 0.0, 1.5, 400.0),
+                (12.0, -9.0, 6.0, 1077.0),
+                (8.0, -6.0, 0.0, 1000.0),
+            ]
+        )
+
+        self.assertEqual(
+            controller.commands,
+            [
+                "G91 G21 G1 Z1.5000 F400.0",
+                "G91 G21 G1 X12.0000 Y-9.0000 Z6.0000 F1077.0",
+                "G91 G21 G1 X8.0000 Y-6.0000 F1000.0",
+            ],
+        )
+        self.assertEqual(controller.idle_waits, 1)
+
     def test_keyboard_jog_cancel_does_not_send_feed_hold(self) -> None:
         controller = RecordingGrbl()
 
@@ -129,6 +156,20 @@ class GrblCommandTests(unittest.TestCase):
         controller.disconnect(reset_controller=True)
 
         self.assertEqual(serial_port.writes, [b"\x85", b"!", b"\x18"])
+
+    def test_transport_write_error_invalidates_stale_open_port(self) -> None:
+        controller = GrblController(load_config(PROJECT_ROOT / "config.json").cnc)
+        serial_port = BrokenWriteSerial()
+        controller.serial_port = serial_port  # type: ignore[assignment]
+        controller.port_name = "/dev/cu.usbserial-test"
+
+        with self.assertRaisesRegex(GrblError, "Device not configured"):
+            controller.send_line("G21")
+
+        self.assertFalse(controller.connected)
+        self.assertIsNone(controller.serial_port)
+        self.assertIsNone(controller.port_name)
+        self.assertFalse(serial_port.is_open)
 
 
 if __name__ == "__main__":

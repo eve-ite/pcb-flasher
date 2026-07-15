@@ -1,28 +1,28 @@
 {
   "coordinate_space": "GRBL MPos",
   "mpos_mm": [
-    43.96,
-    -77.84,
-    -13.521
+    0.043,
+    -55.449,
+    6.229
   ],
   "current_machine_mpos_mm": [
-    43.96,
-    -77.84,
-    -13.521
+    0.043,
+    -55.449,
+    6.229
   ],
   "coordinate_frame_preserved": false,
   "coordinate_reference_type": "sheet2_transition_start",
   "aruco_origin_mpos_xy_mm": [
-    -108.139,
-    -78.456
+    -64.814,
+    105.29
   ],
-  "checkpoint_reason": "next_flash",
-  "saved_at": "2026-07-14T15:08:04-0700",
+  "checkpoint_reason": "automatic_run",
+  "saved_at": "2026-07-14T21:24:05-0700",
   "sequence_number": 20,
   "last_completed_pogo_mpos_mm": [
-    43.96,
-    -77.84,
-    -13.521
+    0.043,
+    -55.449,
+    -1.471
   ],
   "last_completed_slot": {
     "column": 2,

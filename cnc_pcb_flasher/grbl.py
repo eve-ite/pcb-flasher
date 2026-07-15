@@ -203,6 +203,7 @@ class GrblController:
                 serial_port.write((command.strip() + "\n").encode("ascii"))
                 serial_port.flush()
             except (serial.SerialException, serial.SerialTimeoutException, OSError) as exc:
+                self._invalidate_transport(f"write failed: {exc}")
                 raise GrblError(f"Serial write failed: {exc}") from exc
 
             deadline = time.monotonic() + self.settings.command_timeout_s
@@ -236,6 +237,37 @@ class GrblController:
         self.send_line(" ".join(words))
         time.sleep(0.05)
         self.wait_for_idle()
+
+    def move_queued_relative_path(
+        self,
+        waypoints: list[tuple[float, float, float, float]],
+    ) -> None:
+        """Queue incremental XYZ path segments and wait once at the end.
+
+        These are normal G1 blocks rather than $J jogs. GRBL's ``ok`` means a
+        block has entered its parser/planner, so sending the short path without
+        an Idle wait between blocks lets the planner join consecutive motion.
+        Each tuple is ``(dx_mm, dy_mm, dz_mm, feed_mm_min)``.
+        """
+        self._check_cancelled()
+        queued = False
+        for x_mm, y_mm, z_mm, feed_mm_min in waypoints:
+            if not any((x_mm, y_mm, z_mm)):
+                continue
+            if feed_mm_min <= 0:
+                raise ValueError("Queued path feed must be positive")
+            words = ["G91", "G21", "G1"]
+            if x_mm:
+                words.append(f"X{x_mm:.4f}")
+            if y_mm:
+                words.append(f"Y{y_mm:.4f}")
+            if z_mm:
+                words.append(f"Z{z_mm:.4f}")
+            words.append(f"F{feed_mm_min:.1f}")
+            self.send_line(" ".join(words))
+            queued = True
+        if queued:
+            self.wait_for_idle()
 
     def jog_relative(
         self,
@@ -346,6 +378,7 @@ class GrblController:
             serial_port.write(payload)
             serial_port.flush()
         except (serial.SerialException, serial.SerialTimeoutException, OSError) as exc:
+            self._invalidate_transport(f"write failed: {exc}")
             raise GrblError(f"Serial write failed: {exc}") from exc
         if log_write:
             self.log(f"> {description}")
@@ -355,6 +388,7 @@ class GrblController:
         try:
             raw = serial_port.readline()
         except (serial.SerialException, OSError) as exc:
+            self._invalidate_transport(f"read failed: {exc}")
             raise GrblError(f"Serial read failed: {exc}") from exc
         if not raw:
             return None
@@ -363,10 +397,33 @@ class GrblController:
 
     def _drain_input(self) -> None:
         serial_port = self._require_connection()
-        while serial_port.in_waiting:
-            line = self._read_line()
-            if line:
-                self.log(f"< {line}")
+        try:
+            while serial_port.in_waiting:
+                line = self._read_line()
+                if line:
+                    self.log(f"< {line}")
+        except (serial.SerialException, OSError) as exc:
+            self._invalidate_transport(f"read failed: {exc}")
+            raise GrblError(f"Serial read failed: {exc}") from exc
+
+    def _invalidate_transport(self, reason: str) -> None:
+        """Drop a pyserial object whose OS device has disappeared.
+
+        macOS can leave ``is_open`` true after a USB reconnect even though all
+        I/O fails with ENXIO/EIO. Clearing the object immediately makes the UI
+        expose Connect again instead of treating that dead descriptor as a
+        valid connection.
+        """
+        serial_port = self.serial_port
+        self.serial_port = None
+        self.port_name = None
+        self.cancel_event.set()
+        if serial_port is not None:
+            try:
+                serial_port.close()
+            except (serial.SerialException, OSError):
+                pass
+        self.log(f"CNC CONNECTION LOST: {reason}; reconnect required")
 
     def _require_connection(self) -> serial.Serial:
         if not self.connected or self.serial_port is None:

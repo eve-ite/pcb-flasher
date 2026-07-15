@@ -1,37 +1,41 @@
 {
   "sheet_number": 2,
-  "controller_session_id": "2c631411409c4f0a93d77fdfc055de96",
+  "automatic_run_sheet_numbers": [
+    1,
+    2
+  ],
+  "controller_session_id": "a9f534c582bd4e5981831e1d1ead2667",
   "coordinate_reference_type": "sheet2_transition_start",
   "marker_id": 2,
   "aruco_origin_mpos_xy_mm": [
-    -108.139,
-    -78.456
+    -64.814,
+    105.29
   ],
   "current_sequence_number": 20,
   "total_slots": 20,
   "top_rows_camera_centered": false,
   "camera_unreachable_top_rows": 3,
   "fitted_right_vector_mm": [
-    68.381,
-    0.006000000000000227
+    68.489,
+    0.045999999999999375
   ],
   "fitted_up_vector_mm": [
-    0.0022000000000000834,
-    19.482
+    -0.04749999999999973,
+    19.48966666666667
   ],
   "sensor_to_pogo_xy_mm": [
     -54.0,
     -43.6
   ],
   "last_actual_mpos_mm": [
-    43.96,
-    -77.84,
-    -13.521
+    0.043,
+    -55.449,
+    -1.471
   ],
   "current_machine_mpos_mm": [
-    43.96,
-    -77.84,
-    -13.521
+    0.043,
+    -55.449,
+    6.229
   ],
   "last_completed_sequence_number": 20,
   "last_completed_slot": {
@@ -39,33 +43,34 @@
     "row_from_bottom": 1
   },
   "last_completed_pogo_mpos_mm": [
-    43.96,
-    -77.84,
-    -13.521
+    0.043,
+    -55.449,
+    -1.471
   ],
   "next_sequence_number": null,
   "next_target": null,
-  "checkpoint_reason": "next_flash",
-  "saved_at": "2026-07-14T15:08:04-0700",
+  "checkpoint_reason": "automatic_run",
+  "saved_at": "2026-07-14T21:24:05-0700",
   "slots": [
     {
       "sequence_number": 1,
       "column": 1,
       "row_from_bottom": 1,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        29.578999999999994,
-        -34.246
+        -14.476,
+        -11.759
       ],
       "pogo_mpos_xy_mm": [
-        -24.421000000000006,
-        -77.846
+        -68.476,
+        -55.359
       ],
       "actual_visit_mpos_mm": [
-        -24.420999999999992,
-        -77.846,
-        -1.991
+        -68.476,
+        -55.359,
+        -1.471
       ]
     },
     {
@@ -73,19 +78,20 @@
       "column": 1,
       "row_from_bottom": 2,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        29.578999999999994,
-        -14.803000000000004
+        -14.56,
+        7.716
       ],
       "pogo_mpos_xy_mm": [
-        -24.421000000000006,
-        -58.403000000000006
+        -68.56,
+        -35.884
       ],
       "actual_visit_mpos_mm": [
-        -24.420999999999992,
-        -58.403000000000006,
-        -1.991
+        -68.56,
+        -35.884,
+        -1.471
       ]
     },
     {
@@ -93,19 +99,20 @@
       "column": 1,
       "row_from_bottom": 3,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        29.584999999999994,
-        4.777999999999992
+        -14.644,
+        27.191
       ],
       "pogo_mpos_xy_mm": [
-        -24.415000000000006,
-        -38.82200000000001
+        -68.644,
+        -16.409000000000002
       ],
       "actual_visit_mpos_mm": [
-        -24.414999999999992,
-        -38.822,
-        -1.991
+        -68.644,
+        -16.409,
+        -1.471
       ]
     },
     {
@@ -113,19 +120,20 @@
       "column": 1,
       "row_from_bottom": 4,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        29.584999999999994,
-        24.194000000000003
+        -14.626,
+        46.71
       ],
       "pogo_mpos_xy_mm": [
-        -24.415000000000006,
-        -19.406
+        -68.626,
+        3.1099999999999994
       ],
       "actual_visit_mpos_mm": [
-        -24.414999999999992,
-        -19.406000000000006,
-        -1.991
+        -68.626,
+        3.11,
+        -1.471
       ]
     },
     {
@@ -133,19 +141,20 @@
       "column": 1,
       "row_from_bottom": 5,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        29.587799999999994,
-        43.681999999999995
+        -14.670750000000004,
+        66.19366666666664
       ],
       "pogo_mpos_xy_mm": [
-        -24.412200000000006,
-        0.08199999999999363
+        -68.67075,
+        22.593666666666643
       ],
       "actual_visit_mpos_mm": [
-        -24.412999999999997,
-        0.09799999999999898,
-        -1.991
+        -68.753,
+        22.568,
+        -1.471
       ]
     },
     {
@@ -153,19 +162,20 @@
       "column": 1,
       "row_from_bottom": 6,
       "camera_center_reachable": true,
-      "sensor_center_source": "cv_centered",
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        29.590999999999994,
-        63.18499999999999
+        -14.718250000000003,
+        85.68333333333331
       ],
       "pogo_mpos_xy_mm": [
-        -24.409000000000006,
-        19.584999999999987
+        -68.71825,
+        42.08333333333331
       ],
       "actual_visit_mpos_mm": [
-        -24.408999999999992,
-        19.584999999999994,
-        -1.991
+        -68.819,
+        42.048,
+        -1.471
       ]
     },
     {
@@ -173,19 +183,20 @@
       "column": 1,
       "row_from_bottom": 7,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        29.525999999999996,
-        82.664
+        -14.761,
+        105.169
       ],
       "pogo_mpos_xy_mm": [
-        -24.474000000000004,
-        39.064
+        -68.761,
+        61.568999999999996
       ],
       "actual_visit_mpos_mm": [
-        -24.47399999999999,
-        39.06399999999999,
-        -1.991
+        -68.761,
+        61.569,
+        -1.471
       ]
     },
     {
@@ -193,19 +204,20 @@
       "column": 1,
       "row_from_bottom": 8,
       "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        29.594399999999993,
-        102.12799999999999
+        -14.813250000000002,
+        124.66266666666667
       ],
       "pogo_mpos_xy_mm": [
-        -24.405600000000007,
-        58.527999999999984
+        -68.81325,
+        81.06266666666667
       ],
       "actual_visit_mpos_mm": [
-        -24.408,
-        58.55399999999999,
-        -1.991
+        -68.811,
+        81.058,
+        -1.471
       ]
     },
     {
@@ -213,19 +225,20 @@
       "column": 1,
       "row_from_bottom": 9,
       "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        29.596599999999995,
-        121.60999999999999
+        -14.860750000000001,
+        144.15233333333333
       ],
       "pogo_mpos_xy_mm": [
-        -24.403400000000005,
-        78.00999999999999
+        -68.86075,
+        100.55233333333334
       ],
       "actual_visit_mpos_mm": [
-        -24.403999999999996,
-        78.04,
-        -1.991
+        -68.858,
+        100.546,
+        -1.471
       ]
     },
     {
@@ -233,19 +246,20 @@
       "column": 1,
       "row_from_bottom": 10,
       "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        29.598799999999994,
-        141.09199999999998
+        -14.908250000000002,
+        163.642
       ],
       "pogo_mpos_xy_mm": [
-        -24.401200000000006,
-        97.49199999999999
+        -68.90825000000001,
+        120.042
       ],
       "actual_visit_mpos_mm": [
-        -24.403999999999996,
-        97.527,
-        -1.991
+        -68.902,
+        120.035,
+        -1.471
       ]
     },
     {
@@ -253,19 +267,20 @@
       "column": 2,
       "row_from_bottom": 10,
       "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.9798,
-        141.09799999999998
+        53.58075000000001,
+        163.688
       ],
       "pogo_mpos_xy_mm": [
-        43.9798,
-        97.49799999999999
+        -0.419249999999991,
+        120.088
       ],
       "actual_visit_mpos_mm": [
-        43.887000000000015,
-        97.52499999999999,
-        -1.991
+        -0.614,
+        120.036,
+        -1.471
       ]
     },
     {
@@ -273,19 +288,20 @@
       "column": 2,
       "row_from_bottom": 9,
       "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.9776,
-        121.61599999999999
+        53.62825000000001,
+        144.19833333333332
       ],
       "pogo_mpos_xy_mm": [
-        43.977599999999995,
-        78.01599999999999
+        -0.3717499999999916,
+        100.59833333333333
       ],
       "actual_visit_mpos_mm": [
-        43.885000000000005,
-        78.04,
-        -1.991
+        -0.568,
+        100.546,
+        -1.471
       ]
     },
     {
@@ -293,19 +309,20 @@
       "column": 2,
       "row_from_bottom": 8,
       "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.9754,
-        102.13399999999999
+        53.67575000000001,
+        124.70866666666666
       ],
       "pogo_mpos_xy_mm": [
-        43.97539999999999,
-        58.533999999999985
+        -0.32424999999999216,
+        81.10866666666666
       ],
       "actual_visit_mpos_mm": [
-        43.884,
-        58.55399999999999,
-        -1.991
+        -0.52,
+        81.059,
+        -1.471
       ]
     },
     {
@@ -313,19 +330,20 @@
       "column": 2,
       "row_from_bottom": 7,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        97.98100000000001,
-        82.579
+        53.726,
+        105.223
       ],
       "pogo_mpos_xy_mm": [
-        43.98100000000001,
-        38.97899999999999
+        -0.2740000000000009,
+        61.623
       ],
       "actual_visit_mpos_mm": [
-        43.98100000000001,
-        38.979,
-        -1.991
+        -0.274,
+        61.623,
+        -1.471
       ]
     },
     {
@@ -333,19 +351,20 @@
       "column": 2,
       "row_from_bottom": 6,
       "camera_center_reachable": true,
-      "sensor_center_source": "cv_centered",
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.961,
-        63.08399999999999
+        53.77075000000001,
+        85.72933333333332
       ],
       "pogo_mpos_xy_mm": [
-        43.961,
-        19.483999999999988
+        -0.2292499999999933,
+        42.129333333333314
       ],
       "actual_visit_mpos_mm": [
-        43.961,
-        19.483999999999995,
-        -1.991
+        -0.23,
+        42.134,
+        -1.471
       ]
     },
     {
@@ -353,19 +372,20 @@
       "column": 2,
       "row_from_bottom": 5,
       "camera_center_reachable": true,
-      "sensor_center_source": "cv_centered",
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.99900000000001,
-        43.599999999999994
+        53.818250000000006,
+        66.23966666666665
       ],
       "pogo_mpos_xy_mm": [
-        43.99900000000001,
-        -7.105427357601002e-15
+        -0.18174999999999386,
+        22.63966666666665
       ],
       "actual_visit_mpos_mm": [
-        43.99900000000001,
-        0.0,
-        -1.991
+        -0.183,
+        22.645,
+        -1.471
       ]
     },
     {
@@ -373,19 +393,20 @@
       "column": 2,
       "row_from_bottom": 4,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        97.969,
-        24.291
+        53.863,
+        46.756
       ],
       "pogo_mpos_xy_mm": [
-        43.968999999999994,
-        -19.309
+        -0.13700000000000045,
+        3.155999999999999
       ],
       "actual_visit_mpos_mm": [
-        43.969,
-        -19.309,
-        -13.521
+        -0.138,
+        3.156,
+        -1.471
       ]
     },
     {
@@ -393,19 +414,20 @@
       "column": 2,
       "row_from_bottom": 3,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.9644,
-        4.723999999999997
+        53.913250000000005,
+        27.260333333333314
       ],
       "pogo_mpos_xy_mm": [
-        43.9644,
-        -38.876000000000005
+        -0.086749999999995,
+        -16.339666666666687
       ],
       "actual_visit_mpos_mm": [
-        43.968,
-        -38.961,
-        -13.521
+        -0.09,
+        -16.333,
+        -1.471
       ]
     },
     {
@@ -413,19 +435,20 @@
       "column": 2,
       "row_from_bottom": 2,
       "camera_center_reachable": true,
-      "sensor_center_source": "cv_centered",
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        97.955,
-        -14.683
+        53.960750000000004,
+        7.770666666666646
       ],
       "pogo_mpos_xy_mm": [
-        43.955,
-        -58.283
+        -0.039249999999995566,
+        -35.82933333333335
       ],
       "actual_visit_mpos_mm": [
-        43.955,
-        -58.283,
-        -13.521
+        -0.046,
+        -35.821,
+        -1.471
       ]
     },
     {
@@ -433,19 +456,20 @@
       "column": 2,
       "row_from_bottom": 1,
       "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        97.96,
-        -34.24
+        54.043,
+        -11.849
       ],
       "pogo_mpos_xy_mm": [
-        43.959999999999994,
-        -77.84
+        0.04299999999999926,
+        -55.449
       ],
       "actual_visit_mpos_mm": [
-        43.96,
-        -77.84,
-        -13.521
+        0.043,
+        -55.449,
+        -1.471
       ]
     }
   ]
