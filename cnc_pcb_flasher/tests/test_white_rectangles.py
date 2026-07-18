@@ -39,6 +39,22 @@ class WhiteRectangleTests(unittest.TestCase):
         self.assertAlmostEqual(recovered.center_px[1], 360.0, delta=2.0)
         self.assertEqual(recovered.detection_source, "geometry center")
 
+    def test_local_exposure_fallback_accepts_merged_double_slot(self) -> None:
+        frame = np.full((720, 1280, 3), (18, 42, 48), dtype=np.uint8)
+        # The real bottom-row housing is strongly color-cast and its two dark
+        # slots merge into a broad ~22x31 blackhat component (the real frame
+        # measures about 25x31 after PCB texture joins its edge pixels).
+        cv2.rectangle(frame, (583, 365), (653, 405), (70, 92, 82), -1)
+        cv2.rectangle(frame, (607, 370), (628, 400), (4, 8, 7), -1)
+
+        recovered = detect_exposure_tolerant_sensor_near(frame, (640.0, 360.0))
+
+        self.assertIsNotNone(recovered)
+        assert recovered is not None
+        self.assertAlmostEqual(recovered.center_px[0], 618.0, delta=3.0)
+        self.assertAlmostEqual(recovered.center_px[1], 385.0, delta=3.0)
+        self.assertEqual(recovered.detection_source, "geometry center")
+
     def test_center_insert_rejects_pogo_pad_cluster(self) -> None:
         frame = np.full((720, 1280, 3), (70, 150, 175), dtype=np.uint8)
         sensor = WhiteRectangle(

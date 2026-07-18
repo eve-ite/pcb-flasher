@@ -1,0 +1,10 @@
+✓ Packaged artifact hashes verified
+Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+Image hardware: new
+OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+! OTP blank; burning 4 words (permanent)...
+
+==> Erasing external SPI flash
+✓ Flash erased
+
+==> Programming double image

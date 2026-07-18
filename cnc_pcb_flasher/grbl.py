@@ -23,10 +23,32 @@ def choose_serial_port(configured_port: str) -> str | None:
     ports = list(list_ports.comports())
     if configured_port.lower() != "auto":
         return configured_port
+
+    def identity(port: object) -> str:
+        fields = (
+            getattr(port, "device", ""),
+            getattr(port, "description", ""),
+            getattr(port, "manufacturer", ""),
+            getattr(port, "product", ""),
+            getattr(port, "hwid", ""),
+        )
+        return " ".join(str(field or "") for field in fields).lower()
+
+    # SEGGER J-Link exposes a USB CDC/ACM serial interface whose macOS name
+    # looks more attractive than the CH340 CNC port (usbmodem sorts before
+    # usbserial). It is a debug-probe channel, not GRBL, and echoes status
+    # query bytes as literal '?' plus binary data.
+    excluded_identity_tokens = (
+        "bluetooth",
+        "debug-console",
+        "j-link",
+        "jlink",
+        "segger",
+    )
     usable = [
         port
         for port in ports
-        if "bluetooth" not in port.device.lower() and "debug-console" not in port.device.lower()
+        if not any(token in identity(port) for token in excluded_identity_tokens)
     ]
     usable.sort(
         key=lambda port: (
@@ -74,7 +96,18 @@ class GrblController:
         serial_port.flush()
         time.sleep(1.5)
         self._drain_input()
-        self.log(f"Connected to {port} at {self.settings.baud} baud")
+        try:
+            status = self.query_status()
+        except Exception as exc:
+            self.disconnect()
+            raise GrblError(
+                f"Port {port} opened at {self.settings.baud} baud, but did not return "
+                "a valid GRBL status report"
+            ) from exc
+        self.log(
+            f"Connected to {port} at {self.settings.baud} baud; "
+            f"verified GRBL state {status['state']}"
+        )
         return port
 
     def disconnect(self, *, reset_controller: bool = False) -> None:
@@ -142,6 +175,10 @@ class GrblController:
     def set_work_z_zero(self) -> None:
         self.send_line("G10 L20 P1 Z0")
 
+    def set_work_z(self, z_mm: float) -> None:
+        """Assign the current physical Z pose a work coordinate without motion."""
+        self.send_line(f"G10 L20 P1 Z{z_mm:.4f}")
+
     def log_homing(self, message: str) -> None:
         self.log(message)
 
@@ -158,7 +195,9 @@ class GrblController:
 
     def cancel_jog(self) -> None:
         """Cancel an active $J jog without putting GRBL into feed-hold state."""
-        self.cancel_event.set()
+        # Keyboard direction changes issue 0x85 frequently. They must not use
+        # the operation-wide cancel token: an older recovery thread could then
+        # clear a newer cancellation or poison the next tap.
         self._write_realtime(b"\x85", "jog cancel")
 
     def recover_jog_idle(self, timeout_s: float = 4.0) -> None:
@@ -168,7 +207,6 @@ class GrblController:
         Jog-cancel purges the jog planner; cycle-start then releases a completed
         Hold transition without restoring any canceled jog blocks.
         """
-        self.clear_cancel()
         deadline = time.monotonic() + timeout_s
         last_state = "unknown"
         while time.monotonic() < deadline:
@@ -276,6 +314,23 @@ class GrblController:
         z_mm: float = 0.0,
         feed_mm_min: float = 500.0,
     ) -> None:
+        self.send_jog_relative(
+            x_mm=x_mm,
+            y_mm=y_mm,
+            z_mm=z_mm,
+            feed_mm_min=feed_mm_min,
+        )
+        time.sleep(0.05)
+        self.wait_for_idle()
+
+    def send_jog_relative(
+        self,
+        x_mm: float = 0.0,
+        y_mm: float = 0.0,
+        z_mm: float = 0.0,
+        feed_mm_min: float = 500.0,
+    ) -> None:
+        """Queue one finite jog and return after GRBL acknowledges it."""
         self._check_cancelled()
         if not any((x_mm, y_mm, z_mm)):
             return
@@ -288,8 +343,6 @@ class GrblController:
             words.append(f"Z{z_mm:.4f}")
         words.append(f"F{feed_mm_min:.1f}")
         self.send_line(" ".join(words))
-        time.sleep(0.05)
-        self.wait_for_idle()
 
     def start_continuous_jog(
         self,

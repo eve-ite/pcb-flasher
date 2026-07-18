@@ -32,20 +32,22 @@ class FlashSequenceTests(unittest.TestCase):
         self.assertEqual(PcbFlasherApp._global_pcb_number(2, 0), 21)
         self.assertEqual(PcbFlasherApp._global_pcb_number(2, 19), 40)
 
-    def test_only_top_three_rows_skip_camera_centering(self) -> None:
+    def test_top_three_rows_skip_camera_centering(self) -> None:
         self.assertTrue(PcbFlasherApp._slot_camera_reachable(6))
-        self.assertFalse(PcbFlasherApp._slot_camera_reachable(7))
-        self.assertFalse(PcbFlasherApp._slot_camera_reachable(8))
-        self.assertFalse(PcbFlasherApp._slot_camera_reachable(9))
+        for row in range(7, 10):
+            self.assertFalse(PcbFlasherApp._slot_camera_reachable(row))
 
-    def test_automatic_cv_schedule_builds_early_fit_then_checks_every_third_position(self) -> None:
+    def test_automatic_cv_schedule_centers_every_physically_reachable_position(self) -> None:
         route = PcbFlasherApp._bottom_left_flash_route()
         centered = {
             index + 1
             for index, (_column, row) in enumerate(route)
             if PcbFlasherApp._automatic_slot_uses_cv(index, row)
         }
-        self.assertEqual(centered, {1, 2, 3, 4, 7, 14, 17, 20})
+        self.assertEqual(
+            centered,
+            {1, 2, 3, 4, 5, 6, 7, 14, 15, 16, 17, 18, 19, 20},
+        )
 
     def test_automatic_flash_is_point_two_mm_deeper_than_recorded(self) -> None:
         self.assertAlmostEqual(PcbFlasherApp._automatic_flash_z(-23.5), -23.7)

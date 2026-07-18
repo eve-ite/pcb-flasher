@@ -1,28 +1,31 @@
 {
   "coordinate_space": "GRBL MPos",
   "mpos_mm": [
-    0.043,
-    -55.449,
-    6.229
+    45.351,
+    -149.49,
+    -9.129
   ],
   "current_machine_mpos_mm": [
-    0.043,
-    -55.449,
-    6.229
+    45.351,
+    -149.49,
+    -9.129
   ],
+  "z_work_offset_mpos_mm": -1.129,
+  "work_z_mm": -8.0,
   "coordinate_frame_preserved": false,
-  "coordinate_reference_type": "sheet2_transition_start",
+  "sheet_number": 2,
+  "coordinate_reference_type": "aruco_id_2",
   "aruco_origin_mpos_xy_mm": [
-    -64.814,
-    105.29
+    -18.421,
+    11.155
   ],
-  "checkpoint_reason": "automatic_run",
-  "saved_at": "2026-07-14T21:24:05-0700",
+  "checkpoint_reason": "factory_batch_complete_park",
+  "saved_at": "2026-07-17T18:19:57-0700",
   "sequence_number": 20,
   "last_completed_pogo_mpos_mm": [
-    0.043,
-    -55.449,
-    -1.471
+    45.351,
+    -149.49,
+    -24.829
   ],
   "last_completed_slot": {
     "column": 2,

@@ -1,8 +1,10 @@
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from config import load_config
-from grbl import GrblController, GrblError
+from grbl import GrblController, GrblError, choose_serial_port
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -56,6 +58,33 @@ class BrokenWriteSerial(FakeSerial):
 
 
 class GrblCommandTests(unittest.TestCase):
+    def test_auto_port_selection_rejects_jlink_and_uses_ch340_cnc(self) -> None:
+        ports = [
+            SimpleNamespace(
+                device="/dev/cu.usbmodem0004830764951",
+                description="J-Link",
+                manufacturer="SEGGER",
+                product="J-Link",
+                hwid="USB VID:PID=1366:0105 SER=000483076495",
+            ),
+            SimpleNamespace(
+                device="/dev/cu.usbserial-1130",
+                description="USB Serial",
+                manufacturer=None,
+                product="USB Serial",
+                hwid="USB VID:PID=1A86:7523",
+            ),
+        ]
+        with patch("grbl.list_ports.comports", return_value=ports):
+            self.assertEqual(choose_serial_port("auto"), "/dev/cu.usbserial-1130")
+
+    def test_explicit_port_is_never_replaced_by_auto_selection(self) -> None:
+        with patch("grbl.list_ports.comports", return_value=[]):
+            self.assertEqual(
+                choose_serial_port("/dev/cu.custom-grbl"),
+                "/dev/cu.custom-grbl",
+            )
+
     def test_moves_force_absolute_metric_mode(self) -> None:
         controller = RecordingGrbl()
 
@@ -71,6 +100,14 @@ class GrblCommandTests(unittest.TestCase):
                 "G90 G21 G1 Z5.0000 F200.0",
             ],
         )
+
+    def test_saved_z_pose_can_be_rebased_without_motion(self) -> None:
+        controller = RecordingGrbl()
+
+        controller.set_work_z(-8.0)
+
+        self.assertEqual(controller.commands, ["G10 L20 P1 Z-8.0000"])
+        self.assertEqual(controller.idle_waits, 0)
 
     def test_resume_uses_grbl_cycle_start_character(self) -> None:
         controller = RecordingGrbl()
@@ -124,6 +161,15 @@ class GrblCommandTests(unittest.TestCase):
         controller.cancel_jog()
 
         self.assertEqual(controller.commands, ["\x85"])
+        self.assertFalse(controller.cancel_event.is_set())
+
+    def test_keyboard_recovery_does_not_clear_operation_cancel(self) -> None:
+        controller = RecoveryGrbl(["Idle"])
+        controller.cancel_event.set()
+
+        controller.recover_jog_idle()
+
+        self.assertTrue(controller.cancel_event.is_set())
 
     def test_keyboard_jog_recovery_cancels_lingering_jog(self) -> None:
         controller = RecoveryGrbl(["Jog", "Idle"])

@@ -1,0 +1,1902 @@
+[2026-07-16 23:50:55-0700] CNC: FACTORY BATCH LOG: started 20260716_235055_9745649b; /Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_batch_logs/batch_20260716_235055_9745649b.json
+[2026-07-16 23:50:55-0700] CNC: FACTORY RESTART: Sheet 1 replaced saved status 'complete' at route index 20; restarting from PCB 1
+[2026-07-16 23:50:55-0700] CNC: FACTORY RESTART: Sheet 2 replaced saved status 'complete' at route index 20; restarting from PCB 1
+[2026-07-16 23:50:55-0700] CNC: FLASH POSITION SEQUENCE invalidated: starting automatic run
+[2026-07-16 23:50:55-0700] PROGRAMMER: FACTORY PREFLIGHT PASS: Chargerless 5 1.3.0; image 2d112c92; J-Link 483076495
+[2026-07-16 23:50:55-0700] CNC: NEXT: raising Z from -8.000 to Vision Z -16.000 mm
+[2026-07-16 23:50:55-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-16 23:50:55-0700] CNC: < ok
+[2026-07-16 23:50:57-0700] CNC: SHEET 1: moving X-165.487 Y+43.755 to bottom-left sensor estimate
+[2026-07-16 23:50:57-0700] CNC: > $J=G91 G21 X-165.4870 Y43.7550 F1000.0
+[2026-07-16 23:50:57-0700] CNC: < ok
+[2026-07-16 23:51:10-0700] CNC: PCB VISION 1: target (636.23, 361.92) px; error (+3.77, -1.92) px; correction X-0.321 Y-0.173 mm; locks 20
+[2026-07-16 23:51:10-0700] CNC: > $J=G91 G21 X-0.3205 Y-0.1734 F600.0
+[2026-07-16 23:51:10-0700] CNC: < ok
+[2026-07-16 23:51:11-0700] CNC: PCB VISION 2: target (638.99, 360.68) px; error (+1.01, -0.68) px; correction X-0.086 Y-0.060 mm; locks 20
+[2026-07-16 23:51:11-0700] CNC: > $J=G91 G21 X-0.0858 Y-0.0605 F600.0
+[2026-07-16 23:51:11-0700] CNC: < ok
+[2026-07-16 23:51:12-0700] CNC: PCB VISION 3: target (639.64, 360.10) px; error (+0.36, -0.10) px; correction X-0.031 Y-0.010 mm; locks 20
+[2026-07-16 23:51:12-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:51:12-0700] CNC: < ok
+[2026-07-16 23:51:17-0700] CNC: PCB 1/40 (Sheet 1, position 1/20): starting production programming
+[2026-07-16 23:51:17-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:51:17-0700] CNC: < ok
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: Image hardware: new
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: 
+[2026-07-16 23:51:19-0700] PROGRAMMER: PCB 1/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:51:20-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Flash erased
+[2026-07-16 23:51:20-0700] PROGRAMMER: PCB 1/40 programmer: 
+[2026-07-16 23:51:20-0700] PROGRAMMER: PCB 1/40 programmer: ==> Programming double image
+[2026-07-16 23:51:25-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Image programmed
+[2026-07-16 23:51:25-0700] PROGRAMMER: PCB 1/40 programmer: 
+[2026-07-16 23:51:25-0700] PROGRAMMER: PCB 1/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:51:26-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:51:26-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:51:27-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:51:27-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:51:28-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: 
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: Provisioning summary:
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:51:29-0700] PROGRAMMER: PCB 1/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:51:29-0700] CNC: PCB 1/40 PASS (Sheet 1, position 1/20) — CV centered
+[2026-07-16 23:51:29-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.001 Y+63.043 while completing Z to -16.000
+[2026-07-16 23:51:29-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:51:29-0700] CNC: < ok
+[2026-07-16 23:51:29-0700] CNC: > G91 G21 G1 X10.0835 Y11.7717 Z6.2000 F1077.0
+[2026-07-16 23:51:29-0700] CNC: < ok
+[2026-07-16 23:51:29-0700] CNC: > G91 G21 G1 X43.9175 Y51.2708 F1000.0
+[2026-07-16 23:51:29-0700] CNC: < ok
+[2026-07-16 23:51:38-0700] CNC: PCB VISION 1: target (638.97, 358.74) px; error (+1.03, +1.26) px; correction X-0.093 Y+0.106 mm; locks 20
+[2026-07-16 23:51:38-0700] CNC: > $J=G91 G21 X-0.0931 Y0.1061 F600.0
+[2026-07-16 23:51:38-0700] CNC: < ok
+[2026-07-16 23:51:39-0700] CNC: PCB VISION 2: target (639.73, 359.77) px; error (+0.27, +0.23) px; correction X-0.024 Y+0.019 mm; locks 20
+[2026-07-16 23:51:39-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:51:39-0700] CNC: < ok
+[2026-07-16 23:51:43-0700] CNC: PCB 2/40 (Sheet 1, position 2/20): starting production programming
+[2026-07-16 23:51:43-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:51:43-0700] CNC: < ok
+[2026-07-16 23:51:45-0700] PROGRAMMER: PCB 2/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:51:45-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:51:45-0700] PROGRAMMER: PCB 2/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:51:45-0700] PROGRAMMER: PCB 2/40 programmer: Image hardware: new
+[2026-07-16 23:51:45-0700] PROGRAMMER: PCB 2/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:51:45-0700] PROGRAMMER: PCB 2/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:51:46-0700] PROGRAMMER: PCB 2/40 programmer: 
+[2026-07-16 23:51:46-0700] PROGRAMMER: PCB 2/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:51:46-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Flash erased
+[2026-07-16 23:51:46-0700] PROGRAMMER: PCB 2/40 programmer: 
+[2026-07-16 23:51:46-0700] PROGRAMMER: PCB 2/40 programmer: ==> Programming double image
+[2026-07-16 23:51:52-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Image programmed
+[2026-07-16 23:51:52-0700] PROGRAMMER: PCB 2/40 programmer: 
+[2026-07-16 23:51:52-0700] PROGRAMMER: PCB 2/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:51:52-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:51:53-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:51:53-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:51:54-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:51:54-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:51:55-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:51:55-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer: 
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer: Provisioning summary:
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:51:56-0700] PROGRAMMER: PCB 2/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:51:56-0700] CNC: PCB 2/40 PASS (Sheet 1, position 2/20) — CV centered
+[2026-07-16 23:51:56-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.908 Y+63.149 while completing Z to -16.000
+[2026-07-16 23:51:56-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:51:56-0700] CNC: < ok
+[2026-07-16 23:51:56-0700] CNC: > G91 G21 G1 X10.0636 Y11.7887 Z6.2000 F1077.0
+[2026-07-16 23:51:56-0700] CNC: < ok
+[2026-07-16 23:51:56-0700] CNC: > G91 G21 G1 X43.8444 Y51.3603 F1000.0
+[2026-07-16 23:51:56-0700] CNC: < ok
+[2026-07-16 23:52:04-0700] CNC: PCB VISION 1: target (639.34, 360.82) px; error (+0.66, -0.82) px; correction X-0.054 Y-0.072 mm; locks 20
+[2026-07-16 23:52:04-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:52:04-0700] CNC: < ok
+[2026-07-16 23:52:08-0700] CNC: PCB 3/40 (Sheet 1, position 3/20): starting production programming
+[2026-07-16 23:52:08-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:52:08-0700] CNC: < ok
+[2026-07-16 23:52:10-0700] PROGRAMMER: PCB 3/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:52:10-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:52:10-0700] PROGRAMMER: PCB 3/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:52:10-0700] PROGRAMMER: PCB 3/40 programmer: Image hardware: new
+[2026-07-16 23:52:10-0700] PROGRAMMER: PCB 3/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:52:10-0700] PROGRAMMER: PCB 3/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:52:11-0700] PROGRAMMER: PCB 3/40 programmer: 
+[2026-07-16 23:52:11-0700] PROGRAMMER: PCB 3/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:52:11-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Flash erased
+[2026-07-16 23:52:11-0700] PROGRAMMER: PCB 3/40 programmer: 
+[2026-07-16 23:52:11-0700] PROGRAMMER: PCB 3/40 programmer: ==> Programming double image
+[2026-07-16 23:52:17-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Image programmed
+[2026-07-16 23:52:17-0700] PROGRAMMER: PCB 3/40 programmer: 
+[2026-07-16 23:52:17-0700] PROGRAMMER: PCB 3/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:52:17-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:52:17-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:52:18-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:52:19-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:52:19-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: 
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: Provisioning summary:
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:52:20-0700] PROGRAMMER: PCB 3/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:52:20-0700] CNC: PCB 3/40 PASS (Sheet 1, position 3/20) — CV centered
+[2026-07-16 23:52:20-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.908 Y+63.149 while completing Z to -16.000
+[2026-07-16 23:52:20-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:52:20-0700] CNC: < ok
+[2026-07-16 23:52:20-0700] CNC: > G91 G21 G1 X10.0636 Y11.7887 Z6.2000 F1077.0
+[2026-07-16 23:52:20-0700] CNC: < ok
+[2026-07-16 23:52:20-0700] CNC: > G91 G21 G1 X43.8444 Y51.3603 F1000.0
+[2026-07-16 23:52:20-0700] CNC: < ok
+[2026-07-16 23:52:29-0700] CNC: PCB VISION 1: target (639.67, 361.14) px; error (+0.33, -1.14) px; correction X-0.025 Y-0.099 mm; locks 20
+[2026-07-16 23:52:29-0700] CNC: > $J=G91 G21 X-0.0251 Y-0.0988 F600.0
+[2026-07-16 23:52:29-0700] CNC: < ok
+[2026-07-16 23:52:30-0700] CNC: PCB VISION 2: target (639.96, 360.61) px; error (+0.04, -0.61) px; correction X-0.001 Y-0.052 mm; locks 20
+[2026-07-16 23:52:30-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:52:30-0700] CNC: < ok
+[2026-07-16 23:52:34-0700] CNC: PCB 4/40 (Sheet 1, position 4/20): starting production programming
+[2026-07-16 23:52:34-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:52:35-0700] CNC: < ok
+[2026-07-16 23:52:36-0700] PROGRAMMER: PCB 4/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:52:36-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:52:36-0700] PROGRAMMER: PCB 4/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:52:36-0700] PROGRAMMER: PCB 4/40 programmer: Image hardware: new
+[2026-07-16 23:52:36-0700] PROGRAMMER: PCB 4/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:52:36-0700] PROGRAMMER: PCB 4/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:52:37-0700] PROGRAMMER: PCB 4/40 programmer: 
+[2026-07-16 23:52:37-0700] PROGRAMMER: PCB 4/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:52:37-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Flash erased
+[2026-07-16 23:52:37-0700] PROGRAMMER: PCB 4/40 programmer: 
+[2026-07-16 23:52:37-0700] PROGRAMMER: PCB 4/40 programmer: ==> Programming double image
+[2026-07-16 23:52:43-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Image programmed
+[2026-07-16 23:52:43-0700] PROGRAMMER: PCB 4/40 programmer: 
+[2026-07-16 23:52:43-0700] PROGRAMMER: PCB 4/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:52:43-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:52:43-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:52:44-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:52:45-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:52:45-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: 
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: Provisioning summary:
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:52:46-0700] PROGRAMMER: PCB 4/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:52:46-0700] CNC: PCB 4/40 PASS (Sheet 1, position 4/20) — CV centered
+[2026-07-16 23:52:46-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.919 Y+63.190 while completing Z to -16.000
+[2026-07-16 23:52:46-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:52:46-0700] CNC: < ok
+[2026-07-16 23:52:46-0700] CNC: > G91 G21 G1 X10.0610 Y11.7910 Z6.2000 F1077.0
+[2026-07-16 23:52:47-0700] CNC: < ok
+[2026-07-16 23:52:47-0700] CNC: > G91 G21 G1 X43.8579 Y51.3993 F1000.0
+[2026-07-16 23:52:47-0700] CNC: < ok
+[2026-07-16 23:52:55-0700] CNC: PCB VISION 1: target (640.10, 361.53) px; error (-0.10, -1.53) px; correction X+0.014 Y-0.131 mm; locks 20
+[2026-07-16 23:52:55-0700] CNC: > $J=G91 G21 X0.0138 Y-0.1309 F600.0
+[2026-07-16 23:52:55-0700] CNC: < ok
+[2026-07-16 23:52:56-0700] CNC: PCB VISION 2: target (640.02, 360.24) px; error (-0.02, -0.24) px; correction X+0.002 Y-0.021 mm; locks 20
+[2026-07-16 23:52:56-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:52:56-0700] CNC: < ok
+[2026-07-16 23:53:00-0700] CNC: PCB 5/40 (Sheet 1, position 5/20): starting production programming
+[2026-07-16 23:53:00-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:53:00-0700] CNC: < ok
+[2026-07-16 23:53:02-0700] PROGRAMMER: PCB 5/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:53:02-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:53:02-0700] PROGRAMMER: PCB 5/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:53:02-0700] PROGRAMMER: PCB 5/40 programmer: Image hardware: new
+[2026-07-16 23:53:02-0700] PROGRAMMER: PCB 5/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:53:02-0700] PROGRAMMER: PCB 5/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:53:03-0700] PROGRAMMER: PCB 5/40 programmer: 
+[2026-07-16 23:53:03-0700] PROGRAMMER: PCB 5/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:53:03-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Flash erased
+[2026-07-16 23:53:03-0700] PROGRAMMER: PCB 5/40 programmer: 
+[2026-07-16 23:53:03-0700] PROGRAMMER: PCB 5/40 programmer: ==> Programming double image
+[2026-07-16 23:53:09-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Image programmed
+[2026-07-16 23:53:09-0700] PROGRAMMER: PCB 5/40 programmer: 
+[2026-07-16 23:53:09-0700] PROGRAMMER: PCB 5/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:53:09-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:53:09-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:53:10-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:53:10-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:53:11-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: 
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: Provisioning summary:
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:53:12-0700] PROGRAMMER: PCB 5/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:53:12-0700] CNC: PCB 5/40 PASS (Sheet 1, position 5/20) — CV centered
+[2026-07-16 23:53:12-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.908 Y+63.141 while completing Z to -16.000
+[2026-07-16 23:53:12-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:53:12-0700] CNC: < ok
+[2026-07-16 23:53:12-0700] CNC: > G91 G21 G1 X10.0643 Y11.7881 Z6.2000 F1077.0
+[2026-07-16 23:53:12-0700] CNC: < ok
+[2026-07-16 23:53:12-0700] CNC: > G91 G21 G1 X43.8437 Y51.3534 F1000.0
+[2026-07-16 23:53:12-0700] CNC: < ok
+[2026-07-16 23:53:20-0700] CNC: PCB VISION 1: target (639.67, 360.71) px; error (+0.33, -0.71) px; correction X-0.026 Y-0.062 mm; locks 20
+[2026-07-16 23:53:21-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:53:21-0700] CNC: < ok
+[2026-07-16 23:53:25-0700] CNC: PCB 6/40 (Sheet 1, position 6/20): starting production programming
+[2026-07-16 23:53:25-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:53:25-0700] CNC: < ok
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: Image hardware: new
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: 
+[2026-07-16 23:53:27-0700] PROGRAMMER: PCB 6/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:53:28-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Flash erased
+[2026-07-16 23:53:28-0700] PROGRAMMER: PCB 6/40 programmer: 
+[2026-07-16 23:53:28-0700] PROGRAMMER: PCB 6/40 programmer: ==> Programming double image
+[2026-07-16 23:53:33-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Image programmed
+[2026-07-16 23:53:33-0700] PROGRAMMER: PCB 6/40 programmer: 
+[2026-07-16 23:53:33-0700] PROGRAMMER: PCB 6/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:53:34-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:53:34-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:53:35-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:53:35-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:53:36-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:53:36-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer: 
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer: Provisioning summary:
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:53:37-0700] PROGRAMMER: PCB 6/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:53:37-0700] CNC: PCB 6/40 PASS (Sheet 1, position 6/20) — CV centered
+[2026-07-16 23:53:37-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.909 Y+63.100 while completing Z to -16.000
+[2026-07-16 23:53:37-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:53:37-0700] CNC: < ok
+[2026-07-16 23:53:37-0700] CNC: > G91 G21 G1 X10.0682 Y11.7848 Z6.2000 F1077.0
+[2026-07-16 23:53:37-0700] CNC: < ok
+[2026-07-16 23:53:37-0700] CNC: > G91 G21 G1 X43.8408 Y51.3157 F1000.0
+[2026-07-16 23:53:37-0700] CNC: < ok
+[2026-07-16 23:53:45-0700] CNC: PCB VISION 1: target (639.69, 359.92) px; error (+0.31, +0.08) px; correction X-0.027 Y+0.006 mm; locks 20
+[2026-07-16 23:53:45-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:53:45-0700] CNC: < ok
+[2026-07-16 23:53:50-0700] CNC: PCB 7/40 (Sheet 1, position 7/20): starting production programming
+[2026-07-16 23:53:50-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:53:50-0700] CNC: < ok
+[2026-07-16 23:53:51-0700] PROGRAMMER: PCB 7/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: Image hardware: new
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: 
+[2026-07-16 23:53:52-0700] PROGRAMMER: PCB 7/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:53:53-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Flash erased
+[2026-07-16 23:53:53-0700] PROGRAMMER: PCB 7/40 programmer: 
+[2026-07-16 23:53:53-0700] PROGRAMMER: PCB 7/40 programmer: ==> Programming double image
+[2026-07-16 23:53:58-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Image programmed
+[2026-07-16 23:53:58-0700] PROGRAMMER: PCB 7/40 programmer: 
+[2026-07-16 23:53:58-0700] PROGRAMMER: PCB 7/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:53:59-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:53:59-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:54:00-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:54:00-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:54:01-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:54:01-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer: 
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer: Provisioning summary:
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:54:02-0700] PROGRAMMER: PCB 7/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:54:02-0700] CNC: PCB 7/40 PASS (Sheet 1, position 7/20) — CV centered
+[2026-07-16 23:54:02-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X-0.092 Y+19.500 while completing Z to -16.000
+[2026-07-16 23:54:02-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:54:02-0700] CNC: < ok
+[2026-07-16 23:54:02-0700] CNC: > G91 G21 G1 X-0.0731 Y15.4998 Z6.2000 F1077.0
+[2026-07-16 23:54:02-0700] CNC: < ok
+[2026-07-16 23:54:02-0700] CNC: > G91 G21 G1 X-0.0189 Y4.0005 F1000.0
+[2026-07-16 23:54:02-0700] CNC: < ok
+[2026-07-16 23:54:05-0700] CNC: PCB 8/40 (Sheet 1, position 8/20): starting production programming
+[2026-07-16 23:54:05-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:54:05-0700] CNC: < ok
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: Image hardware: new
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: 
+[2026-07-16 23:54:06-0700] PROGRAMMER: PCB 8/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:54:07-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Flash erased
+[2026-07-16 23:54:07-0700] PROGRAMMER: PCB 8/40 programmer: 
+[2026-07-16 23:54:07-0700] PROGRAMMER: PCB 8/40 programmer: ==> Programming double image
+[2026-07-16 23:54:13-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Image programmed
+[2026-07-16 23:54:13-0700] PROGRAMMER: PCB 8/40 programmer: 
+[2026-07-16 23:54:13-0700] PROGRAMMER: PCB 8/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:54:13-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:54:13-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:54:14-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:54:14-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:54:15-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: 
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: Provisioning summary:
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:54:16-0700] PROGRAMMER: PCB 8/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:54:16-0700] CNC: PCB 8/40 PASS (Sheet 1, position 8/20) — grid fallback (camera-unreachable top row)
+[2026-07-16 23:54:16-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X-0.093 Y+19.501 while completing Z to -16.000
+[2026-07-16 23:54:16-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:54:16-0700] CNC: < ok
+[2026-07-16 23:54:16-0700] CNC: > G91 G21 G1 X-0.0739 Y15.4998 Z6.2000 F1077.0
+[2026-07-16 23:54:16-0700] CNC: < ok
+[2026-07-16 23:54:16-0700] CNC: > G91 G21 G1 X-0.0191 Y4.0008 F1000.0
+[2026-07-16 23:54:16-0700] CNC: < ok
+[2026-07-16 23:54:19-0700] CNC: PCB 9/40 (Sheet 1, position 9/20): starting production programming
+[2026-07-16 23:54:19-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:54:19-0700] CNC: < ok
+[2026-07-16 23:54:20-0700] PROGRAMMER: PCB 9/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:54:20-0700] PROGRAMMER: PCB 9/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:54:20-0700] PROGRAMMER: PCB 9/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:54:20-0700] PROGRAMMER: PCB 9/40 programmer: Image hardware: new
+[2026-07-16 23:54:21-0700] PROGRAMMER: PCB 9/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:54:21-0700] PROGRAMMER: PCB 9/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:54:21-0700] PROGRAMMER: PCB 9/40 programmer: 
+[2026-07-16 23:54:21-0700] PROGRAMMER: PCB 9/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:54:21-0700] PROGRAMMER: PCB 9/40 programmer: ! erase_flash attempt 1/3 failed (rc-nonzero); retrying...
+[2026-07-16 23:54:22-0700] PROGRAMMER: PCB 9/40 programmer: ! erase_flash attempt 2/3 failed (rc-nonzero); retrying...
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer: ✗ Provisioning failed at erase: erase_flash-failed:rc-nonzero
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer: 
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer: Provisioning summary:
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer:   Erase:      FAIL (erase_flash-failed:rc-nonzero)
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer:   Program:    NOT RUN
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer:   Verify:     NOT RUN
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 programmer: PROVISION FAIL step=erase reason=erase_flash-failed:rc-nonzero
+[2026-07-16 23:54:24-0700] PROGRAMMER: PCB 9/40 PROGRAM ATTEMPT 1: target_failure; PROVISION FAIL step=erase reason=erase_flash-failed:rc-nonzero
+[2026-07-16 23:54:24-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-16 23:54:24-0700] CNC: < ok
+[2026-07-16 23:54:25-0700] CNC: PCB 9/40 RETRACTED at same XY to Vision Z; MPos X-54.169 Y-15.928 Z-0.015
+[2026-07-16 23:54:25-0700] PROGRAMMER: FACTORY PREFLIGHT PASS: Chargerless 5 1.3.0; image 2d112c92; J-Link 483076495
+[2026-07-16 23:54:25-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:54:25-0700] CNC: < ok
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 PROGRAM ATTEMPT 2: starting production.py program
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: Image hardware: new
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: OTP @0x7F82F70: 0x5000301C 0x00000300 0x50003002 0x00000800
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: ✓ OTP already matches; skipping burn
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: 
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:54:27-0700] PROGRAMMER: PCB 9/40 programmer: ! erase_flash attempt 1/3 failed (rc-nonzero); retrying...
+[2026-07-16 23:54:29-0700] PROGRAMMER: PCB 9/40 programmer: ! erase_flash attempt 2/3 failed (rc-nonzero); retrying...
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer: ✗ Provisioning failed at erase: erase_flash-failed:rc-nonzero
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer: 
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer: Provisioning summary:
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer:   OTP:        SKIPPED (already matched)
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer:   Erase:      FAIL (erase_flash-failed:rc-nonzero)
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer:   Program:    NOT RUN
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer:   Verify:     NOT RUN
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 programmer: PROVISION FAIL step=erase reason=erase_flash-failed:rc-nonzero
+[2026-07-16 23:54:30-0700] PROGRAMMER: PCB 9/40 PROGRAM ATTEMPT 2: target_failure; PROVISION FAIL step=erase reason=erase_flash-failed:rc-nonzero
+[2026-07-16 23:54:30-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-16 23:54:30-0700] CNC: < ok
+[2026-07-16 23:54:31-0700] CNC: PCB 9/40 RETRACTED at same XY to Vision Z; MPos X-54.169 Y-15.928 Z-0.015
+[2026-07-16 23:54:31-0700] CNC: PCB 9/40 FAILED AFTER TWO ATTEMPTS (Sheet 1, position 9/20) — grid fallback (camera-unreachable top row)
+[2026-07-16 23:54:31-0700] CNC: > $J=G91 G21 X-0.0910 Y19.5000 F1000.0
+[2026-07-16 23:54:31-0700] CNC: < ok
+[2026-07-16 23:54:33-0700] CNC: PCB 10/40 (Sheet 1, position 10/20): starting production programming
+[2026-07-16 23:54:33-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:54:33-0700] CNC: < ok
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: Image hardware: new
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: 
+[2026-07-16 23:54:35-0700] PROGRAMMER: PCB 10/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:54:36-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Flash erased
+[2026-07-16 23:54:36-0700] PROGRAMMER: PCB 10/40 programmer: 
+[2026-07-16 23:54:36-0700] PROGRAMMER: PCB 10/40 programmer: ==> Programming double image
+[2026-07-16 23:54:41-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Image programmed
+[2026-07-16 23:54:41-0700] PROGRAMMER: PCB 10/40 programmer: 
+[2026-07-16 23:54:41-0700] PROGRAMMER: PCB 10/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:54:41-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:54:42-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:54:42-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:54:43-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:54:43-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:54:44-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:54:44-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer: 
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer: Provisioning summary:
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:54:45-0700] PROGRAMMER: PCB 10/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:54:45-0700] CNC: PCB 10/40 PASS (Sheet 1, position 10/20) — grid fallback (camera-unreachable top row)
+[2026-07-16 23:54:45-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+68.290 Y-0.001 while completing Z to -16.000
+[2026-07-16 23:54:45-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:54:45-0700] CNC: < ok
+[2026-07-16 23:54:45-0700] CNC: > G91 G21 G1 X15.5000 Y-0.0002 Z6.2000 F1077.0
+[2026-07-16 23:54:45-0700] CNC: < ok
+[2026-07-16 23:54:45-0700] CNC: > G91 G21 G1 X52.7900 Y-0.0008 F1000.0
+[2026-07-16 23:54:45-0700] CNC: < ok
+[2026-07-16 23:54:50-0700] CNC: PCB 11/40 (Sheet 1, position 11/20): starting production programming
+[2026-07-16 23:54:50-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:54:50-0700] CNC: < ok
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: Image hardware: new
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: 
+[2026-07-16 23:54:52-0700] PROGRAMMER: PCB 11/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:54:53-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Flash erased
+[2026-07-16 23:54:53-0700] PROGRAMMER: PCB 11/40 programmer: 
+[2026-07-16 23:54:53-0700] PROGRAMMER: PCB 11/40 programmer: ==> Programming double image
+[2026-07-16 23:54:58-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Image programmed
+[2026-07-16 23:54:58-0700] PROGRAMMER: PCB 11/40 programmer: 
+[2026-07-16 23:54:58-0700] PROGRAMMER: PCB 11/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:54:59-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:54:59-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:55:00-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:55:00-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:55:01-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:55:01-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer: 
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer: Provisioning summary:
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:02-0700] PROGRAMMER: PCB 11/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:02-0700] CNC: PCB 11/40 PASS (Sheet 1, position 11/20) — grid fallback (camera-unreachable top row)
+[2026-07-16 23:55:02-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+0.092 Y-19.499 while completing Z to -16.000
+[2026-07-16 23:55:02-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:55:02-0700] CNC: < ok
+[2026-07-16 23:55:02-0700] CNC: > G91 G21 G1 X0.0731 Y-15.4998 Z6.2000 F1077.0
+[2026-07-16 23:55:02-0700] CNC: < ok
+[2026-07-16 23:55:02-0700] CNC: > G91 G21 G1 X0.0189 Y-3.9995 F1000.0
+[2026-07-16 23:55:02-0700] CNC: < ok
+[2026-07-16 23:55:05-0700] CNC: PCB 12/40 (Sheet 1, position 12/20): starting production programming
+[2026-07-16 23:55:05-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:55:05-0700] CNC: < ok
+[2026-07-16 23:55:06-0700] PROGRAMMER: PCB 12/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:55:06-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:55:06-0700] PROGRAMMER: PCB 12/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:55:06-0700] PROGRAMMER: PCB 12/40 programmer: Image hardware: new
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: 
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Flash erased
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: 
+[2026-07-16 23:55:07-0700] PROGRAMMER: PCB 12/40 programmer: ==> Programming double image
+[2026-07-16 23:55:13-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Image programmed
+[2026-07-16 23:55:13-0700] PROGRAMMER: PCB 12/40 programmer: 
+[2026-07-16 23:55:13-0700] PROGRAMMER: PCB 12/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:55:13-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:55:14-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:55:14-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:55:15-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:55:15-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:55:16-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:55:16-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer: 
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer: Provisioning summary:
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:17-0700] PROGRAMMER: PCB 12/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:17-0700] CNC: PCB 12/40 PASS (Sheet 1, position 12/20) — grid fallback (camera-unreachable top row)
+[2026-07-16 23:55:17-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+0.091 Y-19.501 while completing Z to -16.000
+[2026-07-16 23:55:17-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:55:17-0700] CNC: < ok
+[2026-07-16 23:55:17-0700] CNC: > G91 G21 G1 X0.0723 Y-15.4998 Z6.2000 F1077.0
+[2026-07-16 23:55:17-0700] CNC: < ok
+[2026-07-16 23:55:17-0700] CNC: > G91 G21 G1 X0.0187 Y-4.0008 F1000.0
+[2026-07-16 23:55:17-0700] CNC: < ok
+[2026-07-16 23:55:19-0700] CNC: PCB 13/40 (Sheet 1, position 13/20): starting production programming
+[2026-07-16 23:55:19-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:55:19-0700] CNC: < ok
+[2026-07-16 23:55:20-0700] PROGRAMMER: PCB 13/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: Image hardware: new
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: 
+[2026-07-16 23:55:21-0700] PROGRAMMER: PCB 13/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:55:22-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Flash erased
+[2026-07-16 23:55:22-0700] PROGRAMMER: PCB 13/40 programmer: 
+[2026-07-16 23:55:22-0700] PROGRAMMER: PCB 13/40 programmer: ==> Programming double image
+[2026-07-16 23:55:27-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Image programmed
+[2026-07-16 23:55:27-0700] PROGRAMMER: PCB 13/40 programmer: 
+[2026-07-16 23:55:27-0700] PROGRAMMER: PCB 13/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:55:27-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:55:28-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:55:28-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:55:29-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:55:29-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:55:30-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:55:30-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer: 
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer: Provisioning summary:
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:31-0700] PROGRAMMER: PCB 13/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:31-0700] CNC: PCB 13/40 PASS (Sheet 1, position 13/20) — grid fallback (camera-unreachable top row)
+[2026-07-16 23:55:31-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.092 Y+24.100 while completing Z to -16.000
+[2026-07-16 23:55:31-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:55:31-0700] CNC: < ok
+[2026-07-16 23:55:31-0700] CNC: > G91 G21 G1 X14.1583 Y6.3081 Z6.2000 F1077.0
+[2026-07-16 23:55:31-0700] CNC: < ok
+[2026-07-16 23:55:31-0700] CNC: > G91 G21 G1 X39.9337 Y17.7919 F1000.0
+[2026-07-16 23:55:31-0700] CNC: < ok
+[2026-07-16 23:55:37-0700] CNC: PCB VISION 1: target (640.54, 359.76) px; error (-0.54, +0.24) px; correction X+0.046 Y+0.021 mm; locks 20
+[2026-07-16 23:55:37-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:55:37-0700] CNC: < ok
+[2026-07-16 23:55:42-0700] CNC: PCB 14/40 (Sheet 1, position 14/20): starting production programming
+[2026-07-16 23:55:42-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:55:42-0700] CNC: < ok
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: Image hardware: new
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: 
+[2026-07-16 23:55:44-0700] PROGRAMMER: PCB 14/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:55:45-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Flash erased
+[2026-07-16 23:55:45-0700] PROGRAMMER: PCB 14/40 programmer: 
+[2026-07-16 23:55:45-0700] PROGRAMMER: PCB 14/40 programmer: ==> Programming double image
+[2026-07-16 23:55:50-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Image programmed
+[2026-07-16 23:55:50-0700] PROGRAMMER: PCB 14/40 programmer: 
+[2026-07-16 23:55:50-0700] PROGRAMMER: PCB 14/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:55:51-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:55:51-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:55:52-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:55:52-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:55:53-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:55:53-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer: 
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer: Provisioning summary:
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:54-0700] PROGRAMMER: PCB 14/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:55:54-0700] CNC: PCB 14/40 PASS (Sheet 1, position 14/20) — CV centered
+[2026-07-16 23:55:54-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.092 Y+24.100 while completing Z to -16.000
+[2026-07-16 23:55:54-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:55:54-0700] CNC: < ok
+[2026-07-16 23:55:54-0700] CNC: > G91 G21 G1 X14.1584 Y6.3080 Z6.2000 F1077.0
+[2026-07-16 23:55:54-0700] CNC: < ok
+[2026-07-16 23:55:54-0700] CNC: > G91 G21 G1 X39.9336 Y17.7917 F1000.0
+[2026-07-16 23:55:54-0700] CNC: < ok
+[2026-07-16 23:56:01-0700] CNC: PCB VISION 1: target (641.64, 359.64) px; error (-1.64, +0.36) px; correction X+0.141 Y+0.035 mm; locks 20
+[2026-07-16 23:56:01-0700] CNC: > $J=G91 G21 X0.1405 Y0.0347 F600.0
+[2026-07-16 23:56:01-0700] CNC: < ok
+[2026-07-16 23:56:02-0700] CNC: PCB VISION 2: target (640.39, 359.65) px; error (-0.39, +0.35) px; correction X+0.033 Y+0.031 mm; locks 20
+[2026-07-16 23:56:02-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:56:02-0700] CNC: < ok
+[2026-07-16 23:56:07-0700] CNC: PCB 15/40 (Sheet 1, position 15/20): starting production programming
+[2026-07-16 23:56:07-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:56:07-0700] CNC: < ok
+[2026-07-16 23:56:08-0700] PROGRAMMER: PCB 15/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: Image hardware: new
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: 
+[2026-07-16 23:56:09-0700] PROGRAMMER: PCB 15/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:56:10-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Flash erased
+[2026-07-16 23:56:10-0700] PROGRAMMER: PCB 15/40 programmer: 
+[2026-07-16 23:56:10-0700] PROGRAMMER: PCB 15/40 programmer: ==> Programming double image
+[2026-07-16 23:56:15-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Image programmed
+[2026-07-16 23:56:15-0700] PROGRAMMER: PCB 15/40 programmer: 
+[2026-07-16 23:56:15-0700] PROGRAMMER: PCB 15/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:56:15-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:56:16-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:56:16-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:56:17-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:56:18-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:56:18-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer: 
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer: Provisioning summary:
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:56:19-0700] PROGRAMMER: PCB 15/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:56:19-0700] CNC: PCB 15/40 PASS (Sheet 1, position 15/20) — CV centered
+[2026-07-16 23:56:19-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.022 Y+24.082 while completing Z to -16.000
+[2026-07-16 23:56:19-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:56:19-0700] CNC: < ok
+[2026-07-16 23:56:19-0700] CNC: > G91 G21 G1 X14.1570 Y6.3110 Z6.2000 F1077.0
+[2026-07-16 23:56:19-0700] CNC: < ok
+[2026-07-16 23:56:19-0700] CNC: > G91 G21 G1 X39.8645 Y17.7711 F1000.0
+[2026-07-16 23:56:19-0700] CNC: < ok
+[2026-07-16 23:56:26-0700] CNC: PCB VISION 1: target (641.08, 359.84) px; error (-1.08, +0.16) px; correction X+0.093 Y+0.016 mm; locks 20
+[2026-07-16 23:56:26-0700] CNC: > $J=G91 G21 X0.0930 Y0.0159 F600.0
+[2026-07-16 23:56:26-0700] CNC: < ok
+[2026-07-16 23:56:27-0700] CNC: PCB VISION 2: target (640.25, 359.85) px; error (-0.25, +0.15) px; correction X+0.021 Y+0.013 mm; locks 20
+[2026-07-16 23:56:27-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:56:27-0700] CNC: < ok
+[2026-07-16 23:56:32-0700] CNC: PCB 16/40 (Sheet 1, position 16/20): starting production programming
+[2026-07-16 23:56:32-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:56:32-0700] CNC: < ok
+[2026-07-16 23:56:33-0700] PROGRAMMER: PCB 16/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:56:33-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:56:33-0700] PROGRAMMER: PCB 16/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:56:33-0700] PROGRAMMER: PCB 16/40 programmer: Image hardware: new
+[2026-07-16 23:56:34-0700] PROGRAMMER: PCB 16/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:56:34-0700] PROGRAMMER: PCB 16/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:56:34-0700] PROGRAMMER: PCB 16/40 programmer: 
+[2026-07-16 23:56:34-0700] PROGRAMMER: PCB 16/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:56:35-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Flash erased
+[2026-07-16 23:56:35-0700] PROGRAMMER: PCB 16/40 programmer: 
+[2026-07-16 23:56:35-0700] PROGRAMMER: PCB 16/40 programmer: ==> Programming double image
+[2026-07-16 23:56:40-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Image programmed
+[2026-07-16 23:56:40-0700] PROGRAMMER: PCB 16/40 programmer: 
+[2026-07-16 23:56:40-0700] PROGRAMMER: PCB 16/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:56:40-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:56:41-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:56:41-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:56:42-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:56:42-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:56:43-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:56:43-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer: 
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer: Provisioning summary:
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:56:44-0700] PROGRAMMER: PCB 16/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:56:44-0700] CNC: PCB 16/40 PASS (Sheet 1, position 16/20) — CV centered
+[2026-07-16 23:56:44-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.069 Y+24.101 while completing Z to -16.000
+[2026-07-16 23:56:44-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:56:44-0700] CNC: < ok
+[2026-07-16 23:56:44-0700] CNC: > G91 G21 G1 X14.1572 Y6.3106 Z6.2000 F1077.0
+[2026-07-16 23:56:44-0700] CNC: < ok
+[2026-07-16 23:56:44-0700] CNC: > G91 G21 G1 X39.9118 Y17.7907 F1000.0
+[2026-07-16 23:56:44-0700] CNC: < ok
+[2026-07-16 23:56:51-0700] CNC: PCB VISION 1: target (640.19, 359.86) px; error (-0.19, +0.14) px; correction X+0.016 Y+0.013 mm; locks 20
+[2026-07-16 23:56:51-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:56:51-0700] CNC: < ok
+[2026-07-16 23:56:55-0700] CNC: PCB 17/40 (Sheet 1, position 17/20): starting production programming
+[2026-07-16 23:56:55-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:56:55-0700] CNC: < ok
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: Image hardware: new
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: 
+[2026-07-16 23:56:57-0700] PROGRAMMER: PCB 17/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:56:58-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Flash erased
+[2026-07-16 23:56:58-0700] PROGRAMMER: PCB 17/40 programmer: 
+[2026-07-16 23:56:58-0700] PROGRAMMER: PCB 17/40 programmer: ==> Programming double image
+[2026-07-16 23:57:03-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Image programmed
+[2026-07-16 23:57:03-0700] PROGRAMMER: PCB 17/40 programmer: 
+[2026-07-16 23:57:03-0700] PROGRAMMER: PCB 17/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:57:04-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:57:04-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:57:05-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:57:05-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:57:06-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:57:06-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer: 
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer: Provisioning summary:
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:57:07-0700] PROGRAMMER: PCB 17/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:57:07-0700] CNC: PCB 17/40 PASS (Sheet 1, position 17/20) — CV centered
+[2026-07-16 23:57:07-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.104 Y+24.100 while completing Z to -16.000
+[2026-07-16 23:57:07-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:57:07-0700] CNC: < ok
+[2026-07-16 23:57:07-0700] CNC: > G91 G21 G1 X14.1589 Y6.3069 Z6.2000 F1077.0
+[2026-07-16 23:57:07-0700] CNC: < ok
+[2026-07-16 23:57:07-0700] CNC: > G91 G21 G1 X39.9451 Y17.7931 F1000.0
+[2026-07-16 23:57:07-0700] CNC: < ok
+[2026-07-16 23:57:14-0700] CNC: PCB VISION 1: target (640.42, 360.90) px; error (-0.42, -0.90) px; correction X+0.039 Y-0.077 mm; locks 20
+[2026-07-16 23:57:14-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:57:14-0700] CNC: < ok
+[2026-07-16 23:57:19-0700] CNC: PCB 18/40 (Sheet 1, position 18/20): starting production programming
+[2026-07-16 23:57:19-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:57:19-0700] CNC: < ok
+[2026-07-16 23:57:20-0700] PROGRAMMER: PCB 18/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:57:20-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:57:20-0700] PROGRAMMER: PCB 18/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:57:20-0700] PROGRAMMER: PCB 18/40 programmer: Image hardware: new
+[2026-07-16 23:57:21-0700] PROGRAMMER: PCB 18/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:57:21-0700] PROGRAMMER: PCB 18/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:57:21-0700] PROGRAMMER: PCB 18/40 programmer: 
+[2026-07-16 23:57:21-0700] PROGRAMMER: PCB 18/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:57:22-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Flash erased
+[2026-07-16 23:57:22-0700] PROGRAMMER: PCB 18/40 programmer: 
+[2026-07-16 23:57:22-0700] PROGRAMMER: PCB 18/40 programmer: ==> Programming double image
+[2026-07-16 23:57:27-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Image programmed
+[2026-07-16 23:57:27-0700] PROGRAMMER: PCB 18/40 programmer: 
+[2026-07-16 23:57:27-0700] PROGRAMMER: PCB 18/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:57:27-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:57:28-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:57:28-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:57:29-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:57:29-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:57:30-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:57:30-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer: 
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer: Provisioning summary:
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:57:31-0700] PROGRAMMER: PCB 18/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:57:31-0700] CNC: PCB 18/40 PASS (Sheet 1, position 18/20) — CV centered
+[2026-07-16 23:57:31-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.092 Y+24.100 while completing Z to -16.000
+[2026-07-16 23:57:31-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:57:31-0700] CNC: < ok
+[2026-07-16 23:57:31-0700] CNC: > G91 G21 G1 X14.1583 Y6.3081 Z6.2000 F1077.0
+[2026-07-16 23:57:31-0700] CNC: < ok
+[2026-07-16 23:57:31-0700] CNC: > G91 G21 G1 X39.9337 Y17.7919 F1000.0
+[2026-07-16 23:57:31-0700] CNC: < ok
+[2026-07-16 23:57:38-0700] CNC: PCB VISION 1: target (640.95, 359.90) px; error (-0.95, +0.10) px; correction X+0.082 Y+0.011 mm; locks 20
+[2026-07-16 23:57:38-0700] CNC: > $J=G91 G21 X0.0819 Y0.0110 F600.0
+[2026-07-16 23:57:38-0700] CNC: < ok
+[2026-07-16 23:57:39-0700] CNC: PCB VISION 2: target (640.28, 359.81) px; error (-0.28, +0.19) px; correction X+0.024 Y+0.017 mm; locks 20
+[2026-07-16 23:57:39-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:57:39-0700] CNC: < ok
+[2026-07-16 23:57:43-0700] CNC: PCB 19/40 (Sheet 1, position 19/20): starting production programming
+[2026-07-16 23:57:43-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:57:43-0700] CNC: < ok
+[2026-07-16 23:57:45-0700] PROGRAMMER: PCB 19/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:57:45-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:57:45-0700] PROGRAMMER: PCB 19/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:57:45-0700] PROGRAMMER: PCB 19/40 programmer: Image hardware: new
+[2026-07-16 23:57:45-0700] PROGRAMMER: PCB 19/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:57:45-0700] PROGRAMMER: PCB 19/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:57:46-0700] PROGRAMMER: PCB 19/40 programmer: 
+[2026-07-16 23:57:46-0700] PROGRAMMER: PCB 19/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:57:46-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Flash erased
+[2026-07-16 23:57:46-0700] PROGRAMMER: PCB 19/40 programmer: 
+[2026-07-16 23:57:46-0700] PROGRAMMER: PCB 19/40 programmer: ==> Programming double image
+[2026-07-16 23:57:52-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Image programmed
+[2026-07-16 23:57:52-0700] PROGRAMMER: PCB 19/40 programmer: 
+[2026-07-16 23:57:52-0700] PROGRAMMER: PCB 19/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:57:52-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:57:53-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:57:53-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:57:54-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:57:54-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:57:55-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:57:55-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer: 
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer: Provisioning summary:
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:57:56-0700] PROGRAMMER: PCB 19/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:57:56-0700] CNC: PCB 19/40 PASS (Sheet 1, position 19/20) — CV centered
+[2026-07-16 23:57:56-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.014 Y+24.090 while completing Z to -16.000
+[2026-07-16 23:57:56-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:57:56-0700] CNC: < ok
+[2026-07-16 23:57:56-0700] CNC: > G91 G21 G1 X14.1560 Y6.3134 Z6.2000 F1077.0
+[2026-07-16 23:57:56-0700] CNC: < ok
+[2026-07-16 23:57:56-0700] CNC: > G91 G21 G1 X39.8585 Y17.7764 F1000.0
+[2026-07-16 23:57:56-0700] CNC: < ok
+[2026-07-16 23:58:02-0700] CNC: PCB VISION 1: target (641.04, 360.40) px; error (-1.04, -0.40) px; correction X+0.091 Y-0.032 mm; locks 20
+[2026-07-16 23:58:02-0700] CNC: > $J=G91 G21 X0.0912 Y-0.0318 F600.0
+[2026-07-16 23:58:02-0700] CNC: < ok
+[2026-07-16 23:58:04-0700] CNC: PCB VISION 2: target (640.26, 360.03) px; error (-0.26, -0.03) px; correction X+0.023 Y-0.002 mm; locks 20
+[2026-07-16 23:58:04-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:58:04-0700] CNC: < ok
+[2026-07-16 23:58:08-0700] CNC: PCB 20/40 (Sheet 1, position 20/20): starting production programming
+[2026-07-16 23:58:08-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:58:08-0700] CNC: < ok
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: Image hardware: new
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: 
+[2026-07-16 23:58:10-0700] PROGRAMMER: PCB 20/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:58:11-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Flash erased
+[2026-07-16 23:58:11-0700] PROGRAMMER: PCB 20/40 programmer: 
+[2026-07-16 23:58:11-0700] PROGRAMMER: PCB 20/40 programmer: ==> Programming double image
+[2026-07-16 23:58:16-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Image programmed
+[2026-07-16 23:58:16-0700] PROGRAMMER: PCB 20/40 programmer: 
+[2026-07-16 23:58:16-0700] PROGRAMMER: PCB 20/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:58:17-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:58:17-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:58:18-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:58:18-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:58:19-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:58:19-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer: 
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer: Provisioning summary:
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:58:20-0700] PROGRAMMER: PCB 20/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:58:20-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-16 23:58:20-0700] CNC: < ok
+[2026-07-16 23:58:22-0700] CNC: PCB 20/40 RETRACTED at same XY to Vision Z; MPos X+15.105 Y-171.926 Z-0.015
+[2026-07-16 23:58:22-0700] CNC: PCB 20/40 PASS (Sheet 1, position 20/20) — CV centered
+[2026-07-16 23:58:22-0700] CNC: FACTORY RUN COMPLETE: Sheet 1; 19/20 passed; failed PCBs: 9
+[2026-07-16 23:58:22-0700] CNC: SHEET 1→2 HANDOFF VERIFIED: live XY matches terminal checkpoint within 0.000 mm
+[2026-07-16 23:58:22-0700] CNC: FLASH POSITION SEQUENCE invalidated: starting automatic run
+[2026-07-16 23:58:22-0700] PROGRAMMER: FACTORY PREFLIGHT PASS: Chargerless 5 1.3.0; image 2d112c92; J-Link 483076495
+[2026-07-16 23:58:22-0700] CNC: NEXT: Z already at Vision Z (-16.000 mm)
+[2026-07-16 23:58:22-0700] CNC: SHEET 2: moving X+137.149 Y+43.931 to bottom-left sensor estimate
+[2026-07-16 23:58:22-0700] CNC: > $J=G91 G21 X137.1490 Y43.9310 F1000.0
+[2026-07-16 23:58:22-0700] CNC: < ok
+[2026-07-16 23:58:33-0700] CNC: PCB VISION 1: target (641.83, 358.70) px; error (-1.83, +1.30) px; correction X+0.155 Y+0.116 mm; locks 20
+[2026-07-16 23:58:33-0700] CNC: > $J=G91 G21 X0.1545 Y0.1156 F600.0
+[2026-07-16 23:58:33-0700] CNC: < ok
+[2026-07-16 23:58:34-0700] CNC: PCB VISION 2: target (640.43, 359.70) px; error (-0.43, +0.30) px; correction X+0.036 Y+0.027 mm; locks 20
+[2026-07-16 23:58:34-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:58:34-0700] CNC: < ok
+[2026-07-16 23:58:39-0700] CNC: PCB 21/40 (Sheet 2, position 1/20): starting production programming
+[2026-07-16 23:58:39-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:58:39-0700] CNC: < ok
+[2026-07-16 23:58:40-0700] PROGRAMMER: PCB 21/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:58:41-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:58:41-0700] PROGRAMMER: PCB 21/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:58:41-0700] PROGRAMMER: PCB 21/40 programmer: Image hardware: new
+[2026-07-16 23:58:41-0700] PROGRAMMER: PCB 21/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:58:41-0700] PROGRAMMER: PCB 21/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:58:42-0700] PROGRAMMER: PCB 21/40 programmer: 
+[2026-07-16 23:58:42-0700] PROGRAMMER: PCB 21/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:58:42-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Flash erased
+[2026-07-16 23:58:42-0700] PROGRAMMER: PCB 21/40 programmer: 
+[2026-07-16 23:58:42-0700] PROGRAMMER: PCB 21/40 programmer: ==> Programming double image
+[2026-07-16 23:58:48-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Image programmed
+[2026-07-16 23:58:48-0700] PROGRAMMER: PCB 21/40 programmer: 
+[2026-07-16 23:58:48-0700] PROGRAMMER: PCB 21/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:58:48-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:58:48-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:58:49-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:58:50-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:58:50-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: 
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: Provisioning summary:
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:58:51-0700] PROGRAMMER: PCB 21/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:58:52-0700] CNC: PCB 21/40 PASS (Sheet 2, position 1/20) — CV centered
+[2026-07-16 23:58:52-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.000 Y+63.043 while completing Z to -16.000
+[2026-07-16 23:58:52-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:58:52-0700] CNC: < ok
+[2026-07-16 23:58:52-0700] CNC: > G91 G21 G1 X10.0833 Y11.7718 Z6.2000 F1077.0
+[2026-07-16 23:58:52-0700] CNC: < ok
+[2026-07-16 23:58:52-0700] CNC: > G91 G21 G1 X43.9167 Y51.2707 F1000.0
+[2026-07-16 23:58:52-0700] CNC: < ok
+[2026-07-16 23:59:00-0700] CNC: PCB VISION 1: target (639.89, 359.44) px; error (+0.11, +0.56) px; correction X-0.011 Y+0.048 mm; locks 20
+[2026-07-16 23:59:00-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:59:00-0700] CNC: < ok
+[2026-07-16 23:59:04-0700] CNC: PCB 22/40 (Sheet 2, position 2/20): starting production programming
+[2026-07-16 23:59:04-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:59:04-0700] CNC: < ok
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: Image hardware: new
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: 
+[2026-07-16 23:59:06-0700] PROGRAMMER: PCB 22/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:59:07-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Flash erased
+[2026-07-16 23:59:07-0700] PROGRAMMER: PCB 22/40 programmer: 
+[2026-07-16 23:59:07-0700] PROGRAMMER: PCB 22/40 programmer: ==> Programming double image
+[2026-07-16 23:59:12-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Image programmed
+[2026-07-16 23:59:12-0700] PROGRAMMER: PCB 22/40 programmer: 
+[2026-07-16 23:59:12-0700] PROGRAMMER: PCB 22/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:59:13-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:59:13-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:59:14-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:59:14-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:59:15-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:59:15-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer: 
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer: Provisioning summary:
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:59:16-0700] PROGRAMMER: PCB 22/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:59:16-0700] CNC: PCB 22/40 PASS (Sheet 2, position 2/20) — CV centered
+[2026-07-16 23:59:16-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.000 Y+63.043 while completing Z to -16.000
+[2026-07-16 23:59:16-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:59:16-0700] CNC: < ok
+[2026-07-16 23:59:16-0700] CNC: > G91 G21 G1 X10.0833 Y11.7719 Z6.2000 F1077.0
+[2026-07-16 23:59:16-0700] CNC: < ok
+[2026-07-16 23:59:16-0700] CNC: > G91 G21 G1 X43.9167 Y51.2711 F1000.0
+[2026-07-16 23:59:16-0700] CNC: < ok
+[2026-07-16 23:59:24-0700] CNC: PCB VISION 1: target (639.90, 358.85) px; error (+0.10, +1.15) px; correction X-0.013 Y+0.099 mm; locks 20
+[2026-07-16 23:59:24-0700] CNC: > $J=G91 G21 X-0.0126 Y0.0986 F600.0
+[2026-07-16 23:59:24-0700] CNC: < ok
+[2026-07-16 23:59:25-0700] CNC: PCB VISION 2: target (639.86, 359.69) px; error (+0.14, +0.31) px; correction X-0.013 Y+0.027 mm; locks 20
+[2026-07-16 23:59:25-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:59:25-0700] CNC: < ok
+[2026-07-16 23:59:30-0700] CNC: PCB 23/40 (Sheet 2, position 3/20): starting production programming
+[2026-07-16 23:59:30-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:59:30-0700] CNC: < ok
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: Image hardware: new
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: 
+[2026-07-16 23:59:32-0700] PROGRAMMER: PCB 23/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:59:33-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Flash erased
+[2026-07-16 23:59:33-0700] PROGRAMMER: PCB 23/40 programmer: 
+[2026-07-16 23:59:33-0700] PROGRAMMER: PCB 23/40 programmer: ==> Programming double image
+[2026-07-16 23:59:38-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Image programmed
+[2026-07-16 23:59:38-0700] PROGRAMMER: PCB 23/40 programmer: 
+[2026-07-16 23:59:38-0700] PROGRAMMER: PCB 23/40 programmer: ==> Verifying flash readback
+[2026-07-16 23:59:39-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-16 23:59:39-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-16 23:59:40-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-16 23:59:40-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-16 23:59:41-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: ✓ Provisioning complete
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: 
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: Provisioning summary:
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:59:42-0700] PROGRAMMER: PCB 23/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-16 23:59:42-0700] CNC: PCB 23/40 PASS (Sheet 2, position 3/20) — CV centered
+[2026-07-16 23:59:42-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.993 Y+63.092 while completing Z to -16.000
+[2026-07-16 23:59:42-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-16 23:59:42-0700] CNC: < ok
+[2026-07-16 23:59:42-0700] CNC: > G91 G21 G1 X10.0781 Y11.7763 Z6.2000 F1077.0
+[2026-07-16 23:59:42-0700] CNC: < ok
+[2026-07-16 23:59:42-0700] CNC: > G91 G21 G1 X43.9154 Y51.3157 F1000.0
+[2026-07-16 23:59:42-0700] CNC: < ok
+[2026-07-16 23:59:50-0700] CNC: PCB VISION 1: target (640.26, 359.37) px; error (-0.26, +0.63) px; correction X+0.021 Y+0.054 mm; locks 20
+[2026-07-16 23:59:50-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-16 23:59:50-0700] CNC: < ok
+[2026-07-16 23:59:55-0700] CNC: PCB 24/40 (Sheet 2, position 4/20): starting production programming
+[2026-07-16 23:59:55-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-16 23:59:55-0700] CNC: < ok
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: Image hardware: new
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: 
+[2026-07-16 23:59:57-0700] PROGRAMMER: PCB 24/40 programmer: ==> Erasing external SPI flash
+[2026-07-16 23:59:58-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Flash erased
+[2026-07-16 23:59:58-0700] PROGRAMMER: PCB 24/40 programmer: 
+[2026-07-16 23:59:58-0700] PROGRAMMER: PCB 24/40 programmer: ==> Programming double image
+[2026-07-17 00:00:03-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Image programmed
+[2026-07-17 00:00:03-0700] PROGRAMMER: PCB 24/40 programmer: 
+[2026-07-17 00:00:03-0700] PROGRAMMER: PCB 24/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:00:04-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:00:04-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:00:05-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:00:05-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:00:06-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:00:06-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer: 
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer: Provisioning summary:
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:00:07-0700] PROGRAMMER: PCB 24/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:00:07-0700] CNC: PCB 24/40 PASS (Sheet 2, position 4/20) — CV centered
+[2026-07-17 00:00:07-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.993 Y+63.092 while completing Z to -16.000
+[2026-07-17 00:00:07-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:00:07-0700] CNC: < ok
+[2026-07-17 00:00:07-0700] CNC: > G91 G21 G1 X10.0781 Y11.7764 Z6.2000 F1077.0
+[2026-07-17 00:00:07-0700] CNC: < ok
+[2026-07-17 00:00:07-0700] CNC: > G91 G21 G1 X43.9154 Y51.3157 F1000.0
+[2026-07-17 00:00:07-0700] CNC: < ok
+[2026-07-17 00:00:15-0700] CNC: PCB VISION 1: target (639.79, 359.16) px; error (+0.21, +0.84) px; correction X-0.021 Y+0.072 mm; locks 20
+[2026-07-17 00:00:15-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:00:15-0700] CNC: < ok
+[2026-07-17 00:00:20-0700] CNC: PCB 25/40 (Sheet 2, position 5/20): starting production programming
+[2026-07-17 00:00:20-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:00:20-0700] CNC: < ok
+[2026-07-17 00:00:21-0700] PROGRAMMER: PCB 25/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:00:21-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:00:21-0700] PROGRAMMER: PCB 25/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:00:21-0700] PROGRAMMER: PCB 25/40 programmer: Image hardware: new
+[2026-07-17 00:00:22-0700] PROGRAMMER: PCB 25/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:00:22-0700] PROGRAMMER: PCB 25/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:00:22-0700] PROGRAMMER: PCB 25/40 programmer: 
+[2026-07-17 00:00:22-0700] PROGRAMMER: PCB 25/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:00:23-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Flash erased
+[2026-07-17 00:00:23-0700] PROGRAMMER: PCB 25/40 programmer: 
+[2026-07-17 00:00:23-0700] PROGRAMMER: PCB 25/40 programmer: ==> Programming double image
+[2026-07-17 00:00:28-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Image programmed
+[2026-07-17 00:00:28-0700] PROGRAMMER: PCB 25/40 programmer: 
+[2026-07-17 00:00:28-0700] PROGRAMMER: PCB 25/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:00:28-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:00:29-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:00:29-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:00:30-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:00:30-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:00:31-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:00:31-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer: 
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer: Provisioning summary:
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:00:32-0700] PROGRAMMER: PCB 25/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:00:32-0700] CNC: PCB 25/40 PASS (Sheet 2, position 5/20) — CV centered
+[2026-07-17 00:00:32-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.993 Y+63.092 while completing Z to -16.000
+[2026-07-17 00:00:32-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:00:32-0700] CNC: < ok
+[2026-07-17 00:00:32-0700] CNC: > G91 G21 G1 X10.0781 Y11.7763 Z6.2000 F1077.0
+[2026-07-17 00:00:32-0700] CNC: < ok
+[2026-07-17 00:00:32-0700] CNC: > G91 G21 G1 X43.9154 Y51.3157 F1000.0
+[2026-07-17 00:00:32-0700] CNC: < ok
+[2026-07-17 00:00:40-0700] CNC: PCB VISION 1: target (639.77, 359.42) px; error (+0.23, +0.58) px; correction X-0.022 Y+0.049 mm; locks 20
+[2026-07-17 00:00:40-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:00:40-0700] CNC: < ok
+[2026-07-17 00:00:45-0700] CNC: PCB 26/40 (Sheet 2, position 6/20): starting production programming
+[2026-07-17 00:00:45-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:00:45-0700] CNC: < ok
+[2026-07-17 00:00:46-0700] PROGRAMMER: PCB 26/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:00:46-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:00:46-0700] PROGRAMMER: PCB 26/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:00:46-0700] PROGRAMMER: PCB 26/40 programmer: Image hardware: new
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: 
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Flash erased
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: 
+[2026-07-17 00:00:47-0700] PROGRAMMER: PCB 26/40 programmer: ==> Programming double image
+[2026-07-17 00:00:53-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Image programmed
+[2026-07-17 00:00:53-0700] PROGRAMMER: PCB 26/40 programmer: 
+[2026-07-17 00:00:53-0700] PROGRAMMER: PCB 26/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:00:53-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:00:54-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:00:54-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:00:55-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:00:55-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:00:56-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:00:56-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer: 
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer: Provisioning summary:
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:00:57-0700] PROGRAMMER: PCB 26/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:00:57-0700] CNC: PCB 26/40 PASS (Sheet 2, position 6/20) — CV centered
+[2026-07-17 00:00:57-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.994 Y+63.092 while completing Z to -16.000
+[2026-07-17 00:00:57-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:00:57-0700] CNC: < ok
+[2026-07-17 00:00:57-0700] CNC: > G91 G21 G1 X10.0781 Y11.7763 Z6.2000 F1077.0
+[2026-07-17 00:00:57-0700] CNC: < ok
+[2026-07-17 00:00:57-0700] CNC: > G91 G21 G1 X43.9154 Y51.3157 F1000.0
+[2026-07-17 00:00:57-0700] CNC: < ok
+[2026-07-17 00:01:05-0700] CNC: PCB VISION 1: target (639.56, 359.03) px; error (+0.44, +0.97) px; correction X-0.041 Y+0.082 mm; locks 20
+[2026-07-17 00:01:05-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:01:05-0700] CNC: < ok
+[2026-07-17 00:01:09-0700] CNC: PCB 27/40 (Sheet 2, position 7/20): starting production programming
+[2026-07-17 00:01:09-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:01:09-0700] CNC: < ok
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: Image hardware: new
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: 
+[2026-07-17 00:01:11-0700] PROGRAMMER: PCB 27/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:01:12-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Flash erased
+[2026-07-17 00:01:12-0700] PROGRAMMER: PCB 27/40 programmer: 
+[2026-07-17 00:01:12-0700] PROGRAMMER: PCB 27/40 programmer: ==> Programming double image
+[2026-07-17 00:01:17-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Image programmed
+[2026-07-17 00:01:17-0700] PROGRAMMER: PCB 27/40 programmer: 
+[2026-07-17 00:01:17-0700] PROGRAMMER: PCB 27/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:01:18-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:01:18-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:01:19-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:01:19-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:01:20-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:01:20-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer: 
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer: Provisioning summary:
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:01:21-0700] PROGRAMMER: PCB 27/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:01:21-0700] CNC: PCB 27/40 PASS (Sheet 2, position 7/20) — CV centered
+[2026-07-17 00:01:21-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X-0.007 Y+19.493 while completing Z to -16.000
+[2026-07-17 00:01:21-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:01:21-0700] CNC: < ok
+[2026-07-17 00:01:21-0700] CNC: > G91 G21 G1 X-0.0054 Y15.5000 Z6.2000 F1077.0
+[2026-07-17 00:01:21-0700] CNC: < ok
+[2026-07-17 00:01:21-0700] CNC: > G91 G21 G1 X-0.0014 Y3.9930 F1000.0
+[2026-07-17 00:01:21-0700] CNC: < ok
+[2026-07-17 00:01:24-0700] CNC: PCB 28/40 (Sheet 2, position 8/20): starting production programming
+[2026-07-17 00:01:24-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:01:24-0700] CNC: < ok
+[2026-07-17 00:01:25-0700] PROGRAMMER: PCB 28/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:01:25-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:01:25-0700] PROGRAMMER: PCB 28/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:01:25-0700] PROGRAMMER: PCB 28/40 programmer: Image hardware: new
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: 
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Flash erased
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: 
+[2026-07-17 00:01:26-0700] PROGRAMMER: PCB 28/40 programmer: ==> Programming double image
+[2026-07-17 00:01:32-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Image programmed
+[2026-07-17 00:01:32-0700] PROGRAMMER: PCB 28/40 programmer: 
+[2026-07-17 00:01:32-0700] PROGRAMMER: PCB 28/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:01:32-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:01:33-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:01:33-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:01:34-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:01:34-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: 
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: Provisioning summary:
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:01:35-0700] PROGRAMMER: PCB 28/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:01:36-0700] PROGRAMMER: PCB 28/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:01:36-0700] CNC: PCB 28/40 PASS (Sheet 2, position 8/20) — grid fallback (camera-unreachable top row)
+[2026-07-17 00:01:36-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X-0.007 Y+19.491 while completing Z to -16.000
+[2026-07-17 00:01:36-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:01:36-0700] CNC: < ok
+[2026-07-17 00:01:36-0700] CNC: > G91 G21 G1 X-0.0059 Y15.5000 Z6.2000 F1077.0
+[2026-07-17 00:01:36-0700] CNC: < ok
+[2026-07-17 00:01:36-0700] CNC: > G91 G21 G1 X-0.0015 Y3.9910 F1000.0
+[2026-07-17 00:01:36-0700] CNC: < ok
+[2026-07-17 00:01:38-0700] CNC: PCB 29/40 (Sheet 2, position 9/20): starting production programming
+[2026-07-17 00:01:38-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:01:38-0700] CNC: < ok
+[2026-07-17 00:01:39-0700] PROGRAMMER: PCB 29/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: Image hardware: new
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: 
+[2026-07-17 00:01:40-0700] PROGRAMMER: PCB 29/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:01:41-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Flash erased
+[2026-07-17 00:01:41-0700] PROGRAMMER: PCB 29/40 programmer: 
+[2026-07-17 00:01:41-0700] PROGRAMMER: PCB 29/40 programmer: ==> Programming double image
+[2026-07-17 00:01:46-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Image programmed
+[2026-07-17 00:01:46-0700] PROGRAMMER: PCB 29/40 programmer: 
+[2026-07-17 00:01:46-0700] PROGRAMMER: PCB 29/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:01:46-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:01:47-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:01:47-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:01:48-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:01:48-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:01:49-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:01:49-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer: 
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer: Provisioning summary:
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:01:50-0700] PROGRAMMER: PCB 29/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:01:50-0700] CNC: PCB 29/40 PASS (Sheet 2, position 9/20) — grid fallback (camera-unreachable top row)
+[2026-07-17 00:01:50-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X-0.006 Y+19.492 while completing Z to -16.000
+[2026-07-17 00:01:50-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:01:50-0700] CNC: < ok
+[2026-07-17 00:01:50-0700] CNC: > G91 G21 G1 X-0.0048 Y15.5000 Z6.2000 F1077.0
+[2026-07-17 00:01:50-0700] CNC: < ok
+[2026-07-17 00:01:50-0700] CNC: > G91 G21 G1 X-0.0012 Y3.9920 F1000.0
+[2026-07-17 00:01:50-0700] CNC: < ok
+[2026-07-17 00:01:52-0700] CNC: PCB 30/40 (Sheet 2, position 10/20): starting production programming
+[2026-07-17 00:01:52-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:01:52-0700] CNC: < ok
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: Image hardware: new
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: 
+[2026-07-17 00:01:54-0700] PROGRAMMER: PCB 30/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:01:55-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Flash erased
+[2026-07-17 00:01:55-0700] PROGRAMMER: PCB 30/40 programmer: 
+[2026-07-17 00:01:55-0700] PROGRAMMER: PCB 30/40 programmer: ==> Programming double image
+[2026-07-17 00:02:00-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Image programmed
+[2026-07-17 00:02:00-0700] PROGRAMMER: PCB 30/40 programmer: 
+[2026-07-17 00:02:00-0700] PROGRAMMER: PCB 30/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:02:01-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:02:01-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:02:02-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:02:02-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:02:03-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:02:03-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer: 
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer: Provisioning summary:
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:04-0700] PROGRAMMER: PCB 30/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:04-0700] CNC: PCB 30/40 PASS (Sheet 2, position 10/20) — grid fallback (camera-unreachable top row)
+[2026-07-17 00:02:04-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+68.290 Y-0.000 while completing Z to -16.000
+[2026-07-17 00:02:04-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:02:04-0700] CNC: < ok
+[2026-07-17 00:02:04-0700] CNC: > G91 G21 G1 X15.5000 Y-0.0000 Z6.2000 F1077.0
+[2026-07-17 00:02:04-0700] CNC: < ok
+[2026-07-17 00:02:04-0700] CNC: > G91 G21 G1 X52.7900 Y-0.0000 F1000.0
+[2026-07-17 00:02:04-0700] CNC: < ok
+[2026-07-17 00:02:10-0700] CNC: PCB 31/40 (Sheet 2, position 11/20): starting production programming
+[2026-07-17 00:02:10-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:02:10-0700] CNC: < ok
+[2026-07-17 00:02:11-0700] PROGRAMMER: PCB 31/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:02:11-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:02:11-0700] PROGRAMMER: PCB 31/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:02:11-0700] PROGRAMMER: PCB 31/40 programmer: Image hardware: new
+[2026-07-17 00:02:12-0700] PROGRAMMER: PCB 31/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:02:12-0700] PROGRAMMER: PCB 31/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:02:12-0700] PROGRAMMER: PCB 31/40 programmer: 
+[2026-07-17 00:02:12-0700] PROGRAMMER: PCB 31/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:02:13-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Flash erased
+[2026-07-17 00:02:13-0700] PROGRAMMER: PCB 31/40 programmer: 
+[2026-07-17 00:02:13-0700] PROGRAMMER: PCB 31/40 programmer: ==> Programming double image
+[2026-07-17 00:02:18-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Image programmed
+[2026-07-17 00:02:18-0700] PROGRAMMER: PCB 31/40 programmer: 
+[2026-07-17 00:02:18-0700] PROGRAMMER: PCB 31/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:02:18-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:02:19-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:02:19-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:02:20-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:02:20-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:02:21-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:02:21-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer: 
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer: Provisioning summary:
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:22-0700] PROGRAMMER: PCB 31/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:22-0700] CNC: PCB 31/40 PASS (Sheet 2, position 11/20) — grid fallback (camera-unreachable top row)
+[2026-07-17 00:02:22-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+0.007 Y-19.492 while completing Z to -16.000
+[2026-07-17 00:02:22-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:02:22-0700] CNC: < ok
+[2026-07-17 00:02:22-0700] CNC: > G91 G21 G1 X0.0052 Y-15.5000 Z6.2000 F1077.0
+[2026-07-17 00:02:22-0700] CNC: < ok
+[2026-07-17 00:02:22-0700] CNC: > G91 G21 G1 X0.0014 Y-3.9920 F1000.0
+[2026-07-17 00:02:22-0700] CNC: < ok
+[2026-07-17 00:02:24-0700] CNC: PCB 32/40 (Sheet 2, position 12/20): starting production programming
+[2026-07-17 00:02:24-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:02:24-0700] CNC: < ok
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: Image hardware: new
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: 
+[2026-07-17 00:02:26-0700] PROGRAMMER: PCB 32/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:02:27-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Flash erased
+[2026-07-17 00:02:27-0700] PROGRAMMER: PCB 32/40 programmer: 
+[2026-07-17 00:02:27-0700] PROGRAMMER: PCB 32/40 programmer: ==> Programming double image
+[2026-07-17 00:02:32-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Image programmed
+[2026-07-17 00:02:32-0700] PROGRAMMER: PCB 32/40 programmer: 
+[2026-07-17 00:02:32-0700] PROGRAMMER: PCB 32/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:02:33-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:02:33-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:02:34-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:02:34-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:02:35-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:02:35-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer: 
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer: Provisioning summary:
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:36-0700] PROGRAMMER: PCB 32/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:36-0700] CNC: PCB 32/40 PASS (Sheet 2, position 12/20) — grid fallback (camera-unreachable top row)
+[2026-07-17 00:02:36-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+0.007 Y-19.492 while completing Z to -16.000
+[2026-07-17 00:02:36-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:02:36-0700] CNC: < ok
+[2026-07-17 00:02:36-0700] CNC: > G91 G21 G1 X0.0057 Y-15.5000 Z6.2000 F1077.0
+[2026-07-17 00:02:36-0700] CNC: < ok
+[2026-07-17 00:02:36-0700] CNC: > G91 G21 G1 X0.0015 Y-3.9920 F1000.0
+[2026-07-17 00:02:36-0700] CNC: < ok
+[2026-07-17 00:02:39-0700] CNC: PCB 33/40 (Sheet 2, position 13/20): starting production programming
+[2026-07-17 00:02:39-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:02:39-0700] CNC: < ok
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: Image hardware: new
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: 
+[2026-07-17 00:02:40-0700] PROGRAMMER: PCB 33/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:02:41-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Flash erased
+[2026-07-17 00:02:41-0700] PROGRAMMER: PCB 33/40 programmer: 
+[2026-07-17 00:02:41-0700] PROGRAMMER: PCB 33/40 programmer: ==> Programming double image
+[2026-07-17 00:02:46-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Image programmed
+[2026-07-17 00:02:46-0700] PROGRAMMER: PCB 33/40 programmer: 
+[2026-07-17 00:02:46-0700] PROGRAMMER: PCB 33/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:02:47-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:02:47-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:02:48-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:02:48-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:02:49-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:02:49-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer: 
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer: Provisioning summary:
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:50-0700] PROGRAMMER: PCB 33/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:02:50-0700] CNC: PCB 33/40 PASS (Sheet 2, position 13/20) — grid fallback (camera-unreachable top row)
+[2026-07-17 00:02:50-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.006 Y+24.108 while completing Z to -16.000
+[2026-07-17 00:02:50-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:02:50-0700] CNC: < ok
+[2026-07-17 00:02:50-0700] CNC: > G91 G21 G1 X14.1538 Y6.3182 Z6.2000 F1077.0
+[2026-07-17 00:02:50-0700] CNC: < ok
+[2026-07-17 00:02:50-0700] CNC: > G91 G21 G1 X39.8520 Y17.7898 F1000.0
+[2026-07-17 00:02:50-0700] CNC: < ok
+[2026-07-17 00:02:57-0700] CNC: PCB VISION 1: target (638.30, 359.70) px; error (+1.70, +0.30) px; correction X-0.148 Y+0.022 mm; locks 20
+[2026-07-17 00:02:57-0700] CNC: > $J=G91 G21 X-0.1485 Y0.0222 F600.0
+[2026-07-17 00:02:57-0700] CNC: < ok
+[2026-07-17 00:02:58-0700] CNC: PCB VISION 2: target (639.25, 359.88) px; error (+0.75, +0.12) px; correction X-0.065 Y+0.008 mm; locks 20
+[2026-07-17 00:02:58-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:02:58-0700] CNC: < ok
+[2026-07-17 00:03:03-0700] CNC: PCB 34/40 (Sheet 2, position 14/20): starting production programming
+[2026-07-17 00:03:03-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:03:03-0700] CNC: < ok
+[2026-07-17 00:03:04-0700] PROGRAMMER: PCB 34/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: Image hardware: new
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: 
+[2026-07-17 00:03:05-0700] PROGRAMMER: PCB 34/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:03:06-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Flash erased
+[2026-07-17 00:03:06-0700] PROGRAMMER: PCB 34/40 programmer: 
+[2026-07-17 00:03:06-0700] PROGRAMMER: PCB 34/40 programmer: ==> Programming double image
+[2026-07-17 00:03:11-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Image programmed
+[2026-07-17 00:03:11-0700] PROGRAMMER: PCB 34/40 programmer: 
+[2026-07-17 00:03:11-0700] PROGRAMMER: PCB 34/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:03:12-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:03:12-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:03:13-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:03:13-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:03:14-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:03:14-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer: 
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer: Provisioning summary:
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:03:15-0700] PROGRAMMER: PCB 34/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:03:15-0700] CNC: PCB 34/40 PASS (Sheet 2, position 14/20) — CV centered
+[2026-07-17 00:03:15-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.006 Y+24.108 while completing Z to -16.000
+[2026-07-17 00:03:15-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:03:15-0700] CNC: < ok
+[2026-07-17 00:03:15-0700] CNC: > G91 G21 G1 X14.1538 Y6.3183 Z6.2000 F1077.0
+[2026-07-17 00:03:15-0700] CNC: < ok
+[2026-07-17 00:03:15-0700] CNC: > G91 G21 G1 X39.8527 Y17.7902 F1000.0
+[2026-07-17 00:03:15-0700] CNC: < ok
+[2026-07-17 00:03:22-0700] CNC: PCB VISION 1: target (641.50, 359.50) px; error (-1.50, +0.50) px; correction X+0.128 Y+0.046 mm; locks 20
+[2026-07-17 00:03:22-0700] CNC: > $J=G91 G21 X0.1284 Y0.0464 F600.0
+[2026-07-17 00:03:22-0700] CNC: < ok
+[2026-07-17 00:03:23-0700] CNC: PCB VISION 2: target (641.34, 360.15) px; error (-1.34, -0.15) px; correction X+0.117 Y-0.010 mm; locks 20
+[2026-07-17 00:03:23-0700] CNC: > $J=G91 G21 X0.1170 Y-0.0095 F600.0
+[2026-07-17 00:03:23-0700] CNC: < ok
+[2026-07-17 00:03:24-0700] CNC: PCB VISION 3: target (640.36, 360.03) px; error (-0.36, -0.03) px; correction X+0.031 Y-0.002 mm; locks 20
+[2026-07-17 00:03:24-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:03:24-0700] CNC: < ok
+[2026-07-17 00:03:29-0700] CNC: PCB 35/40 (Sheet 2, position 15/20): starting production programming
+[2026-07-17 00:03:29-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:03:29-0700] CNC: < ok
+[2026-07-17 00:03:30-0700] PROGRAMMER: PCB 35/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:03:30-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:03:30-0700] PROGRAMMER: PCB 35/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:03:30-0700] PROGRAMMER: PCB 35/40 programmer: Image hardware: new
+[2026-07-17 00:03:31-0700] PROGRAMMER: PCB 35/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:03:31-0700] PROGRAMMER: PCB 35/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:03:31-0700] PROGRAMMER: PCB 35/40 programmer: 
+[2026-07-17 00:03:31-0700] PROGRAMMER: PCB 35/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:03:32-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Flash erased
+[2026-07-17 00:03:32-0700] PROGRAMMER: PCB 35/40 programmer: 
+[2026-07-17 00:03:32-0700] PROGRAMMER: PCB 35/40 programmer: ==> Programming double image
+[2026-07-17 00:03:37-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Image programmed
+[2026-07-17 00:03:37-0700] PROGRAMMER: PCB 35/40 programmer: 
+[2026-07-17 00:03:37-0700] PROGRAMMER: PCB 35/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:03:37-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:03:38-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:03:39-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:03:39-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:03:40-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:03:40-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer: 
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer: Provisioning summary:
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:03:41-0700] PROGRAMMER: PCB 35/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:03:41-0700] CNC: PCB 35/40 PASS (Sheet 2, position 15/20) — CV centered
+[2026-07-17 00:03:41-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.884 Y+24.090 while completing Z to -16.000
+[2026-07-17 00:03:41-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:03:41-0700] CNC: < ok
+[2026-07-17 00:03:41-0700] CNC: > G91 G21 G1 X14.1502 Y6.3262 Z6.2000 F1077.0
+[2026-07-17 00:03:41-0700] CNC: < ok
+[2026-07-17 00:03:41-0700] CNC: > G91 G21 G1 X39.7338 Y17.7638 F1000.0
+[2026-07-17 00:03:41-0700] CNC: < ok
+[2026-07-17 00:03:48-0700] CNC: PCB VISION 1: target (665.16, 362.08) px; error (-25.16, -2.08) px; correction X+2.186 Y-0.120 mm; locks 20
+[2026-07-17 00:03:48-0700] CNC: > $J=G91 G21 X2.1859 Y-0.1204 F600.0
+[2026-07-17 00:03:48-0700] CNC: < ok
+[2026-07-17 00:03:49-0700] CNC: PCB VISION 2: target (646.33, 360.11) px; error (-6.33, -0.11) px; correction X+0.549 Y+0.005 mm; locks 20
+[2026-07-17 00:03:49-0700] CNC: > $J=G91 G21 X0.5490 Y0.0054 F600.0
+[2026-07-17 00:03:49-0700] CNC: < ok
+[2026-07-17 00:03:51-0700] CNC: PCB VISION 3: target (641.28, 359.83) px; error (-1.28, +0.17) px; correction X+0.110 Y+0.017 mm; locks 20
+[2026-07-17 00:03:51-0700] CNC: > $J=G91 G21 X0.1100 Y0.0174 F600.0
+[2026-07-17 00:03:51-0700] CNC: < ok
+[2026-07-17 00:03:52-0700] CNC: PCB VISION 4: target (640.23, 359.84) px; error (-0.23, +0.16) px; correction X+0.019 Y+0.015 mm; locks 20
+[2026-07-17 00:03:52-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:03:52-0700] CNC: < ok
+[2026-07-17 00:03:57-0700] CNC: PCB 36/40 (Sheet 2, position 16/20): starting production programming
+[2026-07-17 00:03:57-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:03:57-0700] CNC: < ok
+[2026-07-17 00:03:58-0700] PROGRAMMER: PCB 36/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:03:58-0700] PROGRAMMER: PCB 36/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:03:58-0700] PROGRAMMER: PCB 36/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:03:58-0700] PROGRAMMER: PCB 36/40 programmer: Image hardware: new
+[2026-07-17 00:03:58-0700] PROGRAMMER: PCB 36/40 programmer: ! read_otp_hex attempt 1/3 failed (TypeError: 'NoneType' object is not iterable); retrying...
+[2026-07-17 00:03:59-0700] PROGRAMMER: PCB 36/40 programmer: ! read_otp_hex attempt 2/3 failed (TypeError: 'NoneType' object is not iterable); retrying...
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer: ✗ Provisioning failed at preflight: read_otp_hex-failed:TypeError: 'NoneType' object is not iterable
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer: 
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer: Provisioning summary:
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer:   Image:      FAIL (read_otp_hex-failed:TypeError: 'NoneType' object is not iterable)
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer:   OTP:        NOT RUN
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer:   Erase:      NOT RUN
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer:   Program:    NOT RUN
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer:   Verify:     NOT RUN
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 programmer: PROVISION FAIL step=preflight reason=read_otp_hex-failed:TypeError: 'NoneType' object is not iterable
+[2026-07-17 00:04:00-0700] PROGRAMMER: PCB 36/40 PROGRAM ATTEMPT 1: target_failure; PROVISION FAIL step=preflight reason=read_otp_hex-failed:TypeError: 'NoneType' object is not iterable
+[2026-07-17 00:04:00-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-17 00:04:00-0700] CNC: < ok
+[2026-07-17 00:04:02-0700] CNC: PCB 36/40 RETRACTED at same XY to Vision Z; MPos X+169.491 Y-93.568 Z-0.015
+[2026-07-17 00:04:02-0700] PROGRAMMER: FACTORY PREFLIGHT PASS: Chargerless 5 1.3.0; image 2d112c92; J-Link 483076495
+[2026-07-17 00:04:02-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:04:02-0700] CNC: < ok
+[2026-07-17 00:04:03-0700] PROGRAMMER: PCB 36/40 PROGRAM ATTEMPT 2: starting production.py program
+[2026-07-17 00:04:04-0700] PROGRAMMER: PCB 36/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:04:04-0700] PROGRAMMER: PCB 36/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:04:04-0700] PROGRAMMER: PCB 36/40 programmer: Image hardware: new
+[2026-07-17 00:04:04-0700] PROGRAMMER: PCB 36/40 programmer: ! read_otp_hex attempt 1/3 failed (TypeError: 'NoneType' object is not iterable); retrying...
+[2026-07-17 00:04:05-0700] PROGRAMMER: PCB 36/40 programmer: ! read_otp_hex attempt 2/3 failed (TypeError: 'NoneType' object is not iterable); retrying...
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer: ✗ Provisioning failed at preflight: read_otp_hex-failed:TypeError: 'NoneType' object is not iterable
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer: 
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer: Provisioning summary:
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer:   Image:      FAIL (read_otp_hex-failed:TypeError: 'NoneType' object is not iterable)
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer:   OTP:        NOT RUN
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer:   Erase:      NOT RUN
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer:   Program:    NOT RUN
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer:   Verify:     NOT RUN
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 programmer: PROVISION FAIL step=preflight reason=read_otp_hex-failed:TypeError: 'NoneType' object is not iterable
+[2026-07-17 00:04:06-0700] PROGRAMMER: PCB 36/40 PROGRAM ATTEMPT 2: target_failure; PROVISION FAIL step=preflight reason=read_otp_hex-failed:TypeError: 'NoneType' object is not iterable
+[2026-07-17 00:04:06-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-17 00:04:06-0700] CNC: < ok
+[2026-07-17 00:04:07-0700] CNC: PCB 36/40 RETRACTED at same XY to Vision Z; MPos X+169.491 Y-93.568 Z-0.015
+[2026-07-17 00:04:07-0700] CNC: PCB 36/40 FAILED AFTER TWO ATTEMPTS (Sheet 2, position 16/20) — CV centered
+[2026-07-17 00:04:07-0700] CNC: NEXT: Z already at Vision Z (-16.000 mm)
+[2026-07-17 00:04:07-0700] CNC: POSITION CHECKPOINT (pause): X+169.491 Y-93.568 Z-0.015
+[2026-07-17 00:04:07-0700] CNC: PCB 36/40 PAUSED at safe boundary: after programming
+[2026-07-17 00:04:19-0700] CNC: > $J=G91 G21 X51.2855 Y24.1875 F1000.0
+[2026-07-17 00:04:19-0700] CNC: < ok
+[2026-07-17 00:04:25-0700] CNC: PCB VISION 1: target (647.74, 360.99) px; error (-7.74, -0.99) px; correction X+0.674 Y-0.067 mm; locks 20
+[2026-07-17 00:04:25-0700] CNC: > $J=G91 G21 X0.6735 Y-0.0668 F600.0
+[2026-07-17 00:04:25-0700] CNC: < ok
+[2026-07-17 00:04:26-0700] CNC: PCB VISION 2: target (641.74, 360.14) px; error (-1.74, -0.14) px; correction X+0.151 Y-0.008 mm; locks 20
+[2026-07-17 00:04:26-0700] CNC: > $J=G91 G21 X0.1511 Y-0.0084 F600.0
+[2026-07-17 00:04:26-0700] CNC: < ok
+[2026-07-17 00:04:27-0700] CNC: PCB VISION 3: target (639.92, 359.99) px; error (+0.08, +0.01) px; correction X-0.007 Y+0.001 mm; locks 20
+[2026-07-17 00:04:27-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:04:27-0700] CNC: < ok
+[2026-07-17 00:04:32-0700] CNC: PCB 37/40 (Sheet 2, position 17/20): starting production programming
+[2026-07-17 00:04:32-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:04:32-0700] CNC: < ok
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: Image hardware: new
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: 
+[2026-07-17 00:04:34-0700] PROGRAMMER: PCB 37/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:04:35-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Flash erased
+[2026-07-17 00:04:35-0700] PROGRAMMER: PCB 37/40 programmer: 
+[2026-07-17 00:04:35-0700] PROGRAMMER: PCB 37/40 programmer: ==> Programming double image
+[2026-07-17 00:04:40-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Image programmed
+[2026-07-17 00:04:40-0700] PROGRAMMER: PCB 37/40 programmer: 
+[2026-07-17 00:04:40-0700] PROGRAMMER: PCB 37/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:04:40-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:04:41-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:04:41-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:04:42-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:04:43-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:04:43-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer: 
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer: Provisioning summary:
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:04:44-0700] PROGRAMMER: PCB 37/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:04:44-0700] CNC: PCB 37/40 PASS (Sheet 2, position 17/20) — CV centered
+[2026-07-17 00:04:44-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+53.594 Y+24.146 while completing Z to -16.000
+[2026-07-17 00:04:44-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:04:44-0700] CNC: < ok
+[2026-07-17 00:04:44-0700] CNC: > G91 G21 G1 X14.1320 Y6.3669 Z6.2000 F1077.0
+[2026-07-17 00:04:44-0700] CNC: < ok
+[2026-07-17 00:04:44-0700] CNC: > G91 G21 G1 X39.4624 Y17.7791 F1000.0
+[2026-07-17 00:04:44-0700] CNC: < ok
+[2026-07-17 00:04:51-0700] CNC: PCB VISION 1: target (640.83, 361.98) px; error (-0.83, -1.98) px; correction X+0.078 Y-0.168 mm; locks 20
+[2026-07-17 00:04:51-0700] CNC: > $J=G91 G21 X0.0779 Y-0.1679 F600.0
+[2026-07-17 00:04:51-0700] CNC: < ok
+[2026-07-17 00:04:52-0700] CNC: PCB VISION 2: target (640.45, 360.54) px; error (-0.45, -0.54) px; correction X+0.040 Y-0.046 mm; locks 20
+[2026-07-17 00:04:52-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:04:52-0700] CNC: < ok
+[2026-07-17 00:04:57-0700] CNC: PCB 38/40 (Sheet 2, position 18/20): starting production programming
+[2026-07-17 00:04:57-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:04:57-0700] CNC: < ok
+[2026-07-17 00:04:58-0700] PROGRAMMER: PCB 38/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:04:58-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:04:58-0700] PROGRAMMER: PCB 38/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:04:58-0700] PROGRAMMER: PCB 38/40 programmer: Image hardware: new
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: 
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Flash erased
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: 
+[2026-07-17 00:04:59-0700] PROGRAMMER: PCB 38/40 programmer: ==> Programming double image
+[2026-07-17 00:05:05-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Image programmed
+[2026-07-17 00:05:05-0700] PROGRAMMER: PCB 38/40 programmer: 
+[2026-07-17 00:05:05-0700] PROGRAMMER: PCB 38/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:05:05-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:05:06-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:05:06-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:05:07-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:05:07-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:05:08-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:05:08-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer: 
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer: Provisioning summary:
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:05:09-0700] PROGRAMMER: PCB 38/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:05:09-0700] CNC: PCB 38/40 PASS (Sheet 2, position 18/20) — CV centered
+[2026-07-17 00:05:09-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.007 Y+24.237 while completing Z to -16.000
+[2026-07-17 00:05:09-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:05:09-0700] CNC: < ok
+[2026-07-17 00:05:09-0700] CNC: > G91 G21 G1 X14.1412 Y6.3464 Z6.2000 F1077.0
+[2026-07-17 00:05:09-0700] CNC: < ok
+[2026-07-17 00:05:09-0700] CNC: > G91 G21 G1 X39.8656 Y17.8911 F1000.0
+[2026-07-17 00:05:09-0700] CNC: < ok
+[2026-07-17 00:05:15-0700] CNC: PCB VISION 1: target (638.11, 361.85) px; error (+1.89, -1.85) px; correction X-0.158 Y-0.163 mm; locks 20
+[2026-07-17 00:05:15-0700] CNC: > $J=G91 G21 X-0.1582 Y-0.1635 F600.0
+[2026-07-17 00:05:15-0700] CNC: < ok
+[2026-07-17 00:05:17-0700] CNC: PCB VISION 2: target (639.32, 360.50) px; error (+0.68, -0.50) px; correction X-0.057 Y-0.044 mm; locks 20
+[2026-07-17 00:05:17-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:05:17-0700] CNC: < ok
+[2026-07-17 00:05:21-0700] CNC: PCB 39/40 (Sheet 2, position 19/20): starting production programming
+[2026-07-17 00:05:21-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:05:21-0700] CNC: < ok
+[2026-07-17 00:05:23-0700] PROGRAMMER: PCB 39/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:05:23-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:05:23-0700] PROGRAMMER: PCB 39/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:05:23-0700] PROGRAMMER: PCB 39/40 programmer: Image hardware: new
+[2026-07-17 00:05:23-0700] PROGRAMMER: PCB 39/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:05:23-0700] PROGRAMMER: PCB 39/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:05:24-0700] PROGRAMMER: PCB 39/40 programmer: 
+[2026-07-17 00:05:24-0700] PROGRAMMER: PCB 39/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:05:24-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Flash erased
+[2026-07-17 00:05:24-0700] PROGRAMMER: PCB 39/40 programmer: 
+[2026-07-17 00:05:24-0700] PROGRAMMER: PCB 39/40 programmer: ==> Programming double image
+[2026-07-17 00:05:30-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Image programmed
+[2026-07-17 00:05:30-0700] PROGRAMMER: PCB 39/40 programmer: 
+[2026-07-17 00:05:30-0700] PROGRAMMER: PCB 39/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:05:30-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:05:30-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:05:31-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:05:32-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:05:32-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: 
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: Provisioning summary:
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:05:33-0700] PROGRAMMER: PCB 39/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:05:34-0700] PROGRAMMER: PCB 39/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:05:34-0700] CNC: PCB 39/40 PASS (Sheet 2, position 19/20) — CV centered
+[2026-07-17 00:05:34-0700] CNC: OVERLAPPED RETRACT: queued Z-only lead +1.500, then traverse X+54.083 Y+24.249 while completing Z to -16.000
+[2026-07-17 00:05:34-0700] CNC: > G91 G21 G1 Z1.5000 F400.0
+[2026-07-17 00:05:34-0700] CNC: < ok
+[2026-07-17 00:05:34-0700] CNC: > G91 G21 G1 X14.1434 Y6.3414 Z6.2000 F1077.0
+[2026-07-17 00:05:34-0700] CNC: < ok
+[2026-07-17 00:05:34-0700] CNC: > G91 G21 G1 X39.9392 Y17.9074 F1000.0
+[2026-07-17 00:05:34-0700] CNC: < ok
+[2026-07-17 00:05:40-0700] CNC: PCB VISION 1: target (639.68, 360.70) px; error (+0.32, -0.70) px; correction X-0.026 Y-0.060 mm; locks 20
+[2026-07-17 00:05:40-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:05:40-0700] CNC: < ok
+[2026-07-17 00:05:45-0700] CNC: PCB 40/40 (Sheet 2, position 20/20): starting production programming
+[2026-07-17 00:05:45-0700] CNC: > G90 G21 G1 Z-23.7000 F400.0
+[2026-07-17 00:05:45-0700] CNC: < ok
+[2026-07-17 00:05:46-0700] PROGRAMMER: PCB 40/40 PROGRAM ATTEMPT 1: starting production.py program
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Packaged artifact hashes verified
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: Image hardware: new
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: OTP @0x7F82F70: 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF 0xFFFFFFFF
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: ! OTP blank; burning 4 words (permanent)...
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: 
+[2026-07-17 00:05:47-0700] PROGRAMMER: PCB 40/40 programmer: ==> Erasing external SPI flash
+[2026-07-17 00:05:48-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Flash erased
+[2026-07-17 00:05:48-0700] PROGRAMMER: PCB 40/40 programmer: 
+[2026-07-17 00:05:48-0700] PROGRAMMER: PCB 40/40 programmer: ==> Programming double image
+[2026-07-17 00:05:53-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Image programmed
+[2026-07-17 00:05:53-0700] PROGRAMMER: PCB 40/40 programmer: 
+[2026-07-17 00:05:53-0700] PROGRAMMER: PCB 40/40 programmer: ==> Verifying flash readback
+[2026-07-17 00:05:53-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x00000 +8
+[2026-07-17 00:05:54-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x03000 +64
+[2026-07-17 00:05:54-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x09FE8 +64
+[2026-07-17 00:05:55-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x0D000 +64
+[2026-07-17 00:05:56-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x10FD4 +64
+[2026-07-17 00:05:56-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x17FC0 +64
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x18000 +64
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Verify 0x1A020 +3
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer: ✓ Provisioning complete
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer: 
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer: Provisioning summary:
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer:   Image:      PASS (new hardware, sha256 2d112c92)
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer:   OTP:        PASS (programmed and verified)
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer:   Erase:      PASS (external SPI flash erased)
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer:   Program:    PASS (double image programmed)
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer:   Verify:     PASS (8 sampled regions matched)
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 programmer: PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:05:57-0700] PROGRAMMER: PCB 40/40 PROGRAM ATTEMPT 1: pass; PROVISION PASS image_sha256=2d112c92 otp=burned
+[2026-07-17 00:05:57-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-17 00:05:57-0700] CNC: < ok
+[2026-07-17 00:05:58-0700] CNC: PCB 40/40 RETRACTED at same XY to Vision Z; MPos X+167.205 Y-171.554 Z-0.015
+[2026-07-17 00:05:58-0700] CNC: PCB 40/40 PASS (Sheet 2, position 20/20) — CV centered
+[2026-07-17 00:05:58-0700] CNC: > G90 G21 G1 Z-8.0000 F400.0
+[2026-07-17 00:05:58-0700] CNC: < ok
+[2026-07-17 00:06:00-0700] CNC: FACTORY BATCH PARKED after PCB 40 at Z -8.000 mm
+[2026-07-17 00:06:00-0700] CNC: FACTORY RUN COMPLETE: Sheet 2; 19/20 passed; failed PCBs: 36
+[2026-07-17 00:06:00-0700] CNC: FACTORY BATCH COMPLETE: 38/40 passed; failed PCBs: 9, 36

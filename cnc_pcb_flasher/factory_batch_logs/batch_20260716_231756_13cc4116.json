@@ -1,0 +1,2659 @@
+{
+  "schema_version": 1,
+  "batch_id": "20260716_231756_13cc4116",
+  "created_at": "2026-07-16T23:17:56-0700",
+  "updated_at": "2026-07-16T23:33:08-0700",
+  "status": "complete",
+  "run_plan": [
+    1,
+    2
+  ],
+  "physical_sheet_numbers": [
+    10,
+    11
+  ],
+  "release": {
+    "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+    "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+    "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+    "jlink_serial": "483076495"
+  },
+  "parameters": {
+    "aruco_marker_id": 2,
+    "aruco_origin_mpos_xy_mm": [
+      104.789,
+      -10.539
+    ],
+    "sheet1_aruco_to_sensor1_xy_mm": [
+      -99.808,
+      -114.436
+    ],
+    "sheet1_last_pogo_to_sheet2_sensor1_xy_mm": [
+      125.0,
+      30.0
+    ],
+    "sensor_to_pogo_xy_mm": [
+      -54.0,
+      -43.6
+    ],
+    "grid_right_xy_mm": [
+      68.29,
+      0.0
+    ],
+    "grid_down_xy_mm": [
+      0.0,
+      -19.4425
+    ],
+    "vision_z_work_mm": -16.0,
+    "recorded_flash_z_work_mm": -23.5,
+    "effective_flash_z_work_mm": -23.7,
+    "batch_end_z_work_mm": -8.0,
+    "xy_feed_mm_min": 1000.0,
+    "z_feed_mm_min": 400.0,
+    "cv_correction_feed_mm_min": 600.0,
+    "camera_unreachable_top_rows": 3,
+    "cv_route_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "sheets": {
+    "1": {
+      "active": null,
+      "aruco_origin_mpos_xy_mm": [
+        104.789,
+        -10.539
+      ],
+      "batch_id": "20260716_231756_13cc4116",
+      "controller_session_id": "8ab7a06c8dd5466780ed021f6ae971bd",
+      "created_at": "2026-07-16T23:17:56-0700",
+      "current_machine_mpos_mm": [
+        15.419,
+        -171.736,
+        -0.015
+      ],
+      "failed_pcbs": [],
+      "flash_z_mm": -23.7,
+      "last_terminal_route_index": 19,
+      "next_route_index": 20,
+      "release": {
+        "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+        "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+        "jlink_serial": "483076495",
+        "product": "Chargerless 5",
+        "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+        "version": "1.3.0"
+      },
+      "results": {
+        "1": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.593300500011537,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:18:30-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_01_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:18:20-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:18:30-0700",
+          "pcb_number": 1,
+          "route_index": 0,
+          "sequence_number": 1,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.026,
+            -171.744,
+            -7.715
+          ]
+        },
+        "10": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.281582415977027,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:21:45-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_10_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:21:35-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:21:45-0700",
+          "pcb_number": 10,
+          "route_index": 9,
+          "sequence_number": 10,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -54.229,
+            4.084,
+            -7.715
+          ]
+        },
+        "11": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.438667749986053,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:22:02-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_11_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:21:52-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:22:02-0700",
+          "pcb_number": 11,
+          "route_index": 10,
+          "sequence_number": 11,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            14.061,
+            4.085,
+            -7.715
+          ]
+        },
+        "12": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.1963647090015,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:22:17-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_12_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:22:06-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:22:17-0700",
+          "pcb_number": 12,
+          "route_index": 11,
+          "sequence_number": 12,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            14.195,
+            -15.453,
+            -7.715
+          ]
+        },
+        "13": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.172838042024523,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:22:31-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_13_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:22:21-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:22:31-0700",
+          "pcb_number": 13,
+          "route_index": 12,
+          "sequence_number": 13,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            14.328,
+            -34.988,
+            -7.715
+          ]
+        },
+        "14": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.672288874979131,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:23:15-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_14_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:23:04-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:23:15-0700",
+          "pcb_number": 14,
+          "route_index": 13,
+          "sequence_number": 14,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            14.463,
+            -54.525,
+            -7.715
+          ]
+        },
+        "15": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.505353207990993,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:23:40-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_15_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:23:29-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:23:40-0700",
+          "pcb_number": 15,
+          "route_index": 14,
+          "sequence_number": 15,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            14.75,
+            -74.054,
+            -7.715
+          ]
+        },
+        "16": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.461123040993698,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:24:03-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_16_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:23:53-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:24:03-0700",
+          "pcb_number": 16,
+          "route_index": 15,
+          "sequence_number": 16,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            14.884,
+            -93.591,
+            -7.715
+          ]
+        },
+        "17": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.62061583303148,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:24:27-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_17_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:24:16-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:24:27-0700",
+          "pcb_number": 17,
+          "route_index": 16,
+          "sequence_number": 17,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            15.018,
+            -113.128,
+            -7.715
+          ]
+        },
+        "18": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.572355166019406,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:24:50-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_18_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:24:40-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:24:50-0700",
+          "pcb_number": 18,
+          "route_index": 17,
+          "sequence_number": 18,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            15.151,
+            -132.664,
+            -7.715
+          ]
+        },
+        "19": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.532106083002873,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:25:14-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_19_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:25:03-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:25:14-0700",
+          "pcb_number": 19,
+          "route_index": 18,
+          "sequence_number": 19,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            15.285,
+            -152.2,
+            -7.715
+          ]
+        },
+        "2": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.828092665993609,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:18:57-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_02_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:18:46-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:18:57-0700",
+          "pcb_number": 2,
+          "route_index": 1,
+          "sequence_number": 2,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.125,
+            -152.215,
+            -7.715
+          ]
+        },
+        "20": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.630930209008511,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:25:37-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_20_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:25:27-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:25:39-0700",
+          "pcb_number": 20,
+          "route_index": 19,
+          "sequence_number": 20,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            15.419,
+            -171.736,
+            -0.015
+          ]
+        },
+        "3": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.600401625037193,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:19:23-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_03_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:19:12-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:19:23-0700",
+          "pcb_number": 3,
+          "route_index": 2,
+          "sequence_number": 3,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.294,
+            -132.671,
+            -7.715
+          ]
+        },
+        "4": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.415783417003695,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:19:47-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_04_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:19:37-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:19:47-0700",
+          "pcb_number": 4,
+          "route_index": 3,
+          "sequence_number": 4,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.428,
+            -113.135,
+            -7.715
+          ]
+        },
+        "5": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.381867666030303,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:20:12-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_05_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:20:02-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:20:12-0700",
+          "pcb_number": 5,
+          "route_index": 4,
+          "sequence_number": 5,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.561,
+            -93.598,
+            -7.715
+          ]
+        },
+        "6": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.45932158298092,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:20:37-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_06_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:20:26-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:20:37-0700",
+          "pcb_number": 6,
+          "route_index": 5,
+          "sequence_number": 6,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.695,
+            -74.061,
+            -7.715
+          ]
+        },
+        "7": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.36882820801111,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:21:02-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_07_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:20:52-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:21:02-0700",
+          "pcb_number": 7,
+          "route_index": 6,
+          "sequence_number": 7,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.786,
+            -54.654,
+            -7.715
+          ]
+        },
+        "8": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.210506166040432,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:21:17-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_08_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:21:06-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:21:17-0700",
+          "pcb_number": 8,
+          "route_index": 7,
+          "sequence_number": 8,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -53.961,
+            -34.989,
+            -7.715
+          ]
+        },
+        "9": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.19886674999725,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:21:31-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_09_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:21:21-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:21:31-0700",
+          "pcb_number": 9,
+          "route_index": 8,
+          "sequence_number": 9,
+          "sheet_number": 1,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            -54.096,
+            -15.451,
+            -7.715
+          ]
+        }
+      },
+      "run_id": "59c99115edc14b56964fab212782705f",
+      "run_plan": [
+        1,
+        2
+      ],
+      "schema_version": 1,
+      "sensor_to_pogo_xy_mm": [
+        -54.0,
+        -43.6
+      ],
+      "sheet_numbers": [
+        1
+      ],
+      "start_offset_xy_mm": [
+        -102.832,
+        -117.725
+      ],
+      "status": "complete",
+      "updated_at": "2026-07-16T23:25:39-0700",
+      "vision_z_mm": -16.0
+    },
+    "2": {
+      "active": null,
+      "aruco_origin_mpos_xy_mm": [
+        104.789,
+        -10.539
+      ],
+      "batch_id": "20260716_231756_13cc4116",
+      "controller_session_id": "8ab7a06c8dd5466780ed021f6ae971bd",
+      "created_at": "2026-07-16T23:25:39-0700",
+      "current_machine_mpos_mm": [
+        166.461,
+        -171.899,
+        7.985
+      ],
+      "failed_pcbs": [],
+      "flash_z_mm": -23.7,
+      "last_terminal_route_index": 19,
+      "next_route_index": 20,
+      "release": {
+        "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+        "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+        "jlink_serial": "483076495",
+        "product": "Chargerless 5",
+        "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+        "version": "1.3.0"
+      },
+      "results": {
+        "21": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.696150167030282,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:26:11-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_21_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:26:00-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:26:11-0700",
+          "pcb_number": 21,
+          "route_index": 0,
+          "sequence_number": 1,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.254,
+            -171.595,
+            -7.715
+          ]
+        },
+        "22": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.650487291975878,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:26:37-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_22_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:26:26-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:26:37-0700",
+          "pcb_number": 22,
+          "route_index": 1,
+          "sequence_number": 2,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.249,
+            -152.024,
+            -7.715
+          ]
+        },
+        "23": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.714553290978074,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:27:02-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_23_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:26:51-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:27:02-0700",
+          "pcb_number": 23,
+          "route_index": 2,
+          "sequence_number": 3,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.244,
+            -132.453,
+            -7.715
+          ]
+        },
+        "24": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.536350291979033,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:27:28-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_24_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:27:17-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:27:28-0700",
+          "pcb_number": 24,
+          "route_index": 3,
+          "sequence_number": 4,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.273,
+            -113.055,
+            -7.715
+          ]
+        },
+        "25": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.591803917021025,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:27:54-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_25_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:27:43-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:27:54-0700",
+          "pcb_number": 25,
+          "route_index": 4,
+          "sequence_number": 5,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.269,
+            -93.545,
+            -7.715
+          ]
+        },
+        "26": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.572460750001483,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:28:19-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_26_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:28:08-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:28:19-0700",
+          "pcb_number": 26,
+          "route_index": 5,
+          "sequence_number": 6,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.274,
+            -74.033,
+            -7.715
+          ]
+        },
+        "27": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.641942334012128,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:28:43-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_27_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:28:33-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:28:43-0700",
+          "pcb_number": 27,
+          "route_index": 6,
+          "sequence_number": 7,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.279,
+            -54.521,
+            -7.715
+          ]
+        },
+        "28": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.415122625010554,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:28:58-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_28_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:28:47-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:28:58-0700",
+          "pcb_number": 28,
+          "route_index": 7,
+          "sequence_number": 8,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.284,
+            -35.01,
+            -7.715
+          ]
+        },
+        "29": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 11.443700375035405,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:29:13-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_29_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:29:02-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:29:13-0700",
+          "pcb_number": 29,
+          "route_index": 8,
+          "sequence_number": 9,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.289,
+            -15.498,
+            -7.715
+          ]
+        },
+        "30": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 11.50151245802408,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:29:29-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_30_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:29:17-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:29:29-0700",
+          "pcb_number": 30,
+          "route_index": 9,
+          "sequence_number": 10,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            98.294,
+            4.012,
+            -7.715
+          ]
+        },
+        "31": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.619817459024489,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:29:46-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_31_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:29:36-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:29:46-0700",
+          "pcb_number": 31,
+          "route_index": 10,
+          "sequence_number": 11,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.584,
+            4.014,
+            -7.715
+          ]
+        },
+        "32": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.562088917009532,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:30:01-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_32_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:29:50-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:30:01-0700",
+          "pcb_number": 32,
+          "route_index": 11,
+          "sequence_number": 12,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.579,
+            -15.499,
+            -7.715
+          ]
+        },
+        "33": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.25120749999769,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:30:15-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_33_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:30:04-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:30:15-0700",
+          "pcb_number": 33,
+          "route_index": 12,
+          "sequence_number": 13,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.574,
+            -35.009,
+            -7.715
+          ]
+        },
+        "34": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.561460375029128,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:30:39-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_34_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:30:29-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:30:39-0700",
+          "pcb_number": 34,
+          "route_index": 13,
+          "sequence_number": 14,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.438,
+            -54.665,
+            -7.715
+          ]
+        },
+        "35": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.529266458994243,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:31:03-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_35_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:30:52-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:31:03-0700",
+          "pcb_number": 35,
+          "route_index": 14,
+          "sequence_number": 15,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.433,
+            -74.176,
+            -7.715
+          ]
+        },
+        "36": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.554433459008578,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:31:26-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_36_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:31:16-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:31:26-0700",
+          "pcb_number": 36,
+          "route_index": 15,
+          "sequence_number": 16,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.428,
+            -93.688,
+            -7.715
+          ]
+        },
+        "37": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.715326917008497,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:31:50-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_37_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:31:39-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:31:50-0700",
+          "pcb_number": 37,
+          "route_index": 16,
+          "sequence_number": 17,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.423,
+            -113.199,
+            -7.715
+          ]
+        },
+        "38": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.469298042007722,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:32:17-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_38_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:32:07-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:32:17-0700",
+          "pcb_number": 38,
+          "route_index": 17,
+          "sequence_number": 18,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.51,
+            -132.766,
+            -7.715
+          ]
+        },
+        "39": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.507312625006307,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:32:40-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_39_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:32:30-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:32:40-0700",
+          "pcb_number": 39,
+          "route_index": 18,
+          "sequence_number": 19,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.413,
+            -152.223,
+            -7.715
+          ]
+        },
+        "40": {
+          "attempts": [
+            {
+              "classification": "pass",
+              "duration_s": 10.55445304204477,
+              "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+              "finished_at": "2026-07-16T23:33:05-0700",
+              "image_sha256_prefix": "2d112c92",
+              "invocation": 1,
+              "otp_state": "burned",
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_40_invocation_01.log",
+              "reason": null,
+              "return_code": 0,
+              "started_at": "2026-07-16T23:32:55-0700",
+              "status": "pass",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "finished_at": "2026-07-16T23:33:07-0700",
+          "pcb_number": 40,
+          "route_index": 19,
+          "sequence_number": 20,
+          "sheet_number": 2,
+          "status": "pass",
+          "terminal_mpos_mm": [
+            166.461,
+            -171.899,
+            -0.015
+          ]
+        }
+      },
+      "run_id": "d67395a36fce4863ad35e9272a5cbc36",
+      "run_plan": [
+        1,
+        2
+      ],
+      "schema_version": 1,
+      "sensor_to_pogo_xy_mm": [
+        -54.0,
+        -43.6
+      ],
+      "sheet_numbers": [
+        2
+      ],
+      "start_offset_xy_mm": [
+        49.037000000000006,
+        -117.30799999999999
+      ],
+      "status": "complete",
+      "updated_at": "2026-07-16T23:33:08-0700",
+      "vision_z_mm": -16.0
+    }
+  },
+  "results": {
+    "1": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.593300500011537,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:18:30-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_01_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:18:20-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:18:30-0700",
+      "pcb_number": 1,
+      "route_index": 0,
+      "sequence_number": 1,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.026,
+        -171.744,
+        -7.715
+      ]
+    },
+    "10": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.281582415977027,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:21:45-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_10_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:21:35-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:21:45-0700",
+      "pcb_number": 10,
+      "route_index": 9,
+      "sequence_number": 10,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -54.229,
+        4.084,
+        -7.715
+      ]
+    },
+    "11": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.438667749986053,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:22:02-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_11_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:21:52-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:22:02-0700",
+      "pcb_number": 11,
+      "route_index": 10,
+      "sequence_number": 11,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        14.061,
+        4.085,
+        -7.715
+      ]
+    },
+    "12": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.1963647090015,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:22:17-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_12_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:22:06-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:22:17-0700",
+      "pcb_number": 12,
+      "route_index": 11,
+      "sequence_number": 12,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        14.195,
+        -15.453,
+        -7.715
+      ]
+    },
+    "13": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.172838042024523,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:22:31-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_13_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:22:21-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:22:31-0700",
+      "pcb_number": 13,
+      "route_index": 12,
+      "sequence_number": 13,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        14.328,
+        -34.988,
+        -7.715
+      ]
+    },
+    "14": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.672288874979131,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:23:15-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_14_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:23:04-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:23:15-0700",
+      "pcb_number": 14,
+      "route_index": 13,
+      "sequence_number": 14,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        14.463,
+        -54.525,
+        -7.715
+      ]
+    },
+    "15": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.505353207990993,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:23:40-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_15_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:23:29-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:23:40-0700",
+      "pcb_number": 15,
+      "route_index": 14,
+      "sequence_number": 15,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        14.75,
+        -74.054,
+        -7.715
+      ]
+    },
+    "16": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.461123040993698,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:24:03-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_16_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:23:53-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:24:03-0700",
+      "pcb_number": 16,
+      "route_index": 15,
+      "sequence_number": 16,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        14.884,
+        -93.591,
+        -7.715
+      ]
+    },
+    "17": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.62061583303148,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:24:27-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_17_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:24:16-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:24:27-0700",
+      "pcb_number": 17,
+      "route_index": 16,
+      "sequence_number": 17,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        15.018,
+        -113.128,
+        -7.715
+      ]
+    },
+    "18": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.572355166019406,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:24:50-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_18_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:24:40-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:24:50-0700",
+      "pcb_number": 18,
+      "route_index": 17,
+      "sequence_number": 18,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        15.151,
+        -132.664,
+        -7.715
+      ]
+    },
+    "19": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.532106083002873,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:25:14-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_19_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:25:03-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:25:14-0700",
+      "pcb_number": 19,
+      "route_index": 18,
+      "sequence_number": 19,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        15.285,
+        -152.2,
+        -7.715
+      ]
+    },
+    "2": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.828092665993609,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:18:57-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_02_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:18:46-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:18:57-0700",
+      "pcb_number": 2,
+      "route_index": 1,
+      "sequence_number": 2,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.125,
+        -152.215,
+        -7.715
+      ]
+    },
+    "20": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.630930209008511,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:25:37-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_20_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:25:27-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:25:39-0700",
+      "pcb_number": 20,
+      "route_index": 19,
+      "sequence_number": 20,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        15.419,
+        -171.736,
+        -0.015
+      ]
+    },
+    "3": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.600401625037193,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:19:23-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_03_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:19:12-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:19:23-0700",
+      "pcb_number": 3,
+      "route_index": 2,
+      "sequence_number": 3,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.294,
+        -132.671,
+        -7.715
+      ]
+    },
+    "4": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.415783417003695,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:19:47-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_04_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:19:37-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:19:47-0700",
+      "pcb_number": 4,
+      "route_index": 3,
+      "sequence_number": 4,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.428,
+        -113.135,
+        -7.715
+      ]
+    },
+    "5": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.381867666030303,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:20:12-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_05_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:20:02-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:20:12-0700",
+      "pcb_number": 5,
+      "route_index": 4,
+      "sequence_number": 5,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.561,
+        -93.598,
+        -7.715
+      ]
+    },
+    "6": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.45932158298092,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:20:37-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_06_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:20:26-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:20:37-0700",
+      "pcb_number": 6,
+      "route_index": 5,
+      "sequence_number": 6,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.695,
+        -74.061,
+        -7.715
+      ]
+    },
+    "7": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.36882820801111,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:21:02-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_07_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:20:52-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:21:02-0700",
+      "pcb_number": 7,
+      "route_index": 6,
+      "sequence_number": 7,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.786,
+        -54.654,
+        -7.715
+      ]
+    },
+    "8": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.210506166040432,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:21:17-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_08_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:21:06-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:21:17-0700",
+      "pcb_number": 8,
+      "route_index": 7,
+      "sequence_number": 8,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -53.961,
+        -34.989,
+        -7.715
+      ]
+    },
+    "9": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.19886674999725,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:21:31-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_09_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:21:21-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:21:31-0700",
+      "pcb_number": 9,
+      "route_index": 8,
+      "sequence_number": 9,
+      "sheet_number": 1,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        -54.096,
+        -15.451,
+        -7.715
+      ]
+    },
+    "21": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.696150167030282,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:26:11-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_21_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:26:00-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:26:11-0700",
+      "pcb_number": 21,
+      "route_index": 0,
+      "sequence_number": 1,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.254,
+        -171.595,
+        -7.715
+      ]
+    },
+    "22": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.650487291975878,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:26:37-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_22_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:26:26-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:26:37-0700",
+      "pcb_number": 22,
+      "route_index": 1,
+      "sequence_number": 2,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.249,
+        -152.024,
+        -7.715
+      ]
+    },
+    "23": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.714553290978074,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:27:02-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_23_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:26:51-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:27:02-0700",
+      "pcb_number": 23,
+      "route_index": 2,
+      "sequence_number": 3,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.244,
+        -132.453,
+        -7.715
+      ]
+    },
+    "24": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.536350291979033,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:27:28-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_24_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:27:17-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:27:28-0700",
+      "pcb_number": 24,
+      "route_index": 3,
+      "sequence_number": 4,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.273,
+        -113.055,
+        -7.715
+      ]
+    },
+    "25": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.591803917021025,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:27:54-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_25_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:27:43-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:27:54-0700",
+      "pcb_number": 25,
+      "route_index": 4,
+      "sequence_number": 5,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.269,
+        -93.545,
+        -7.715
+      ]
+    },
+    "26": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.572460750001483,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:28:19-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_26_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:28:08-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:28:19-0700",
+      "pcb_number": 26,
+      "route_index": 5,
+      "sequence_number": 6,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.274,
+        -74.033,
+        -7.715
+      ]
+    },
+    "27": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.641942334012128,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:28:43-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_27_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:28:33-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:28:43-0700",
+      "pcb_number": 27,
+      "route_index": 6,
+      "sequence_number": 7,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.279,
+        -54.521,
+        -7.715
+      ]
+    },
+    "28": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.415122625010554,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:28:58-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_28_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:28:47-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:28:58-0700",
+      "pcb_number": 28,
+      "route_index": 7,
+      "sequence_number": 8,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.284,
+        -35.01,
+        -7.715
+      ]
+    },
+    "29": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 11.443700375035405,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:29:13-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_29_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:29:02-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:29:13-0700",
+      "pcb_number": 29,
+      "route_index": 8,
+      "sequence_number": 9,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.289,
+        -15.498,
+        -7.715
+      ]
+    },
+    "30": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 11.50151245802408,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:29:29-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_30_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:29:17-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:29:29-0700",
+      "pcb_number": 30,
+      "route_index": 9,
+      "sequence_number": 10,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        98.294,
+        4.012,
+        -7.715
+      ]
+    },
+    "31": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.619817459024489,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:29:46-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_31_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:29:36-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:29:46-0700",
+      "pcb_number": 31,
+      "route_index": 10,
+      "sequence_number": 11,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.584,
+        4.014,
+        -7.715
+      ]
+    },
+    "32": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.562088917009532,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:30:01-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_32_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:29:50-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:30:01-0700",
+      "pcb_number": 32,
+      "route_index": 11,
+      "sequence_number": 12,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.579,
+        -15.499,
+        -7.715
+      ]
+    },
+    "33": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.25120749999769,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:30:15-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_33_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:30:04-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:30:15-0700",
+      "pcb_number": 33,
+      "route_index": 12,
+      "sequence_number": 13,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.574,
+        -35.009,
+        -7.715
+      ]
+    },
+    "34": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.561460375029128,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:30:39-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_34_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:30:29-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:30:39-0700",
+      "pcb_number": 34,
+      "route_index": 13,
+      "sequence_number": 14,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.438,
+        -54.665,
+        -7.715
+      ]
+    },
+    "35": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.529266458994243,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:31:03-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_35_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:30:52-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:31:03-0700",
+      "pcb_number": 35,
+      "route_index": 14,
+      "sequence_number": 15,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.433,
+        -74.176,
+        -7.715
+      ]
+    },
+    "36": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.554433459008578,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:31:26-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_36_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:31:16-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:31:26-0700",
+      "pcb_number": 36,
+      "route_index": 15,
+      "sequence_number": 16,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.428,
+        -93.688,
+        -7.715
+      ]
+    },
+    "37": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.715326917008497,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:31:50-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_37_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:31:39-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:31:50-0700",
+      "pcb_number": 37,
+      "route_index": 16,
+      "sequence_number": 17,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.423,
+        -113.199,
+        -7.715
+      ]
+    },
+    "38": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.469298042007722,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:32:17-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_38_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:32:07-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:32:17-0700",
+      "pcb_number": 38,
+      "route_index": 17,
+      "sequence_number": 18,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.51,
+        -132.766,
+        -7.715
+      ]
+    },
+    "39": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.507312625006307,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:32:40-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_39_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:32:30-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:32:40-0700",
+      "pcb_number": 39,
+      "route_index": 18,
+      "sequence_number": 19,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.413,
+        -152.223,
+        -7.715
+      ]
+    },
+    "40": {
+      "attempts": [
+        {
+          "classification": "pass",
+          "duration_s": 10.55445304204477,
+          "final_line": "PROVISION PASS image_sha256=2d112c92 otp=burned",
+          "finished_at": "2026-07-16T23:33:05-0700",
+          "image_sha256_prefix": "2d112c92",
+          "invocation": 1,
+          "otp_state": "burned",
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260716_231756_13cc4116/pcb_40_invocation_01.log",
+          "reason": null,
+          "return_code": 0,
+          "started_at": "2026-07-16T23:32:55-0700",
+          "status": "pass",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "finished_at": "2026-07-16T23:33:07-0700",
+      "pcb_number": 40,
+      "route_index": 19,
+      "sequence_number": 20,
+      "sheet_number": 2,
+      "status": "pass",
+      "terminal_mpos_mm": [
+        166.461,
+        -171.899,
+        -0.015
+      ]
+    }
+  },
+  "failed_pcbs": [],
+  "event_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_batch_logs/batch_20260716_231756_13cc4116.log",
+  "passed_count": 40,
+  "failed_count": 0,
+  "note": "40/40 passed; failed PCBs: none"
+}

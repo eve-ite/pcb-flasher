@@ -1,0 +1,3 @@
+[submodule "chargerless5-factory"]
+	path = chargerless5-factory
+	url = https://github.com/kongmunist/chargerless5-factory.git

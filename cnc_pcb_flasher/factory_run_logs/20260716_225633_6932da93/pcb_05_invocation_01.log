@@ -1,0 +1,30 @@
+✓ Packaged artifact hashes verified
+Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (106531 bytes)
+Image hardware: new
+OTP @0x7F82F70: 0x5000301C 0x00000300 0x50003002 0x00000800
+✓ OTP already matches; skipping burn
+
+==> Erasing external SPI flash
+✓ Flash erased
+
+==> Programming double image
+✓ Image programmed
+
+==> Verifying flash readback
+✓ Verify 0x00000 +8
+✓ Verify 0x03000 +64
+✓ Verify 0x09FE8 +64
+✓ Verify 0x0D000 +64
+✓ Verify 0x10FD4 +64
+✓ Verify 0x17FC0 +64
+✓ Verify 0x18000 +64
+✓ Verify 0x1A020 +3
+✓ Provisioning complete
+
+Provisioning summary:
+  Image:      PASS (new hardware, sha256 2d112c92)
+  OTP:        SKIPPED (already matched)
+  Erase:      PASS (external SPI flash erased)
+  Program:    PASS (double image programmed)
+  Verify:     PASS (8 sampled regions matched)
+PROVISION PASS image_sha256=2d112c92 otp=skipped

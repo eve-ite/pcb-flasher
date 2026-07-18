@@ -1,475 +1,500 @@
 {
-  "sheet_number": 2,
+  "sheet_number": 1,
   "automatic_run_sheet_numbers": [
     1,
     2
   ],
-  "controller_session_id": "a9f534c582bd4e5981831e1d1ead2667",
-  "coordinate_reference_type": "sheet2_transition_start",
+  "controller_session_id": "6113ba7f7bad4aeb9cf75079b287e478",
+  "coordinate_reference_type": "aruco_id_2",
   "marker_id": 2,
   "aruco_origin_mpos_xy_mm": [
-    -64.814,
-    105.29
+    -18.421,
+    11.155
   ],
   "current_sequence_number": 20,
+  "current_global_pcb_number": 20,
   "total_slots": 20,
   "top_rows_camera_centered": false,
   "camera_unreachable_top_rows": 3,
   "fitted_right_vector_mm": [
-    68.489,
-    0.045999999999999375
+    68.43799999999999,
+    0.10200000000000031
   ],
   "fitted_up_vector_mm": [
-    -0.04749999999999973,
-    19.48966666666667
+    -0.11100000000000065,
+    19.517833333333336
   ],
   "sensor_to_pogo_xy_mm": [
     -54.0,
     -43.6
   ],
   "last_actual_mpos_mm": [
-    0.043,
-    -55.449,
-    -1.471
+    -106.311,
+    -149.916,
+    -24.829
   ],
   "current_machine_mpos_mm": [
-    0.043,
-    -55.449,
-    6.229
+    -106.311,
+    -149.916,
+    -17.129
   ],
+  "z_work_offset_mpos_mm": -1.129,
+  "work_z_mm": -16.0,
   "last_completed_sequence_number": 20,
+  "last_completed_global_pcb_number": 20,
   "last_completed_slot": {
     "column": 2,
     "row_from_bottom": 1
   },
   "last_completed_pogo_mpos_mm": [
-    0.043,
-    -55.449,
-    -1.471
+    -106.311,
+    -149.916,
+    -24.829
   ],
   "next_sequence_number": null,
+  "next_global_pcb_number": null,
   "next_target": null,
-  "checkpoint_reason": "automatic_run",
-  "saved_at": "2026-07-14T21:24:05-0700",
+  "checkpoint_reason": "factory_pcb_terminal",
+  "saved_at": "2026-07-17T18:12:14-0700",
   "slots": [
     {
       "sequence_number": 1,
+      "global_pcb_number": 1,
       "column": 1,
       "row_from_bottom": 1,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.476,
-        -11.759
+        -120.795,
+        -106.561
       ],
       "pogo_mpos_xy_mm": [
-        -68.476,
-        -55.359
+        -174.79500000000002,
+        -150.161
       ],
       "actual_visit_mpos_mm": [
-        -68.476,
-        -55.359,
-        -1.471
+        -174.795,
+        -150.161,
+        -24.829
       ]
     },
     {
       "sequence_number": 2,
+      "global_pcb_number": 2,
       "column": 1,
       "row_from_bottom": 2,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.56,
-        7.716
+        -120.944,
+        -87.013
       ],
       "pogo_mpos_xy_mm": [
-        -68.56,
-        -35.884
+        -174.94400000000002,
+        -130.613
       ],
       "actual_visit_mpos_mm": [
-        -68.56,
-        -35.884,
-        -1.471
+        -174.944,
+        -130.613,
+        -24.829
       ]
     },
     {
       "sequence_number": 3,
+      "global_pcb_number": 3,
       "column": 1,
       "row_from_bottom": 3,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.644,
-        27.191
+        -121.093,
+        -67.465
       ],
       "pogo_mpos_xy_mm": [
-        -68.644,
-        -16.409000000000002
+        -175.09300000000002,
+        -111.065
       ],
       "actual_visit_mpos_mm": [
-        -68.644,
-        -16.409,
-        -1.471
+        -175.093,
+        -111.065,
+        -24.829
       ]
     },
     {
       "sequence_number": 4,
+      "global_pcb_number": 4,
       "column": 1,
       "row_from_bottom": 4,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.626,
-        46.71
+        -121.154,
+        -47.975
       ],
       "pogo_mpos_xy_mm": [
-        -68.626,
-        3.1099999999999994
+        -175.154,
+        -91.575
       ],
       "actual_visit_mpos_mm": [
-        -68.626,
-        3.11,
-        -1.471
+        -175.154,
+        -91.575,
+        -24.829
       ]
     },
     {
       "sequence_number": 5,
+      "global_pcb_number": 5,
       "column": 1,
       "row_from_bottom": 5,
       "camera_center_reachable": true,
-      "scheduled_cv_centering": false,
-      "sensor_center_source": "lattice_prediction",
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.670750000000004,
-        66.19366666666664
+        -121.243,
+        -28.493
       ],
       "pogo_mpos_xy_mm": [
-        -68.67075,
-        22.593666666666643
+        -175.243,
+        -72.093
       ],
       "actual_visit_mpos_mm": [
-        -68.753,
-        22.568,
-        -1.471
+        -175.243,
+        -72.093,
+        -24.829
       ]
     },
     {
       "sequence_number": 6,
+      "global_pcb_number": 6,
       "column": 1,
       "row_from_bottom": 6,
       "camera_center_reachable": true,
-      "scheduled_cv_centering": false,
-      "sensor_center_source": "lattice_prediction",
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.718250000000003,
-        85.68333333333331
+        -121.37,
+        -8.941
       ],
       "pogo_mpos_xy_mm": [
-        -68.71825,
-        42.08333333333331
+        -175.37,
+        -52.541000000000004
       ],
       "actual_visit_mpos_mm": [
-        -68.819,
-        42.048,
-        -1.471
+        -175.37,
+        -52.541,
+        -24.829
       ]
     },
     {
       "sequence_number": 7,
+      "global_pcb_number": 7,
       "column": 1,
       "row_from_bottom": 7,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        -14.761,
-        105.169
+        -121.478,
+        10.578
       ],
       "pogo_mpos_xy_mm": [
-        -68.761,
-        61.568999999999996
+        -175.478,
+        -33.022000000000006
       ],
       "actual_visit_mpos_mm": [
-        -68.761,
-        61.569,
-        -1.471
+        -175.478,
+        -33.023,
+        -24.829
       ]
     },
     {
       "sequence_number": 8,
+      "global_pcb_number": 8,
       "column": 1,
       "row_from_bottom": 8,
       "camera_center_reachable": false,
       "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        -14.813250000000002,
-        124.66266666666667
+        -121.60099999999998,
+        30.09450000000001
       ],
       "pogo_mpos_xy_mm": [
-        -68.81325,
-        81.06266666666667
+        -175.601,
+        -13.50549999999999
       ],
       "actual_visit_mpos_mm": [
-        -68.811,
-        81.058,
-        -1.471
+        -175.586,
+        -13.504,
+        -24.829
       ]
     },
     {
       "sequence_number": 9,
+      "global_pcb_number": 9,
       "column": 1,
       "row_from_bottom": 9,
       "camera_center_reachable": false,
       "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        -14.860750000000001,
-        144.15233333333333
+        -121.71199999999999,
+        49.61233333333334
       ],
       "pogo_mpos_xy_mm": [
-        -68.86075,
-        100.55233333333334
+        -175.712,
+        6.012333333333338
       ],
       "actual_visit_mpos_mm": [
-        -68.858,
-        100.546,
-        -1.471
+        -175.694,
+        6.015,
+        -24.829
       ]
     },
     {
       "sequence_number": 10,
+      "global_pcb_number": 10,
       "column": 1,
       "row_from_bottom": 10,
       "camera_center_reachable": false,
       "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        -14.908250000000002,
-        163.642
+        -121.823,
+        69.13016666666667
       ],
       "pogo_mpos_xy_mm": [
-        -68.90825000000001,
-        120.042
+        -175.82299999999998,
+        25.530166666666666
       ],
       "actual_visit_mpos_mm": [
-        -68.902,
-        120.035,
-        -1.471
+        -175.803,
+        25.533,
+        -24.829
       ]
     },
     {
       "sequence_number": 11,
+      "global_pcb_number": 11,
       "column": 2,
       "row_from_bottom": 10,
       "camera_center_reachable": false,
       "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        53.58075000000001,
-        163.688
+        -53.385000000000005,
+        69.23216666666667
       ],
       "pogo_mpos_xy_mm": [
-        -0.419249999999991,
-        120.088
+        -107.385,
+        25.63216666666667
       ],
       "actual_visit_mpos_mm": [
-        -0.614,
-        120.036,
-        -1.471
+        -107.511,
+        25.531,
+        -24.829
       ]
     },
     {
       "sequence_number": 12,
+      "global_pcb_number": 12,
       "column": 2,
       "row_from_bottom": 9,
       "camera_center_reachable": false,
       "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        53.62825000000001,
-        144.19833333333332
+        -53.274,
+        49.71433333333334
       ],
       "pogo_mpos_xy_mm": [
-        -0.3717499999999916,
-        100.59833333333333
+        -107.274,
+        6.114333333333342
       ],
       "actual_visit_mpos_mm": [
-        -0.568,
-        100.546,
-        -1.471
+        -107.404,
+        6.015,
+        -24.829
       ]
     },
     {
       "sequence_number": 13,
+      "global_pcb_number": 13,
       "column": 2,
       "row_from_bottom": 8,
       "camera_center_reachable": false,
       "scheduled_cv_centering": false,
       "sensor_center_source": "lattice_prediction",
       "sensor_mpos_xy_mm": [
-        53.67575000000001,
-        124.70866666666666
+        -53.163,
+        30.196500000000015
       ],
       "pogo_mpos_xy_mm": [
-        -0.32424999999999216,
-        81.10866666666666
+        -107.163,
+        -13.403499999999987
       ],
       "actual_visit_mpos_mm": [
-        -0.52,
-        81.059,
-        -1.471
+        -107.296,
+        -13.504,
+        -24.829
       ]
     },
     {
       "sequence_number": 14,
+      "global_pcb_number": 14,
       "column": 2,
       "row_from_bottom": 7,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        53.726,
-        105.223
+        -53.139,
+        10.67
       ],
       "pogo_mpos_xy_mm": [
-        -0.2740000000000009,
-        61.623
+        -107.13900000000001,
+        -32.93
       ],
       "actual_visit_mpos_mm": [
-        -0.274,
-        61.623,
-        -1.471
+        -107.139,
+        -32.93,
+        -24.829
       ]
     },
     {
       "sequence_number": 15,
+      "global_pcb_number": 15,
       "column": 2,
       "row_from_bottom": 6,
       "camera_center_reachable": true,
-      "scheduled_cv_centering": false,
-      "sensor_center_source": "lattice_prediction",
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        53.77075000000001,
-        85.72933333333332
+        -52.944,
+        -8.839
       ],
       "pogo_mpos_xy_mm": [
-        -0.2292499999999933,
-        42.129333333333314
+        -106.944,
+        -52.439
       ],
       "actual_visit_mpos_mm": [
-        -0.23,
-        42.134,
-        -1.471
+        -106.944,
+        -52.439,
+        -24.829
       ]
     },
     {
       "sequence_number": 16,
+      "global_pcb_number": 16,
       "column": 2,
       "row_from_bottom": 5,
       "camera_center_reachable": true,
-      "scheduled_cv_centering": false,
-      "sensor_center_source": "lattice_prediction",
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        53.818250000000006,
-        66.23966666666665
+        -52.805,
+        -28.343
       ],
       "pogo_mpos_xy_mm": [
-        -0.18174999999999386,
-        22.63966666666665
+        -106.805,
+        -71.943
       ],
       "actual_visit_mpos_mm": [
-        -0.183,
-        22.645,
-        -1.471
+        -106.805,
+        -71.942,
+        -24.829
       ]
     },
     {
       "sequence_number": 17,
+      "global_pcb_number": 17,
       "column": 2,
       "row_from_bottom": 4,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        53.863,
-        46.756
+        -52.724,
+        -47.875
       ],
       "pogo_mpos_xy_mm": [
-        -0.13700000000000045,
-        3.155999999999999
+        -106.72399999999999,
+        -91.475
       ],
       "actual_visit_mpos_mm": [
-        -0.138,
-        3.156,
-        -1.471
+        -106.724,
+        -91.475,
+        -24.829
       ]
     },
     {
       "sequence_number": 18,
+      "global_pcb_number": 18,
       "column": 2,
       "row_from_bottom": 3,
       "camera_center_reachable": true,
-      "scheduled_cv_centering": false,
-      "sensor_center_source": "lattice_prediction",
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        53.913250000000005,
-        27.260333333333314
+        -52.614,
+        -67.393
       ],
       "pogo_mpos_xy_mm": [
-        -0.086749999999995,
-        -16.339666666666687
+        -106.614,
+        -110.993
       ],
       "actual_visit_mpos_mm": [
-        -0.09,
-        -16.333,
-        -1.471
+        -106.614,
+        -110.993,
+        -24.829
       ]
     },
     {
       "sequence_number": 19,
+      "global_pcb_number": 19,
       "column": 2,
       "row_from_bottom": 2,
       "camera_center_reachable": true,
-      "scheduled_cv_centering": false,
-      "sensor_center_source": "lattice_prediction",
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        53.960750000000004,
-        7.770666666666646
+        -52.504,
+        -86.911
       ],
       "pogo_mpos_xy_mm": [
-        -0.039249999999995566,
-        -35.82933333333335
+        -106.50399999999999,
+        -130.511
       ],
       "actual_visit_mpos_mm": [
-        -0.046,
-        -35.821,
-        -1.471
+        -106.504,
+        -130.511,
+        -24.829
       ]
     },
     {
       "sequence_number": 20,
+      "global_pcb_number": 20,
       "column": 2,
       "row_from_bottom": 1,
       "camera_center_reachable": true,
       "scheduled_cv_centering": true,
       "sensor_center_source": "cv_centered",
       "sensor_mpos_xy_mm": [
-        54.043,
-        -11.849
+        -52.311,
+        -106.316
       ],
       "pogo_mpos_xy_mm": [
-        0.04299999999999926,
-        -55.449
+        -106.311,
+        -149.916
       ],
       "actual_visit_mpos_mm": [
-        0.043,
-        -55.449,
-        -1.471
+        -106.311,
+        -149.916,
+        -24.829
       ]
     }
   ]

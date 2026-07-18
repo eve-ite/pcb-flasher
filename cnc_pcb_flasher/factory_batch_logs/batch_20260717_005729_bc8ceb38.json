@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "batch_id": "20260717_005729_bc8ceb38",
+  "created_at": "2026-07-17T00:57:29-0700",
+  "updated_at": "2026-07-17T00:57:47-0700",
+  "status": "interrupted",
+  "run_plan": [
+    1,
+    2
+  ],
+  "release": {
+    "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+    "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+    "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+    "jlink_serial": "483076495"
+  },
+  "parameters": {
+    "aruco_marker_id": 2,
+    "aruco_origin_mpos_xy_mm": [
+      157.772,
+      161.17600000000002
+    ],
+    "sheet1_aruco_to_sensor1_xy_mm": [
+      -99.808,
+      -114.436
+    ],
+    "sheet1_last_pogo_to_sheet2_sensor1_xy_mm": [
+      125.0,
+      30.0
+    ],
+    "sensor_to_pogo_xy_mm": [
+      -54.0,
+      -43.6
+    ],
+    "grid_right_xy_mm": [
+      68.29,
+      0.0
+    ],
+    "grid_down_xy_mm": [
+      0.0,
+      -19.4425
+    ],
+    "vision_z_work_mm": -16.0,
+    "recorded_flash_z_work_mm": -23.5,
+    "effective_flash_z_work_mm": -23.7,
+    "batch_end_z_work_mm": -8.0,
+    "xy_feed_mm_min": 1000.0,
+    "z_feed_mm_min": 400.0,
+    "cv_correction_feed_mm_min": 600.0,
+    "camera_unreachable_top_rows": 3,
+    "cv_route_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "sheets": {
+    "1": {
+      "active": {
+        "attempts_started": 0,
+        "pause_phase": "interrupted",
+        "pcb_number": 1,
+        "phase": "interrupted",
+        "route_index": 0,
+        "sequence_number": 1,
+        "sheet_number": 1
+      },
+      "aruco_origin_mpos_xy_mm": [
+        157.772,
+        161.17600000000002
+      ],
+      "batch_id": "20260717_005729_bc8ceb38",
+      "controller_session_id": "4c2bdc59c47e4967b7136b5f0f9c9429",
+      "created_at": "2026-07-17T00:57:29-0700",
+      "current_machine_mpos_mm": [
+        21.219,
+        17.379,
+        0.0
+      ],
+      "failed_pcbs": [],
+      "flash_z_mm": -23.7,
+      "last_terminal_route_index": null,
+      "next_route_index": 0,
+      "pause_reason": "Production run cancelled: Operation cancelled",
+      "release": {
+        "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+        "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+        "jlink_serial": "483076495",
+        "product": "Chargerless 5",
+        "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+        "version": "1.3.0"
+      },
+      "results": {
+        "1": {
+          "attempts": [],
+          "pcb_number": 1,
+          "route_index": 0,
+          "sequence_number": 1,
+          "sheet_number": 1,
+          "status": "pending"
+        }
+      },
+      "run_id": "5d403b520c2446d8877153b02b87b389",
+      "run_plan": [
+        1,
+        2
+      ],
+      "schema_version": 1,
+      "sensor_to_pogo_xy_mm": [
+        -54.0,
+        -43.6
+      ],
+      "sheet_numbers": [
+        1
+      ],
+      "start_offset_xy_mm": [
+        -103.96099999999998,
+        -117.54700000000001
+      ],
+      "status": "interrupted",
+      "updated_at": "2026-07-17T00:57:47-0700",
+      "vision_z_mm": -16.0
+    }
+  },
+  "results": {
+    "1": {
+      "attempts": [],
+      "pcb_number": 1,
+      "route_index": 0,
+      "sequence_number": 1,
+      "sheet_number": 1,
+      "status": "pending"
+    }
+  },
+  "failed_pcbs": [],
+  "event_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_batch_logs/batch_20260717_005729_bc8ceb38.log",
+  "note": "Production run cancelled: Operation cancelled",
+  "passed_count": 0,
+  "failed_count": 0
+}

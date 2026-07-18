@@ -253,21 +253,40 @@ def center_marker(
     marker_id: int,
     camera_offset_mm: tuple[float, float] = (0.0, 0.0),
     tolerance_mm: float = 0.08,
-    maximum_step_mm: float = 10.0,
+    maximum_step_mm: float | None = 10.0,
+    maximum_total_mm: float | None = 35.0,
     maximum_iterations: int = 8,
     feed_mm_min: float = 500.0,
 ) -> TrayCalibration:
     base_matrix = np.asarray(calibration.pixel_to_head_mm)
     last_frame = None
     last_observation = None
+    previous_center_px: np.ndarray | None = None
+    expected_visual_shift_px: float | None = None
+    total_commanded_mm = 0.0
     for iteration in range(1, maximum_iterations + 1):
         frame, observations = average_observations(camera, 8)
         if marker_id not in observations:
             raise RuntimeError(f"Marker ID {marker_id} left the camera view while centering")
         observation = observations[marker_id]
+        center_px = np.asarray(observation.center_px, dtype=float)
+        if (
+            previous_center_px is not None
+            and expected_visual_shift_px is not None
+            and expected_visual_shift_px >= 4.0
+        ):
+            observed_visual_shift = float(np.linalg.norm(center_px - previous_center_px))
+            minimum_response = max(2.0, expected_visual_shift_px * 0.08)
+            if observed_visual_shift < minimum_response:
+                raise RuntimeError(
+                    f"Marker ID {marker_id} barely moved in the camera "
+                    f"({observed_visual_shift:.1f}px after an expected "
+                    f"{expected_visual_shift_px:.1f}px shift); centering stopped at a possible axis limit"
+                )
         matrix, scale = adaptive_matrix_for_marker(observation, base_matrix)
         image_center = np.asarray([frame.shape[1] / 2.0, frame.shape[0] / 2.0])
-        correction = matrix @ (image_center - np.asarray(observation.center_px))
+        pixel_error = image_center - center_px
+        correction = matrix @ pixel_error
         error = float(np.linalg.norm(correction))
         cnc.log(
             f"CENTER ID {marker_id}: iteration {iteration}, error {error:.4f} mm, "
@@ -276,8 +295,23 @@ def center_marker(
         last_frame, last_observation = frame, observation
         if error <= tolerance_mm:
             break
-        if error > maximum_step_mm:
+        uncapped_error = error
+        if maximum_step_mm is not None and error > maximum_step_mm:
             correction *= maximum_step_mm / error
+        step_mm = float(np.linalg.norm(correction))
+        if (
+            maximum_total_mm is not None
+            and total_commanded_mm + step_mm > maximum_total_mm
+        ):
+            raise RuntimeError(
+                f"Marker ID {marker_id} centering exceeded the {maximum_total_mm:.1f} mm "
+                "total-travel safety cap"
+            )
+        expected_visual_shift_px = float(np.linalg.norm(pixel_error)) * (
+            step_mm / uncapped_error if uncapped_error > 0 else 0.0
+        )
+        previous_center_px = center_px
+        total_commanded_mm += step_mm
         cnc.move_relative_xy(float(correction[0]), float(correction[1]), feed_mm_min)
     else:
         raise RuntimeError(f"Marker ID {marker_id} did not center within {maximum_iterations} iterations")

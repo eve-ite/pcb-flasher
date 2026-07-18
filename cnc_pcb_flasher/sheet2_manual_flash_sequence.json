@@ -1,0 +1,501 @@
+{
+  "sheet_number": 2,
+  "automatic_run_sheet_numbers": [
+    1,
+    2
+  ],
+  "controller_session_id": "6113ba7f7bad4aeb9cf75079b287e478",
+  "coordinate_reference_type": "aruco_id_2",
+  "marker_id": 2,
+  "aruco_origin_mpos_xy_mm": [
+    -18.421,
+    11.155
+  ],
+  "current_sequence_number": 20,
+  "current_global_pcb_number": 40,
+  "total_slots": 20,
+  "top_rows_camera_centered": false,
+  "camera_unreachable_top_rows": 3,
+  "fitted_right_vector_mm": [
+    68.59,
+    0.021000000000000796
+  ],
+  "fitted_up_vector_mm": [
+    -0.07125000000000022,
+    19.505000000000003
+  ],
+  "sensor_to_pogo_xy_mm": [
+    -54.0,
+    -43.6
+  ],
+  "last_actual_mpos_mm": [
+    45.351,
+    -149.49,
+    -24.829
+  ],
+  "current_machine_mpos_mm": [
+    45.351,
+    -149.49,
+    -9.129
+  ],
+  "z_work_offset_mpos_mm": -1.129,
+  "work_z_mm": -8.0,
+  "last_completed_sequence_number": 20,
+  "last_completed_global_pcb_number": 40,
+  "last_completed_slot": {
+    "column": 2,
+    "row_from_bottom": 1
+  },
+  "last_completed_pogo_mpos_mm": [
+    45.351,
+    -149.49,
+    -24.829
+  ],
+  "next_sequence_number": null,
+  "next_global_pcb_number": null,
+  "next_target": null,
+  "checkpoint_reason": "factory_batch_complete_park",
+  "saved_at": "2026-07-17T18:19:57-0700",
+  "slots": [
+    {
+      "sequence_number": 1,
+      "global_pcb_number": 21,
+      "column": 1,
+      "row_from_bottom": 1,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.933,
+        -105.911
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.067,
+        -149.511
+      ],
+      "actual_visit_mpos_mm": [
+        -23.068,
+        -149.511,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 2,
+      "global_pcb_number": 22,
+      "column": 1,
+      "row_from_bottom": 2,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.689,
+        -86.354
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.311,
+        -129.954
+      ],
+      "actual_visit_mpos_mm": [
+        -23.311,
+        -129.954,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 3,
+      "global_pcb_number": 23,
+      "column": 1,
+      "row_from_bottom": 3,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.575,
+        -66.899
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.425,
+        -110.499
+      ],
+      "actual_visit_mpos_mm": [
+        -23.425,
+        -110.499,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 4,
+      "global_pcb_number": 24,
+      "column": 1,
+      "row_from_bottom": 4,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.488,
+        -47.396
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.512,
+        -90.99600000000001
+      ],
+      "actual_visit_mpos_mm": [
+        -23.513,
+        -90.996,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 5,
+      "global_pcb_number": 25,
+      "column": 1,
+      "row_from_bottom": 5,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.336,
+        -27.891
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.664,
+        -71.491
+      ],
+      "actual_visit_mpos_mm": [
+        -23.664,
+        -71.491,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 6,
+      "global_pcb_number": 26,
+      "column": 1,
+      "row_from_bottom": 6,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.403,
+        -8.394
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.597,
+        -51.994
+      ],
+      "actual_visit_mpos_mm": [
+        -23.598,
+        -51.994,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 7,
+      "global_pcb_number": 27,
+      "column": 1,
+      "row_from_bottom": 7,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        30.334,
+        11.124
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.666,
+        -32.476
+      ],
+      "actual_visit_mpos_mm": [
+        -23.666,
+        -32.476,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 8,
+      "global_pcb_number": 28,
+      "column": 1,
+      "row_from_bottom": 8,
+      "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        30.261,
+        30.624500000000012
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.739,
+        -12.97549999999999
+      ],
+      "actual_visit_mpos_mm": [
+        -23.91,
+        -12.979,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 9,
+      "global_pcb_number": 29,
+      "column": 1,
+      "row_from_bottom": 9,
+      "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        30.18975,
+        50.12950000000001
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.81025,
+        6.529500000000006
+      ],
+      "actual_visit_mpos_mm": [
+        -24.01,
+        6.525,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 10,
+      "global_pcb_number": 30,
+      "column": 1,
+      "row_from_bottom": 10,
+      "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        30.118499999999997,
+        69.6345
+      ],
+      "pogo_mpos_xy_mm": [
+        -23.881500000000003,
+        26.0345
+      ],
+      "actual_visit_mpos_mm": [
+        -24.11,
+        26.029,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 11,
+      "global_pcb_number": 31,
+      "column": 2,
+      "row_from_bottom": 10,
+      "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        98.7085,
+        69.6555
+      ],
+      "pogo_mpos_xy_mm": [
+        44.7085,
+        26.055500000000002
+      ],
+      "actual_visit_mpos_mm": [
+        44.181,
+        26.029,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 12,
+      "global_pcb_number": 32,
+      "column": 2,
+      "row_from_bottom": 9,
+      "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        98.77974999999999,
+        50.15050000000001
+      ],
+      "pogo_mpos_xy_mm": [
+        44.77974999999999,
+        6.550500000000007
+      ],
+      "actual_visit_mpos_mm": [
+        44.28,
+        6.525,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 13,
+      "global_pcb_number": 33,
+      "column": 2,
+      "row_from_bottom": 8,
+      "camera_center_reachable": false,
+      "scheduled_cv_centering": false,
+      "sensor_center_source": "lattice_prediction",
+      "sensor_mpos_xy_mm": [
+        98.851,
+        30.645500000000013
+      ],
+      "pogo_mpos_xy_mm": [
+        44.851,
+        -12.954499999999989
+      ],
+      "actual_visit_mpos_mm": [
+        44.38,
+        -12.979,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 14,
+      "global_pcb_number": 34,
+      "column": 2,
+      "row_from_bottom": 7,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        98.929,
+        11.145
+      ],
+      "pogo_mpos_xy_mm": [
+        44.929,
+        -32.455
+      ],
+      "actual_visit_mpos_mm": [
+        44.929,
+        -32.455,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 15,
+      "global_pcb_number": 35,
+      "column": 2,
+      "row_from_bottom": 6,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        98.876,
+        -7.788
+      ],
+      "pogo_mpos_xy_mm": [
+        44.876000000000005,
+        -51.388000000000005
+      ],
+      "actual_visit_mpos_mm": [
+        44.876,
+        -51.388,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 16,
+      "global_pcb_number": 36,
+      "column": 2,
+      "row_from_bottom": 5,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        99.195,
+        -27.951
+      ],
+      "pogo_mpos_xy_mm": [
+        45.19499999999999,
+        -71.551
+      ],
+      "actual_visit_mpos_mm": [
+        45.195,
+        -71.551,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 17,
+      "global_pcb_number": 37,
+      "column": 2,
+      "row_from_bottom": 4,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        99.141,
+        -47.374
+      ],
+      "pogo_mpos_xy_mm": [
+        45.141000000000005,
+        -90.974
+      ],
+      "actual_visit_mpos_mm": [
+        45.141,
+        -90.974,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 18,
+      "global_pcb_number": 38,
+      "column": 2,
+      "row_from_bottom": 3,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        99.165,
+        -66.832
+      ],
+      "pogo_mpos_xy_mm": [
+        45.165000000000006,
+        -110.43199999999999
+      ],
+      "actual_visit_mpos_mm": [
+        45.165,
+        -110.433,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 19,
+      "global_pcb_number": 39,
+      "column": 2,
+      "row_from_bottom": 2,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        99.173,
+        -86.386
+      ],
+      "pogo_mpos_xy_mm": [
+        45.173,
+        -129.986
+      ],
+      "actual_visit_mpos_mm": [
+        45.173,
+        -129.986,
+        -24.829
+      ]
+    },
+    {
+      "sequence_number": 20,
+      "global_pcb_number": 40,
+      "column": 2,
+      "row_from_bottom": 1,
+      "camera_center_reachable": true,
+      "scheduled_cv_centering": true,
+      "sensor_center_source": "cv_centered",
+      "sensor_mpos_xy_mm": [
+        99.351,
+        -105.89
+      ],
+      "pogo_mpos_xy_mm": [
+        45.351,
+        -149.49
+      ],
+      "actual_visit_mpos_mm": [
+        45.351,
+        -149.49,
+        -24.829
+      ]
+    }
+  ]
+}

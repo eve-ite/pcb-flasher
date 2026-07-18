@@ -304,11 +304,16 @@ def detect_exposure_tolerant_sensor_near(
         _, _, insert_width, insert_height, area = (int(value) for value in stats[index])
         if area < max(20, round(0.000015 * width * height)):
             continue
-        if not 0.0025 * width <= insert_width <= 0.025 * width:
+        # At the commissioned dark exposure the housing's two center slots can
+        # merge into one nearly square blackhat component.  This local detector
+        # already has a strict 75 px machine-position prior and verifies bright
+        # housing sides, so accept that merged geometry without weakening the
+        # unconstrained/global candidate detector.
+        if not 0.0025 * width <= insert_width <= 0.030 * width:
             continue
         if not 0.010 * height <= insert_height <= 0.060 * height:
             continue
-        if insert_width <= 0 or not 1.5 <= insert_height / insert_width <= 4.5:
+        if insert_width <= 0 or not 1.05 <= insert_height / insert_width <= 4.5:
             continue
         center = np.asarray(
             [x0 + float(centroids[index][0]), y0 + float(centroids[index][1])],

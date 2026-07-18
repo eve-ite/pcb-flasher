@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "batch_id": "20260717_003517_d7bce9c9",
+  "created_at": "2026-07-17T00:35:17-0700",
+  "updated_at": "2026-07-17T00:35:44-0700",
+  "status": "interrupted",
+  "run_plan": [
+    1,
+    2
+  ],
+  "physical_sheet_numbers": [
+    16,
+    17
+  ],
+  "release": {
+    "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+    "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+    "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+    "jlink_serial": "483076495"
+  },
+  "parameters": {
+    "aruco_marker_id": 2,
+    "aruco_origin_mpos_xy_mm": [
+      -62.17100000000001,
+      161.116
+    ],
+    "sheet1_aruco_to_sensor1_xy_mm": [
+      -99.808,
+      -114.436
+    ],
+    "sheet1_last_pogo_to_sheet2_sensor1_xy_mm": [
+      125.0,
+      30.0
+    ],
+    "sensor_to_pogo_xy_mm": [
+      -54.0,
+      -43.6
+    ],
+    "grid_right_xy_mm": [
+      68.29,
+      0.0
+    ],
+    "grid_down_xy_mm": [
+      0.0,
+      -19.4425
+    ],
+    "vision_z_work_mm": -16.0,
+    "recorded_flash_z_work_mm": -23.5,
+    "effective_flash_z_work_mm": -23.7,
+    "batch_end_z_work_mm": -8.0,
+    "xy_feed_mm_min": 1000.0,
+    "z_feed_mm_min": 400.0,
+    "cv_correction_feed_mm_min": 600.0,
+    "camera_unreachable_top_rows": 3,
+    "cv_route_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "sheets": {
+    "1": {
+      "active": {
+        "attempts_started": 1,
+        "last_checkpoint_reason": "app_close",
+        "pause_phase": "interrupted",
+        "pcb_number": 1,
+        "phase": "interrupted",
+        "route_index": 0,
+        "sequence_number": 1,
+        "sheet_number": 1
+      },
+      "aruco_origin_mpos_xy_mm": [
+        -62.17100000000001,
+        161.116
+      ],
+      "batch_id": "20260717_003517_d7bce9c9",
+      "controller_session_id": "6617cfc4a92d459b961db43873e9d42e",
+      "created_at": "2026-07-17T00:35:17-0700",
+      "current_machine_mpos_mm": [
+        -219.943,
+        -0.06,
+        -8.0
+      ],
+      "failed_pcbs": [],
+      "flash_z_mm": -23.7,
+      "last_terminal_route_index": null,
+      "next_route_index": 0,
+      "pause_reason": "Production run cancelled: Operation cancelled",
+      "release": {
+        "commit": "94e3f4362a9330617d16ed0d976bee88c19821c4",
+        "image_sha256": "2d112c924dc258c90e1014189437d89c6dddd7a7cf894c963a48b94a2faa6232",
+        "jlink_serial": "483076495",
+        "product": "Chargerless 5",
+        "repository": "/Users/wenya/Applications/CNC Tools/chargerless5-factory",
+        "version": "1.3.0"
+      },
+      "results": {
+        "1": {
+          "attempts": [
+            {
+              "classification": "infrastructure_failure",
+              "duration_s": 2.826440582983196,
+              "final_line": null,
+              "finished_at": "2026-07-17T00:35:43-0700",
+              "image_sha256_prefix": null,
+              "invocation": 1,
+              "otp_state": null,
+              "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260717_003517_d7bce9c9/pcb_01_invocation_01.log",
+              "reason": "missing-or-invalid-provision-result",
+              "return_code": -15,
+              "started_at": "2026-07-17T00:35:40-0700",
+              "status": "infrastructure_failure",
+              "step": null,
+              "target_attempt": 1
+            }
+          ],
+          "pcb_number": 1,
+          "route_index": 0,
+          "sequence_number": 1,
+          "sheet_number": 1,
+          "status": "pending"
+        }
+      },
+      "run_id": "2acd4d2757794a63855566a75f68f3d4",
+      "run_plan": [
+        1,
+        2
+      ],
+      "schema_version": 1,
+      "sensor_to_pogo_xy_mm": [
+        -54.0,
+        -43.6
+      ],
+      "sheet_numbers": [
+        1
+      ],
+      "start_offset_xy_mm": [
+        -104.14699999999999,
+        -117.50500000000001
+      ],
+      "status": "interrupted",
+      "updated_at": "2026-07-17T00:35:44-0700",
+      "vision_z_mm": -16.0
+    }
+  },
+  "results": {
+    "1": {
+      "attempts": [
+        {
+          "classification": "infrastructure_failure",
+          "duration_s": 2.826440582983196,
+          "final_line": null,
+          "finished_at": "2026-07-17T00:35:43-0700",
+          "image_sha256_prefix": null,
+          "invocation": 1,
+          "otp_state": null,
+          "output_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_run_logs/20260717_003517_d7bce9c9/pcb_01_invocation_01.log",
+          "reason": "missing-or-invalid-provision-result",
+          "return_code": -15,
+          "started_at": "2026-07-17T00:35:40-0700",
+          "status": "infrastructure_failure",
+          "step": null,
+          "target_attempt": 1
+        }
+      ],
+      "pcb_number": 1,
+      "route_index": 0,
+      "sequence_number": 1,
+      "sheet_number": 1,
+      "status": "pending"
+    }
+  },
+  "failed_pcbs": [],
+  "event_log": "/Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_batch_logs/batch_20260717_003517_d7bce9c9.log",
+  "passed_count": 0,
+  "failed_count": 0,
+  "note": "Production run cancelled: Operation cancelled"
+}

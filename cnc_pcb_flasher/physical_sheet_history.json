@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-17T00:33:00-0700",
+  "numbering": "physical production sheets; PCB positions are 1-20 within each sheet",
+  "sheets": {
+    "1": {
+      "final_failed_pcbs": null,
+      "confidence": "insufficient_prelogging_data"
+    },
+    "2": {
+      "final_failure_count": 5,
+      "final_failed_pcbs": null,
+      "candidate_app_ids_from_surviving_unbatched_logs": [25, 28, 29, 30, 35, 38],
+      "confidence": "count_operator_confirmed_exact_ids_lost"
+    },
+    "3": {
+      "final_failed_pcbs": null,
+      "confidence": "insufficient_prelogging_data"
+    },
+    "4": {
+      "final_failed_pcbs": [],
+      "batch_id": "recovered_20260716_215238_91f545f3",
+      "confidence": "recovered_log"
+    },
+    "5": {
+      "final_failed_pcbs": [],
+      "batch_id": "recovered_20260716_215238_91f545f3",
+      "confidence": "operator_confirmed_after_restart"
+    },
+    "6": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260716_215419_d25b4fbc",
+      "confidence": "complete_batch_log"
+    },
+    "7": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260716_215419_d25b4fbc",
+      "confidence": "complete_batch_log"
+    },
+    "8": {
+      "final_failed_pcbs": [6, 7, 9],
+      "batch_id": "20260716_225633_6932da93",
+      "confidence": "operator_mapping_and_batch_log"
+    },
+    "9": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260716_225633_6932da93",
+      "confidence": "complete_sheet_log"
+    },
+    "10": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260716_231756_13cc4116",
+      "confidence": "complete_batch_log"
+    },
+    "11": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260716_231756_13cc4116",
+      "confidence": "complete_batch_log"
+    },
+    "12": {
+      "final_failed_pcbs": [9],
+      "batch_id": "20260716_235055_9745649b",
+      "confidence": "operator_mapping_and_batch_log"
+    },
+    "13": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260716_235055_9745649b",
+      "recovered_app_ids": [36],
+      "confidence": "batch_log_plus_successful_reflash_log"
+    },
+    "14": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260717_001746_e837e184",
+      "confidence": "complete_batch_log"
+    },
+    "15": {
+      "final_failed_pcbs": [],
+      "batch_id": "20260717_001746_e837e184",
+      "confidence": "complete_batch_log"
+    },
+    "16": {
+      "final_failed_pcbs": null,
+      "batch_id": "20260717_003517_d7bce9c9",
+      "status": "interrupted_at_pcb_1_during_app_restart",
+      "confidence": "active_batch_log"
+    },
+    "17": {
+      "final_failed_pcbs": null,
+      "batch_id": "20260717_003517_d7bce9c9",
+      "status": "not_started",
+      "confidence": "active_batch_log"
+    }
+  }
+}

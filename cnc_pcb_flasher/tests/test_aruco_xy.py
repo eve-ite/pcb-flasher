@@ -1,12 +1,72 @@
 import unittest
+from unittest.mock import patch
 
 import cv2
 import numpy as np
 
-from aruco_xy import CameraMotionCalibration, MarkerObservation, adaptive_matrix_for_marker, calculate_trays, detect_markers
+from aruco_xy import (
+    CameraMotionCalibration,
+    MarkerObservation,
+    adaptive_matrix_for_marker,
+    calculate_trays,
+    center_marker,
+    detect_markers,
+)
 
 
 class ArucoXyTests(unittest.TestCase):
+    def test_marker_centering_can_disable_step_and_total_travel_caps(self) -> None:
+        frame = np.zeros((100, 100), dtype=np.uint8)
+        side = 36.75
+
+        def observation(center_x: float) -> MarkerObservation:
+            half = side / 2.0
+            return MarkerObservation(
+                2,
+                (
+                    (center_x - half, 50.0 + half),
+                    (center_x - half, 50.0 - half),
+                    (center_x + half, 50.0 - half),
+                    (center_x + half, 50.0 + half),
+                ),
+            )
+
+        class CncStub:
+            def __init__(self) -> None:
+                self.moves: list[tuple[float, float, float]] = []
+
+            def log(self, _message: str) -> None:
+                pass
+
+            def move_relative_xy(self, x: float, y: float, feed: float) -> None:
+                self.moves.append((x, y, feed))
+
+            def query_status(self) -> dict[str, object]:
+                return {"MPos": (50.0, 0.0, 0.0)}
+
+        cnc = CncStub()
+        calibration = CameraMotionCalibration(
+            ((1.0, 0.0), (0.0, 1.0)), 10.0, 10.0, 0.0, side
+        )
+        samples = [
+            (frame, {2: observation(0.0)}),
+            (frame, {2: observation(50.0)}),
+        ]
+
+        with patch("aruco_xy.average_observations", side_effect=samples):
+            center_marker(
+                object(),
+                cnc,
+                calibration,
+                2,
+                maximum_step_mm=None,
+                maximum_total_mm=None,
+            )
+
+        self.assertEqual(len(cnc.moves), 1)
+        self.assertAlmostEqual(cnc.moves[0][0], 50.0)
+        self.assertAlmostEqual(cnc.moves[0][1], 0.0)
+
     def test_detects_6x6_marker_id_1(self) -> None:
         dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_50)
         marker = cv2.aruco.generateImageMarker(dictionary, 1, 240)

@@ -1,0 +1,26 @@
+[2026-07-17 00:57:29-0700] CNC: FACTORY BATCH LOG: started 20260717_005729_bc8ceb38; /Users/wenya/Applications/CNC Tools/cnc_pcb_flasher/factory_batch_logs/batch_20260717_005729_bc8ceb38.json
+[2026-07-17 00:57:29-0700] CNC: FACTORY RESTART: Sheet 1 replaced saved status 'complete' at route index 20; restarting from PCB 1
+[2026-07-17 00:57:29-0700] CNC: FACTORY RESTART: Sheet 2 replaced saved status 'complete' at route index 20; restarting from PCB 1
+[2026-07-17 00:57:29-0700] CNC: FLASH POSITION SEQUENCE invalidated: starting automatic run
+[2026-07-17 00:57:29-0700] PROGRAMMER: FACTORY PREFLIGHT PASS: Chargerless 5 1.3.0; image 2d112c92; J-Link 483076495
+[2026-07-17 00:57:29-0700] CNC: NEXT: raising Z from -8.000 to Vision Z -16.000 mm
+[2026-07-17 00:57:29-0700] CNC: > G90 G21 G1 Z-16.0000 F400.0
+[2026-07-17 00:57:29-0700] CNC: < ok
+[2026-07-17 00:57:30-0700] CNC: SHEET 1: moving X-166.407 Y+43.495 to bottom-left sensor estimate
+[2026-07-17 00:57:30-0700] CNC: > $J=G91 G21 X-166.4070 Y43.4950 F1000.0
+[2026-07-17 00:57:31-0700] CNC: < ok
+[2026-07-17 00:57:43-0700] CNC: PCB VISION 1: target (636.66, 361.82) px; error (+3.34, -1.82) px; correction X-0.284 Y-0.164 mm; locks 20
+[2026-07-17 00:57:43-0700] CNC: > $J=G91 G21 X-0.2835 Y-0.1637 F600.0
+[2026-07-17 00:57:43-0700] CNC: < ok
+[2026-07-17 00:57:45-0700] CNC: PCB VISION 2: target (639.29, 360.25) px; error (+0.71, -0.25) px; correction X-0.061 Y-0.023 mm; locks 20
+[2026-07-17 00:57:45-0700] CNC: > $J=G91 G21 X-54.0000 Y-43.6000 F1000.0
+[2026-07-17 00:57:45-0700] CNC: < ok
+[2026-07-17 00:57:47-0700] CNC: > feed hold
+[2026-07-17 00:57:47-0700] CNC: > jog cancel
+[2026-07-17 00:57:47-0700] CNC: FACTORY RUN PAUSED: Production run cancelled: Operation cancelled
+[2026-07-17 01:03:40-0700] CNC: POSITION CHECKPOINT (app_close): X+17.868 Y+14.673 Z+0.000
+[2026-07-17 01:03:49-0700] CNC: < Grbl 1.1f ['$' for help]
+[2026-07-17 01:03:51-0700] CNC: Connected to /dev/cu.usbserial-1130 at 115200 baud; verified GRBL state Idle
+[2026-07-17 01:05:26-0700] CNC: > G10 L20 P1 Z-16.0000
+[2026-07-17 01:05:26-0700] CNC: < ok
+[2026-07-17 01:05:26-0700] CNC: FACTORY XYZ FRAME RESTORED without homing: MPos X+0.000 Y+0.000 Z+0.000; ArUco origin X+139.904 Y+146.503

@@ -1,0 +1,6 @@
+✓ Packaged artifact hashes verified
+Image: /Users/wenya/Applications/CNC Tools/chargerless5-factory/firmware/final_image.bin (98328 bytes)
+! read_otp_hex attempt 1/3 failed (Device not responding: Unspecified error); retrying...
+! read_otp_hex attempt 2/3 failed (Device not responding: Unspecified error); retrying...
+✗ Provisioning failed at preflight: read_otp_hex-failed:Device not responding: Unspecified error
+PROVISION FAIL step=preflight reason=read_otp_hex-failed:Device not responding: Unspecified error

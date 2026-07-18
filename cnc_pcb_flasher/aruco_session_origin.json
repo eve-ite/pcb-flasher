@@ -1,17 +1,17 @@
 {
   "session_only": true,
   "start_mpos_xy_mm": [
-    -47.541,
-    102.239
+    -10.0,
+    0.0
   ],
   "aruco_marker_id": 2,
   "aruco_center_mpos_xy_mm": [
-    -64.814,
-    105.29
+    -18.421,
+    11.155
   ],
   "start_to_center_displacement_mm": [
-    -17.272999999999996,
-    3.051000000000002
+    -8.421,
+    11.155
   ],
-  "centering_error_mm": 0.010413190460856857
+  "centering_error_mm": 0.019788110688744965
 }
